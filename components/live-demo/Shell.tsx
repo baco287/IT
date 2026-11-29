@@ -5,11 +5,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, BarChart3, Camera, GraduationCap, Info, LayoutDashboard, Leaf, MessagesSquare, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowLeft, BarChart3, Camera, GraduationCap, Info, PackageCheck, ScanBarcode, LayoutDashboard, Leaf, MessagesSquare, Wallet, type LucideIcon } from "lucide-react";
 import { FIRMA, HEUTE } from "@/lib/live-demo/nordlicht";
-import { CHAT_HREF, CHAT_STATS_HREF, FARB_HREF, FARB_TEAM_HREF, FIN_HREF, LIQ_HREF } from "./ui";
+import { CHAT_HREF, CHAT_STATS_HREF, FARB_HREF, FARB_TEAM_HREF, FIN_HREF, PACK_HREF, PACK_STATS_HREF, LIQ_HREF } from "./ui";
 
-export type Bereich = "finanzen" | "chatbot" | "farbberatung";
+export type Bereich = "finanzen" | "chatbot" | "farbberatung" | "packplatz";
 
 const BEREICHE: Record<Bereich, { titel: string; projekt: string; nav: Array<{ href: string; label: string; Icon: LucideIcon }> }> = {
   chatbot: {
@@ -26,6 +26,14 @@ const BEREICHE: Record<Bereich, { titel: string; projekt: string; nav: Array<{ h
     nav: [
       { href: FARB_HREF, label: "Farbberatung im Shop", Icon: Camera },
       { href: FARB_TEAM_HREF, label: "Farbtafel und Lernen", Icon: GraduationCap },
+    ],
+  },
+  packplatz: {
+    titel: "Packplatz",
+    projekt: "/referenzen/packplatz/",
+    nav: [
+      { href: PACK_HREF, label: "Packplatz", Icon: ScanBarcode },
+      { href: PACK_STATS_HREF, label: "Pack-Statistik", Icon: PackageCheck },
     ],
   },
   finanzen: {

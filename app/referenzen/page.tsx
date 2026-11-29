@@ -13,6 +13,7 @@ import reifencenter from "@/public/images/referenz-reifencenter.webp";
 import finanzCockpit from "@/public/images/projekte/finanz-cockpit/finanzen-desktop.webp";
 import kiChatbot from "@/public/images/projekte/ki-chatbot/posteingang-desktop.webp";
 import kiFarbberatung from "@/public/images/projekte/ki-farbberatung/ergebnis-desktop.webp";
+import packplatz from "@/public/images/projekte/packplatz/packen-desktop.webp";
 
 /* Übersicht der echten Referenzen. Websites: nur Kunden, deren Website von QonteX stammt.
    Software-Projekte: echte Projekte, gezeigt mit Beispieldaten (Hinweis auf der Projektseite). */
@@ -75,6 +76,15 @@ const PROJEKTE: Projekt[] = [
     address: "Farbberatung im Shop · Demo",
     page: "/referenzen/ki-farbberatung/",
     demo: "/live-demo/farbberatung/",
+  },
+  {
+    name: "Packplatz mit Scanner",
+    what: "Software · für Hairvenly, gezeigt mit Beispieldaten",
+    text: "Jeder Artikel wird vor dem Versand gegen die Shopify-Bestellung gescannt. Falsche Ware fällt am Tisch auf, jedes Paket bekommt ein Beweisfoto.",
+    image: packplatz,
+    address: "Packplatz · Demo",
+    page: "/referenzen/packplatz/",
+    demo: "/live-demo/packplatz/",
   },
   {
     name: "Finanz-Cockpit mit Liquiditätsvorschau",

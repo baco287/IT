@@ -6,6 +6,8 @@ export const CHAT_HREF = "/live-demo/chatbot/";
 export const CHAT_STATS_HREF = "/live-demo/chatbot/statistik/";
 export const FARB_HREF = "/live-demo/farbberatung/";
 export const FARB_TEAM_HREF = "/live-demo/farbberatung/team/";
+export const PACK_HREF = "/live-demo/packplatz/";
+export const PACK_STATS_HREF = "/live-demo/packplatz/statistik/";
 
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const KURZ = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];

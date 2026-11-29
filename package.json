@@ -11,7 +11,7 @@
     "akquise:suchen": "node akquise/1-leads-suchen.mjs",
     "akquise:pruefen": "node akquise/2-webseiten-pruefen.mjs",
     "akquise:anschreiben": "node akquise/3-anschreiben-erstellen.mjs",
-    "aufnahmen": "node scripts/aufnahmen/finanz-cockpit.mjs && node scripts/aufnahmen/ki-chatbot.mjs && node scripts/aufnahmen/ki-farbberatung.mjs"
+    "aufnahmen": "node scripts/aufnahmen/finanz-cockpit.mjs && node scripts/aufnahmen/ki-chatbot.mjs && node scripts/aufnahmen/ki-farbberatung.mjs && node scripts/aufnahmen/packplatz.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

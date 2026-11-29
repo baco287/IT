@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/referenzen/finanz-cockpit", 0.7),
     entry("/referenzen/ki-chatbot", 0.7),
     entry("/referenzen/ki-farbberatung", 0.7),
+    entry("/referenzen/packplatz", 0.7),
     entry("/kontakt", 0.7),
     ...IT_OFFERS.map((o) => entry(offerHref(o), 0.4)),
   ];
