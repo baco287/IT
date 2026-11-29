@@ -1,6 +1,7 @@
-import Image from "next/image";
+import Link from "next/link";
 import bild from "@/public/images/referenz-reifencenter.webp";
-import { btnSolid, container, h2Class, leadClass } from "./ui";
+import BrowserFrame from "./BrowserFrame";
+import { btnSolid, container, h2Class, leadClass, textLink } from "./ui";
 
 /* Echte Referenz: Website für die Reifencenter Bremen GmbH, seit 27.11.2026 online.
    Dort steht im Footer umgekehrt „Website von QonteX“. Nur Tatsachen nennen, die auf
@@ -54,39 +55,19 @@ export default function Referenz({ tone = "white" }: { tone?: "white" | "fog" })
               ))}
             </ul>
 
-            <a href={URL} target="_blank" rel="noopener" className={`${btnSolid} mt-8`}>
-              reifencenterbremen.de ansehen
-              <span className="sr-only"> (öffnet in neuem Tab)</span>
-            </a>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <a href={URL} target="_blank" rel="noopener" className={btnSolid}>
+                reifencenterbremen.de ansehen
+                <span className="sr-only"> (öffnet in neuem Tab)</span>
+              </a>
+              <Link href="/referenzen/hairvenly/" className={`inline-flex min-h-11 items-center text-[16px] ${textLink}`}>
+                Weitere Referenz: Hairvenly
+              </Link>
+            </div>
           </div>
 
-          {/* Bildschirmfoto der Live-Seite im schlichten Browserrahmen. Das Bild ist ein
-              zusätzlicher Klickbereich; für Tastatur und Screenreader zählt der Button. */}
-          <a
-            href={URL}
-            target="_blank"
-            rel="noopener"
-            tabIndex={-1}
-            aria-hidden
-            className="group block overflow-hidden rounded-[14px] border border-rule bg-white shadow-[0_30px_60px_-32px_rgba(10,18,32,0.45)] lg:sticky lg:top-28 lg:mt-2"
-          >
-            <div className="flex items-center gap-3 border-b border-rule bg-fog px-4 py-2.5">
-              <span className="flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
-              </span>
-              <span className="truncate rounded-md bg-white px-3 py-1 text-[13px] text-muted">
-                reifencenterbremen.de
-              </span>
-            </div>
-            <Image
-              src={bild}
-              alt=""
-              sizes="(min-width: 1024px) 720px, 100vw"
-              className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.015] motion-reduce:transition-none"
-            />
-          </a>
+          {/* Bildschirmfoto der Live-Seite, am Desktop beim Scrollen mitlaufend */}
+          <BrowserFrame src={bild} address="reifencenterbremen.de" href={URL} className="lg:sticky lg:top-28 lg:mt-2" />
         </div>
       </div>
     </section>

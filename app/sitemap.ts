@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LEISTUNGEN.map((o) => entry(offerHref(o), 0.8)),
     ...LOESUNGEN.map((o) => entry(offerHref(o), 0.8)),
     entry("/ueber", 0.6),
+    entry("/referenzen", 0.6),
+    entry("/referenzen/hairvenly", 0.6),
     entry("/kontakt", 0.7),
     ...IT_OFFERS.map((o) => entry(offerHref(o), 0.4)),
   ];
