@@ -10,13 +10,18 @@ import { container, textLink } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 import hairvenly from "@/public/images/referenzen/hairvenly-desktop.webp";
 import reifencenter from "@/public/images/referenz-reifencenter.webp";
+import finanzCockpit from "@/public/images/projekte/finanz-cockpit/finanzen-desktop.webp";
+import kiChatbot from "@/public/images/projekte/ki-chatbot/posteingang-desktop.webp";
+import kiFarbberatung from "@/public/images/projekte/ki-farbberatung/ergebnis-desktop.webp";
+import packplatz from "@/public/images/projekte/packplatz/packen-desktop.webp";
 
-/* Übersicht der echten Referenzen. Nur Kunden aufnehmen, deren Website von QonteX stammt. */
+/* Übersicht der echten Referenzen. Websites: nur Kunden, deren Website von QonteX stammt.
+   Software-Projekte: echte Projekte, gezeigt mit Beispieldaten (Hinweis auf der Projektseite). */
 
 export const metadata: Metadata = pageMeta({
-  title: "Referenzen: Websites von QonteX",
+  title: "Referenzen: Software und Websites von QonteX",
   description:
-    "Websites, die QonteX für Kunden gebaut hat: der Online-Shop von Hairvenly und die Website des Reifencenters Bremen.",
+    "Projekte, die QonteX für Kunden gebaut hat: der KI-Chatbot und das Finanz-Cockpit für Hairvenly, der Online-Shop von Hairvenly und die Website des Reifencenters Bremen.",
   path: "/referenzen/",
 });
 
@@ -51,6 +56,47 @@ const REFERENZEN: Ref[] = [
   },
 ];
 
+type Projekt = { name: string; what: string; text: string; image: StaticImageData; address: string; page: string; demo?: string };
+
+const PROJEKTE: Projekt[] = [
+  {
+    name: "KI-Chatbot für Instagram und WhatsApp",
+    what: "Software · für Hairvenly, gezeigt mit Beispieldaten",
+    text: "Beantwortet Kundenfragen in Sekunden, empfiehlt Produkte, findet Bestellungen und bucht Termine. Heikle Fälle landen mit fertigem Entwurf beim Team.",
+    image: kiChatbot,
+    address: "Chat-Posteingang · Demo",
+    page: "/referenzen/ki-chatbot/",
+    demo: "/live-demo/chatbot/",
+  },
+  {
+    name: "KI-Farbberatung per Foto",
+    what: "Software · für Hairvenly, gezeigt mit Beispieldaten",
+    text: "Kundinnen laden ein Foto hoch, die KI erkennt Helligkeit, Unterton und Farbverlauf und empfiehlt die passenden Extensions. Lernt aus den Korrekturen von Friseurinnen.",
+    image: kiFarbberatung,
+    address: "Farbberatung im Shop · Demo",
+    page: "/referenzen/ki-farbberatung/",
+    demo: "/live-demo/farbberatung/",
+  },
+  {
+    name: "Packplatz mit Scanner",
+    what: "Software · für Hairvenly, gezeigt mit Beispieldaten",
+    text: "Jeder Artikel wird vor dem Versand gegen die Shopify-Bestellung gescannt. Falsche Ware fällt am Tisch auf, jedes Paket bekommt ein Beweisfoto.",
+    image: packplatz,
+    address: "Packplatz · Demo",
+    page: "/referenzen/packplatz/",
+    demo: "/live-demo/packplatz/",
+  },
+  {
+    name: "Finanz-Cockpit mit Liquiditätsvorschau",
+    what: "Software · für Hairvenly, gezeigt mit Beispieldaten",
+    text: "Kontostand der nächsten Monate mit allen Zahlungen und Steuerterminen, Umsatzsteuer Monat für Monat, Steuer-Hochrechnung und Gesundheits-Check.",
+    image: finanzCockpit,
+    address: "Finanz-Cockpit · Demo",
+    page: "/referenzen/finanz-cockpit/",
+    demo: "/live-demo/liquiditaet/",
+  },
+];
+
 export default function ReferenzenPage() {
   return (
     <>
@@ -59,12 +105,48 @@ export default function ReferenzenPage() {
         <PageHeader
           crumbs={[{ label: "Referenzen" }]}
           title="Referenzen"
-          intro="Websites, die wir für Kunden gebaut haben und die heute online sind."
+          intro="Software und Websites, die wir für Kunden gebaut haben und die heute im Einsatz sind."
         />
 
-        <section aria-label="Referenzen" className="bg-white">
+        <section aria-labelledby="projekte-heading" className="bg-white">
+          <div className={`${container} pt-20 lg:pt-28`}>
+            <h2 id="projekte-heading" className="text-[clamp(1.7rem,5.6vw,2rem)] leading-[1.12] sm:text-[2.15rem]">
+              Software-Projekte
+            </h2>
+            <ul className="mt-8 border-t border-ink/80">
+              {PROJEKTE.map((p) => (
+                <li
+                  key={p.name}
+                  className="grid gap-x-14 gap-y-6 border-b border-rule py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:py-14"
+                >
+                  <BrowserFrame src={p.image} address={p.address} />
+                  <div>
+                    <h3 className="text-[clamp(1.6rem,5vw,2rem)] leading-[1.12]">{p.name}</h3>
+                    <p className="mt-2 text-[15.5px] font-medium text-signal-ink">{p.what}</p>
+                    <p className="mt-4 max-w-[34rem] text-[17px] leading-relaxed text-muted">{p.text}</p>
+                    <p className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[16px]">
+                      <Link href={p.page} className={`inline-flex min-h-11 items-center ${textLink}`}>
+                        Mehr zum Projekt
+                      </Link>
+                      {p.demo && (
+                        <Link href={p.demo} className={`inline-flex min-h-11 items-center ${textLink}`}>
+                          Live-Demo ausprobieren
+                        </Link>
+                      )}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="websites-heading" className="bg-white">
           <div className={`${container} py-20 lg:py-28`}>
-            <ul className="border-t border-ink/80">
+            <h2 id="websites-heading" className="text-[clamp(1.7rem,5.6vw,2rem)] leading-[1.12] sm:text-[2.15rem]">
+              Websites
+            </h2>
+            <ul className="mt-8 border-t border-ink/80">
               {REFERENZEN.map((r) => (
                 <li
                   key={r.name}
@@ -72,7 +154,7 @@ export default function ReferenzenPage() {
                 >
                   <BrowserFrame src={r.image} address={r.address} href={r.page ? undefined : r.url} />
                   <div>
-                    <h2 className="text-[clamp(1.6rem,5vw,2rem)] leading-[1.12]">{r.name}</h2>
+                    <h3 className="text-[clamp(1.6rem,5vw,2rem)] leading-[1.12]">{r.name}</h3>
                     <p className="mt-2 text-[15.5px] font-medium text-signal-ink">{r.what}</p>
                     <p className="mt-4 max-w-[34rem] text-[17px] leading-relaxed text-muted">{r.text}</p>
                     <p className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[16px]">
@@ -93,7 +175,7 @@ export default function ReferenzenPage() {
           </div>
         </section>
 
-        <Cta title="Ihre Website als nächste Referenz?" />
+        <Cta title="Ihr Projekt als nächste Referenz?" />
       </main>
       <Footer />
     </>
