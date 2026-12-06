@@ -332,7 +332,7 @@ export const LOESUNGEN: Offer[] = [
       { title: "Klare Übergabe", text: "Was der Chatbot nicht sicher beantworten kann, geht an einen Menschen." },
     ],
     related: ["/leistungen/ki-entwicklung", "/loesungen/telefon-ki", "/loesungen/crm-automatisierung"],
-    ctaText: "Schicken Sie uns die zehn Fragen, die Ihr Team am häufigsten beantwortet. Wir zeigen Ihnen, wie ein Chatbot damit umgehen würde.",
+    ctaText: "Bringen Sie zum Gespräch die zehn Fragen mit, die Ihr Team am häufigsten beantwortet. Wir zeigen Ihnen, wie ein Chatbot damit umgehen würde.",
   },
   {
     kind: "loesung",

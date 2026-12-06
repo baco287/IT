@@ -84,12 +84,25 @@ export default function ShopHero() {
         tl.to(q("[data-dark]"), { autoAlpha: 0, duration: 0.6, ease: "power1.inOut" }, 4.1)
           .to(q("[data-sign-now]"), { yPercent: -100, autoAlpha: 0, duration: 0.4 }, 4.2)
           .fromTo(q("[data-sign-later]"), { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.4 }, 4.2)
-          .fromTo(q("[data-done]"), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 4.4);
+          .fromTo(q("[data-done]"), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 4.4)
+          // Liste rückt unter die Überschrift „4 von 4 erledigt“, keine Lücke im Fenster
+          .to(
+            q("[data-card]"),
+            {
+              y: () => {
+                const card = q("[data-card]")[0] as HTMLElement;
+                const done = q("[data-done]")[0] as HTMLElement;
+                return done.offsetTop + done.offsetHeight + 10 - card.offsetTop;
+              },
+              duration: 0.5,
+            },
+            4.3,
+          );
 
         ScrollTrigger.create(
           pin
-            ? { trigger: section, start: "top top+=72", end: "+=1000", pin: true, scrub: 0.6, animation: tl }
-            : { trigger: win, start: "top 45%", end: "+=700", scrub: 0.6, animation: tl },
+            ? { trigger: section, start: "top top+=72", end: "+=1000", pin: true, scrub: 0.6, animation: tl, invalidateOnRefresh: true }
+            : { trigger: win, start: "top 45%", end: "+=700", scrub: 0.6, animation: tl, invalidateOnRefresh: true },
         );
       };
 
@@ -146,7 +159,7 @@ export default function ShopHero() {
           {/* Ihr Betrieb heute */}
           <li ref={today} className="w-[68%] flex-none snap-start sm:w-[40%] lg:w-auto lg:flex-1">
             <div className={sign} aria-hidden>
-              <span data-sign-now>IHR BETRIEB HEUTE</span>
+              <span data-sign-now className="hero-now">IHR BETRIEB HEUTE</span>
               <span data-sign-later className="hero-later absolute inset-0 grid place-items-center text-signal">
                 IHR BETRIEB MORGEN
               </span>
@@ -165,9 +178,9 @@ export default function ShopHero() {
                     </p>
                   </div>
                   {/* Dunkle Scheibe, solange es Zettel gibt */}
-                  <div data-dark className="absolute inset-0 z-10 bg-gradient-to-b from-[#1b2739] to-[#121c2c]" />
+                  <div data-dark className="hero-dark absolute inset-0 z-10 bg-gradient-to-b from-[#1b2739] to-[#121c2c]" />
                   {NOTES.map((n, i) => (
-                    <div key={n.hand} data-note className={`absolute z-20 w-[47%] ${NOTE_POS[i]}`}>
+                    <div key={n.hand} data-note className={`hero-note absolute z-20 w-[47%] ${NOTE_POS[i]}`}>
                       <div
                         className={`note relative min-h-[4.6rem] px-2.5 py-2 text-[clamp(1rem,1.25vw,1.18rem)] [rotate:var(--tilt)] ${
                           n.paper ? "is-paper" : ""
@@ -212,7 +225,7 @@ export default function ShopHero() {
 
           {SHOPS.map((s) => (
             <li key={s.name} className="w-[68%] flex-none snap-start sm:w-[40%] lg:w-auto lg:flex-1">
-              <Link href={s.href} className="group block rounded-[8px]">
+              <Link href={s.href} className="group block rounded-[8px] transition-transform duration-500 [transition-timing-function:var(--ease-out-quart)] hover:-translate-y-1.5 motion-reduce:transition-none">
                 <div className={sign} aria-hidden>
                   {s.sign}
                 </div>
@@ -222,7 +235,7 @@ export default function ShopHero() {
                       src={s.image}
                       alt=""
                       sizes="(min-width: 1024px) 230px, 68vw"
-                      className="absolute inset-0 h-full w-full object-cover"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [transition-timing-function:var(--ease-out-quart)] group-hover:scale-[1.06] motion-reduce:transition-none"
                     />
                   </div>
                 </div>

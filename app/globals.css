@@ -350,9 +350,9 @@
 .nav-fx::after {
   content: "";
   position: absolute;
-  left: 0.25rem;
-  right: 0.25rem;
-  bottom: 18px;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 4px;
   height: 2px;
   background: currentColor;
   transform: scaleX(0);
@@ -371,7 +371,7 @@
     background-color 320ms var(--ease-out-quart);
 }
 .lift-fx:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
 }
 
 /* Wortmarke: das X dreht sich */
@@ -513,15 +513,22 @@ a:hover .shop-glass img,
   background-position: right 14px center;
   background-size: 16px;
 }
-/* Ohne Bewegung gibt es keinen „Morgen“-Zustand im Seitenkopf: ganz ausblenden statt unsichtbar */
+/* Ohne Bewegung (oder ohne JS) zeigt der Seitenkopf gleich den fertigen Zustand „Ihr Betrieb
+   morgen · 4 von 4 erledigt“: ein sauberes Bild statt halb verdeckter Zettel */
 html:not(.motion) .hero-later {
+  opacity: 1;
+  visibility: visible;
+}
+html:not(.motion) .hero-now,
+html:not(.motion) .hero-note,
+html:not(.motion) .hero-dark {
   display: none;
+}
+html:not(.motion) .hero-card {
+  top: 4.6rem;
+  bottom: auto;
 }
 .motion .hero-rowbox {
   opacity: 0;
 }
 
-/* Menü: Fokusrahmen nach innen, damit er am oberen Bildrand nicht abgeschnitten wird */
-.nav-fx:focus-visible {
-  outline-offset: -8px;
-}

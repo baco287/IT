@@ -10,7 +10,7 @@ function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
     <nav aria-label="Pfadnavigation" className="mb-8 text-[14px] text-muted lg:mb-10">
       <ol className="flex flex-wrap items-center gap-x-2">
         <li>
-          <Link href="/" className="inline-flex min-h-11 items-center transition-colors hover:text-ink">
+          <Link href="/" className="inline-flex min-h-11 items-center bg-[linear-gradient(#f6e58d,#f6e58d)] bg-[length:100%_0%] bg-[position:0_72%] bg-no-repeat transition-[color,background-size] duration-300 hover:bg-[length:100%_40%] hover:text-ink">
             Startseite
           </Link>
         </li>
@@ -20,7 +20,7 @@ function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
               /
             </span>
             {c.href ? (
-              <Link href={c.href} className="inline-flex min-h-11 items-center transition-colors hover:text-ink">
+              <Link href={c.href} className="inline-flex min-h-11 items-center bg-[linear-gradient(#f6e58d,#f6e58d)] bg-[length:100%_0%] bg-[position:0_72%] bg-no-repeat transition-[color,background-size] duration-300 hover:bg-[length:100%_40%] hover:text-ink">
                 {c.label}
               </Link>
             ) : (

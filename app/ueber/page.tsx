@@ -3,7 +3,6 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
-import Process from "@/components/Process";
 import Cta from "@/components/Cta";
 import { PROMISES } from "@/components/home/Industries";
 import { SplitSection, btnSolidLg, container, textLink } from "@/components/ui";
@@ -88,8 +87,6 @@ export default function UeberPage() {
             </ul>
           </div>
         </section>
-
-        <Process id="ablauf" />
 
         <section aria-labelledby="unternehmen-heading" className="bg-fog">
           <div className={`${container} grid gap-x-16 gap-y-6 py-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:py-20`}>

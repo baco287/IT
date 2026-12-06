@@ -206,9 +206,9 @@ export default function BookingDemo() {
 
   if (!mounted) {
     return (
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_0.8fr]">
-        <div className="h-[40rem] animate-pulse rounded-2xl border border-line bg-soft" aria-hidden />
-        <div className="h-[40rem] animate-pulse rounded-2xl border border-line bg-soft" aria-hidden />
+      <div>
+        {/* Höhe wie die fertige Demo je Breite (gemessen), damit beim Laden nichts springt */}
+        <div className="h-[127rem] animate-pulse rounded-2xl border border-line bg-soft sm:h-[118rem] lg:h-[86rem] xl:h-[63rem]" aria-hidden />
         <span className="sr-only">Demo wird geladen …</span>
       </div>
     );
@@ -228,8 +228,8 @@ export default function BookingDemo() {
               role="tab"
               aria-selected={active}
               onClick={() => switchScenario(s.id)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-[15px] font-semibold transition-colors duration-200 ${
-                active ? "bg-ink text-white" : "text-ink/70 hover:text-ink"
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-[15px] font-semibold transition-colors duration-300 ${
+                active ? "bg-ink text-white" : "text-ink/70 hover:bg-ink/[0.07] hover:text-ink"
               }`}
             >
               <Icon size={17} strokeWidth={2} className={active ? "text-teal" : ""} aria-hidden />
@@ -313,7 +313,7 @@ export default function BookingDemo() {
                   <button
                     type="button"
                     onClick={() => setChatOpen(true)}
-                    className="pointer-events-auto inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[var(--d-launch)] py-3 pl-4 pr-5 text-sm font-semibold text-[var(--d-launch-ink)] shadow-[0_14px_36px_-10px_rgba(0,0,0,0.7)] transition-opacity duration-200 hover:opacity-90"
+                    className="pointer-events-auto inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[var(--d-launch)] py-3 pl-4 pr-5 text-sm font-semibold text-[var(--d-launch-ink)] shadow-[0_14px_36px_-10px_rgba(0,0,0,0.7)] transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none"
                   >
                     <MessageCircle size={19} strokeWidth={2.1} aria-hidden />
                     {scenario.chatLabel}

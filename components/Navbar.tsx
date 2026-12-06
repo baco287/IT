@@ -80,7 +80,7 @@ function DesktopGroup({
           if (open) onClose();
           else onOpen();
         }}
-        className={`nav-fx relative inline-flex h-[72px] items-center gap-1 px-1 text-[15px] font-medium transition-colors ${
+        className={`nav-fx relative inline-flex h-11 items-center gap-1 rounded-[6px] px-2 text-[15px] font-medium transition-colors ${
           active || open ? "text-ink" : "text-muted hover:text-ink"
         }`}
       >
@@ -91,14 +91,14 @@ function DesktopGroup({
           className={`transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
           aria-hidden
         />
-        {active && <span className="absolute inset-x-1 bottom-[18px] h-0.5 bg-signal-ink" aria-hidden />}
+        {active && <span className="absolute inset-x-2 bottom-1 h-0.5 bg-signal-ink" aria-hidden />}
       </button>
 
       {/* Nur geöffnet im Dokument: Links im zugeklappten Menü wären sonst unsichtbare Tab-Ziele */}
       {open && (
       <div
         id={panelId}
-        className="absolute left-1/2 top-[64px] z-50 w-[27rem] -translate-x-1/2 pt-2"
+        className="absolute left-1/2 top-full z-50 w-[27rem] -translate-x-1/2 pt-4"
       >
         <div className="rounded-[18px] border border-rule bg-white p-2 shadow-[0_24px_60px_-24px_rgba(10,18,32,0.35)]">
           <ul>
@@ -185,7 +185,7 @@ export default function Navbar() {
         </Link>
 
         <nav aria-label="Hauptnavigation" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-5">
             {NAV.map((item) => {
               if (item.kind === "group") {
                 const group = NAV_GROUPS[item.key];
@@ -207,12 +207,12 @@ export default function Navbar() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`nav-fx relative inline-flex h-[72px] items-center px-1 text-[15px] font-medium transition-colors ${
+                    className={`nav-fx relative inline-flex h-11 items-center rounded-[6px] px-2 text-[15px] font-medium transition-colors ${
                       active ? "text-ink" : "text-muted hover:text-ink"
                     }`}
                   >
                     {item.label}
-                    {active && <span className="absolute inset-x-1 bottom-[18px] h-0.5 bg-signal-ink" aria-hidden />}
+                    {active && <span className="absolute inset-x-2 bottom-1 h-0.5 bg-signal-ink" aria-hidden />}
                   </Link>
                 </li>
               );
