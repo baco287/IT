@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Nanum_Pen_Script } from "next/font/google";
 import "./globals.css";
+import PageTransition from "@/components/PageTransition";
 import { COMPANY, SITE_DESCRIPTION } from "@/lib/company";
 import { OG_IMAGE } from "@/lib/seo";
 
@@ -13,8 +14,17 @@ const archivo = Archivo({
   display: "swap",
 });
 
+/* Handschrift nur für die Notizzettel (Konzept „Von Zettel zu System“, DESIGN.md) */
+const hand = Nanum_Pen_Script({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-hand",
+  display: "swap",
+  preload: false,
+});
+
 export const viewport: Viewport = {
-  themeColor: "#0a1220",
+  themeColor: "#ffffff",
 };
 
 export const metadata: Metadata = {
@@ -70,7 +80,16 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="de" className={archivo.variable}>
+    <html lang="de" className={`${archivo.variable} ${hand.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Vor dem ersten Bild: Klassen für „JS aktiv“ und „Bewegung erlaubt“ (Zustände im Seitenkopf) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")',
+          }}
+        />
+      </head>
       <body>
         {/* Sprunglink für Tastatur- und Screenreader-Nutzer – erst bei Fokus sichtbar */}
         <a
@@ -84,6 +103,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        <PageTransition />
       </body>
     </html>
   );

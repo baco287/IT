@@ -307,3 +307,199 @@
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Bewegungssystem „abtippen und einsortieren“ (DESIGN.md)             */
+/* ------------------------------------------------------------------ */
+/* Hauptknöpfe: Füllung schiebt sich von links ein, Text wechselt die Farbe */
+.btn-fx {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn-fx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fx, currentColor);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-out-quart);
+}
+.btn-fx:hover::before {
+  transform: scaleX(1);
+}
+.btn-fx:active {
+  transform: translateY(1px);
+}
+.fx-signal {
+  --fx: #ffffff;
+}
+.fx-ghost-dark {
+  --fx: #ffffff;
+}
+.fx-solid {
+  --fx: var(--color-signal);
+}
+.fx-ghost-light {
+  --fx: var(--color-night);
+}
+
+/* Menüpunkte: Unterstrich zieht von links ein */
+.nav-fx::after {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: 18px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-out-quart);
+}
+.nav-fx:hover::after {
+  transform: scaleX(1);
+}
+
+/* Zeilen und Karten: heben sich leicht an */
+.lift-fx {
+  transition:
+    transform 320ms var(--ease-out-quart),
+    border-color 320ms var(--ease-out-quart),
+    background-color 320ms var(--ease-out-quart);
+}
+.lift-fx:hover {
+  transform: translateY(-2px);
+}
+
+/* Wortmarke: das X dreht sich */
+.mark-x {
+  display: inline-block;
+  transition: transform 520ms var(--ease-out-quart);
+}
+a:hover .mark-x {
+  transform: rotate(90deg);
+}
+
+/* ------------------------------------------------------------------ */
+/* Zettel (nur hier kommt die Handschrift vor)                          */
+/* ------------------------------------------------------------------ */
+.note {
+  font-family: var(--font-hand), "Comic Sans MS", cursive;
+  background: #f6e58d;
+  color: #262626;
+  line-height: 1.02;
+  box-shadow:
+    0 12px 18px -12px rgb(10 18 32 / 0.55),
+    0 1px 0 rgb(0 0 0 / 0.05);
+}
+.note.is-paper {
+  background: #fffdf6;
+}
+.note::before {
+  /* Klebestreifen */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 44px;
+  height: 14px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgb(255 255 255 / 0.6);
+}
+
+/* Schaufenster: Blick fällt beim Überfahren tiefer in die Seite */
+.shop-glass img {
+  object-position: top left;
+  transition: object-position 900ms var(--ease-out-quart);
+}
+a:hover .shop-glass img,
+.shop-glass img:hover {
+  object-position: 0 22%;
+}
+
+/* Seitenwechsel: ein Blatt in Navy zieht von unten über die Seite (2 × 0,32 s) */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--color-night);
+  visibility: hidden;
+  pointer-events: none;
+  clip-path: inset(100% 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-fx::before,
+  .nav-fx::after,
+  .lift-fx,
+  .mark-x,
+  .shop-glass img {
+    transition: none;
+  }
+  .lift-fx:hover {
+    transform: none;
+  }
+}
+
+/* Seitenkopf der Startseite: verborgene Zustände nur, wenn JS läuft und Bewegung erlaubt ist
+   (Klasse `motion` setzt ein kleines Skript im <head> vor dem ersten Bild) */
+.hero-later {
+  opacity: 0;
+  visibility: hidden;
+}
+.motion .hero-row {
+  clip-path: inset(0 100% 0 0);
+}
+.motion .hero-badge {
+  opacity: 0;
+}
+/* Ruhezustand: der oberste Zettel bewegt sich leicht im Luftzug */
+.motion .note-sway {
+  animation: note-sway 4.5s ease-in-out infinite alternate;
+}
+@keyframes note-sway {
+  from {
+    rotate: var(--tilt);
+  }
+  to {
+    rotate: calc(var(--tilt) + 1.6deg);
+  }
+}
+.motion .hero-card {
+  opacity: 0;
+}
+
+/* Zettel → Zeile in den Seitenköpfen: einmaliges Abtippen beim Laden */
+.motion .note-row {
+  animation: note-row-in 600ms var(--ease-out-quart) 350ms both;
+}
+.motion .note-row-text {
+  animation: note-row-type 700ms steps(18) 800ms both;
+}
+.motion .note-row-badge {
+  animation: note-row-badge 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 1500ms both;
+}
+@keyframes note-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes note-row-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes note-row-badge {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}

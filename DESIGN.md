@@ -1,0 +1,127 @@
+# DESIGN.md – qontex.de nach dem /awwwards-Ablauf
+
+Stand 06.12.2026. Planung für einen Umbau der Website mit dem Skill `/awwwards`
+(`~/.claude/skills/awwwards`). Noch nichts davon ist gebaut oder online. Ausgangsnote der
+heutigen Seite: `.jury/qontex.de/scorecard.md` (lokal, nicht im Git).
+
+## Phase 0 · Brief
+
+| | |
+|---|---|
+| Wer | QonteX, IT- und KI-Dienstleister (Sitz Berlin, Kunden u. a. in Bremen). Baut KI-Agenten (WhatsApp, Telefon), Automatisierungen, Websites und Software. |
+| Für wen | Inhaberinnen und Inhaber kleiner und mittlerer Betriebe: Werkstatt, Salon, Praxis, Gastronomie, Händler. Keine Techniker. |
+| Job der Seite | Anfragen holen („Projekt besprechen“, Anruf, WhatsApp). Zeigen, dass QonteX echte Betriebe digital gemacht hat. |
+| Echtes Material | Referenzen mit Live-Seiten: Reifencenter Bremen, Hairvenly, Greenfix Service, KFZ-Zulassungsprofis. Marke QX in Navy/Cyan (auch Instagram, Videos). Nummer +49 160 95257592. |
+| Sprache | Deutsch, Sie-Ansprache. |
+| Rahmen | Bestehender Stack bleibt: Next.js 15, statischer Export, Tailwind 4, Archivo. Hausregeln aus `../CLAUDE.md` (keine KI-Merkmale). Nichts Erfundenes als echt ausgeben. |
+
+**Annahmen** (bitte bestätigen oder ersetzen): Die vier Referenzen dürfen namentlich mit
+Bildschirmfoto gezeigt werden. Es gibt keine Kundenstimmen, Zahlen oder Logos, die wir zeigen
+dürfen, außer dem, was auf den Live-Seiten der Kunden steht.
+
+## Phase 1 · Drei Konzepte
+
+| | A · Kontext (Name) | B · Vom Zettel zum System (Arbeitsweise der Kunden) | C · Schaufenster (die echten Kunden) |
+|---|---|---|---|
+| Idee in einem Satz | Eine einzelne Nachricht bekommt beim Scrollen Stück für Stück ihren Kontext, bis aus ihr ein erledigter Auftrag geworden ist. | Die Seite beginnt als Zettelwirtschaft aus Notizen, und beim Scrollen wird jeder Zettel abgetippt, geordnet und in ein System einsortiert. | Die Seite ist eine Ladenzeile: Jedes Schaufenster gehört einem echten Kunden und zeigt, was QonteX dahinter gebaut hat. |
+| Anker | Der Name: QonteX klingt wie „Kontext“, und genau das liefern die Agenten: Wissen, wer schreibt, was frei ist, was zu tun ist. | So arbeiten die Kunden heute wirklich: Rückrufzettel, WhatsApp-Chaos, Termine im Kopf. | Die Kunden sind echte Läden vor Ort mit Live-Seiten (Reifencenter, Hairvenly, Greenfix, KFZ-Zulassungsprofis). |
+| Layout-Regel | Eine Nachricht in der Mitte jedes Abschnitts, Kontext dockt an Linien an | Links Handschrift auf Zetteln, rechts dieselben Dinge als saubere Zeilen | Fensterreihe mit Glas, Beschriftung wie Schaufensterfolie |
+| Bewegungsverb | andocken: einrasten mit kurzem Nachschwingen | glätten und einsortieren | Licht geht an |
+| Schrift | Archivo breit, Mono für Uhrzeiten | Archivo + eine Handschrift für die Zettel | Archivo breit als Schaufensterbeschriftung |
+| Signatur-Moment | Die Nachricht wandert durch die Seite, an jedem Abschnitt rastet ein Kontext-Baustein ein | Ein Zettel wird beim Scrollen glatt, die Handschrift tippt sich in die Systemschrift um und fällt in die passende Zeile | Beim Vorbeiscrollen geht in jedem Fenster das Licht an und die echte Seite des Kunden erscheint |
+| Bild zum Teilen | Die Nachricht mit allen angedockten Bausteinen | Halb Zettelchaos, halb sauberes System | Eine Reihe erleuchteter Fenster mit echten Kundenseiten |
+| Gefühl in 3 s | „Die verstehen meine Anfragen.“ | „Das bin ich, und das geht auch anders.“ | „Die haben das schon für Läden wie meinen gemacht.“ |
+| Originalität / Passung / Machbarkeit / Übertragbarkeit (1–5, Übertragbarkeit: weniger ist besser) | 4 / 4 / 4 / 2 | 3 / 5 / 4 / 3 | 4 / 5 / 3 / 2 |
+
+**Empfehlung: C · Schaufenster.** Es ist das einzige Konzept, das nur QonteX haben kann (echte
+Kunden mit Live-Seiten), und es erfüllt Sezers Ziel „die Website ist unsere eigene Werbung“ am
+direktesten. Machbarkeit 3, weil es gute Bildschirmfotos und eine Handy-Lösung für die
+Fensterreihe braucht (wischen statt Reihe). Entscheidung trifft Sezer anhand der Bild-Entwürfe
+(Arbeitsweise laut Gedächtnis-Notiz: erst Bilder, dann bauen).
+
+Bild-Entwürfe (nur Seitenkopf, statisches HTML, nicht im Projekt): Desktop und Handy je Konzept,
+erstellt am 06.12.2026.
+
+### D · Mischung aus B und C (auf Sezers Wunsch, 06.12.2026)
+
+Überschrift und Gedanke aus B („Von Zettel zu System.“), die Ladenzeile aus C. Das erste Fenster
+ist „Ihr Betrieb heute“ und voller Notizzettel, daneben die vier echten Kundenseiten mit
+Ladenschild. Signatur-Idee: Beim Scrollen wird ein Zettel nach dem anderen abgetippt („Rückruf
+Frau Yilmaz: erledigt“), bis auch dieses Fenster aufleuchtet und zur Kontaktaufnahme wird.
+Hell (Weiß/Fog) statt dunkel. Die Zettel sind ausdrücklich ein Beispiel; den echten Kunden wird
+kein „Vorher“ angedichtet.
+
+## Entscheidung (06.12.2026)
+
+Sezer hat **D · Mischung aus B und C** gewählt („Ja, D bauen“). Gebaut wird im Zweig `awwwards`.
+
+### Concept Card
+
+```
+Idea:        Ihr Betrieb hängt heute voller Zettel; wir machen daraus ein System, wie schon bei
+             den Läden nebenan, deren Websites hier im Schaufenster stehen.
+Metaphor:    Eine Ladenzeile mit Schaufenstern und Notizzetteln an der Scheibe
+Signature:   Beim Scrollen wird im Fenster „Ihr Betrieb heute“ ein Zettel nach dem anderen
+             abgetippt und abgehakt, bis das Fenster hell wird (eine Treiber-Variable, GSAP
+             ScrollTrigger mit scrub, Muster „Sticky stage“ aus patterns.md)
+Emotion:     Wiedererkennen („das bin ich“), dann Erleichterung
+Motion verb: abtippen und einsortieren: Zettel hebt sich, wird gerade, wird zur Zeile
+Screenshot:  Das Zettel-Fenster neben vier erleuchteten echten Kundenseiten
+```
+
+## Phase 2 · Art Direction
+
+**Zwei Welten, eine Regel:** Papier (hell) ist die Zettelwelt, Navy ist das System. Wo etwas
+„erledigt“ ist, wird es Navy/Cyan. Der Wechsel von hellem Seitenkopf in den dunklen Abschnitt
+„Was wir entwickeln“ ist der Schritt vom Zettel ins System.
+
+| Rolle | Wert | Einsatz |
+|---|---|---|
+| ground | `#ffffff` | Seitenköpfe, Papier |
+| pavement | `#eef2f6` (fog) | Bürgersteig unter der Ladenzeile, helle Wechselflächen |
+| ink / system | `#0a1220` (night) | Text auf Hell, dunkle Systemflächen, Fensterrahmen |
+| muted | `#4f5d72` | Sekundärtext (≈ 6,5 : 1) |
+| line | `#d8e0ea` (rule) | Linien |
+| accent | `#0b63c4` auf Hell, `#4cc9f0` auf Dunkel | Links, Fokus, „erledigt“-Markierung im System |
+| note | `#f6e58d`, Papier `#fffdf6` | nur Notizzettel (Materialfarbe, sonst nirgends) |
+
+- **Schrift:** Archivo (Breitenachse) für alles; Überschriften `wdth` 108, Laufweite −0,045em,
+  Zeilenabstand 0,9. Handschrift **Nanum Pen Script** ausschließlich auf Zetteln. Keine dritte Familie.
+- **Raster:** Container 78rem, 12 Spalten; die Ladenzeile läuft über die volle Containerbreite,
+  auf dem Handy als Wischreihe (Scroll-Snap), erstes Fenster ist immer „Ihr Betrieb“.
+- **Form:** Flächen 18–20px, Bedienelemente 10px, Ladenschild oben 8px, Fensterrahmen 4px,
+  Zettel eckig (Papier).
+- **Bewegung:** eine Kurve (`--ease-out-quart` / GSAP `power3.out`), klein 0,25 s, Zettel 0,5 s,
+  Abschnitte 0,7 s. Nur `transform`, `opacity`, `clip-path`.
+- **Hover je Rolle:** Hauptknöpfe füllen sich von links mit der Gegenfarbe; Menü: Unterstrich
+  zieht von links ein; Textlinks: Unterstrich rückt hoch und wird kräftiger; Zeilen und Karten
+  heben sich 2px mit Akzentrahmen; Schaufenster: der Blick fällt tiefer in die Seite (Bild
+  rutscht nach oben); Wortmarke: das X dreht sich um 90°.
+- **Ruhezustand:** Der oberste Zettel bewegt sich leicht im Luftzug, solange er nicht erledigt
+  ist. Sonst steht die Seite still (bewusst, Geschäftsseite).
+- **Bewusst weggelassen:** Ladebildschirm, WebGL, Smooth Scroll (Lenis). Der Seitenwechsel ist
+  ein kurzes Blatt, das von unten über die Seite gezogen wird (2 × 0,3 s), nicht unter
+  „Bewegung reduzieren“.
+
+**Generik-Test:** Ein Standardmodell würde bei „IT- und KI-Agentur“ eine dunkle SaaS-Seite mit
+Knoten-Diagramm bauen (so sah die bisherige Seite aus). D ersetzt das durch Papier, Handschrift
+und echte Ladenfassaden. Geändert gegenüber dem ersten Bild-Entwurf: Navigation hell statt
+dunkel, Seitenköpfe aller Unterseiten hell mit je einem eigenen Zettel, damit das Konzept bis zur
+404 trägt.
+
+### Aufbau Startseite
+
+```
+[Kopf hell]  H1 „Von Zettel zu System.“      | Text + Knöpfe
+[Ladenzeile] [Ihr Betrieb heute: Zettel] [Reifencenter] [Hairvenly] [Greenfix] [KFZ-Profis]
+             └ gepinnt: Zettel werden zu Zeilen, Fenster wird hell
+[Navy]       Was wir entwickeln (System)
+[Fog]        Anwendungsbeispiele
+[Weiß]       So arbeiten wir
+[Fog]        Technik
+[Weiß]       Für wen wir arbeiten
+[Fog]        Häufige Fragen
+[Navy]       Kontakt · Footer
+```
+Der bisherige Reifencenter-Abschnitt entfällt auf der Startseite (steckt in der Ladenzeile),
+bleibt aber auf `/leistungen/webentwicklung/`.

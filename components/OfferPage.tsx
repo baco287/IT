@@ -6,7 +6,7 @@ import Process from "./Process";
 import Cta from "./Cta";
 import Referenz from "./Referenz";
 import FlowDiagram from "./viz/FlowDiagram";
-import { CheckList, Note, SplitSection, btnGhostDarkLg, btnSignalLg, container, rowLink, textLinkDark } from "./ui";
+import { CheckList, Note, SplitSection, btnGhostLightLg, btnSolidLg, container, rowLink, textLinkDark } from "./ui";
 import { EXAMPLES } from "@/lib/examples";
 import { offerByPath, offerHref, type Offer } from "@/lib/offers";
 import { COMPANY, CTA_LABEL } from "@/lib/company";
@@ -17,19 +17,20 @@ const KIND: Record<Offer["kind"], { label: string; href: string }> = {
   it: { label: "Leistungen", href: "/leistungen" },
 };
 
-/* Rechte Spalte im Seitenkopf: Anwendungsbeispiel als Ablauf, sonst „Für wen?" */
+/* Erster Satz eines Textes (für kurze Verweise) */
+const firstSentence = (s: string) => (s.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s);
+
+/* Rechte Spalte im Seitenkopf: dunkle Systemfläche (Anwendungsbeispiel als Ablauf, sonst
+   „Für wen?“). Darauf klebt ein Zettel mit dem Problem, wie es heute klingt. */
 function HeaderAside({ offer }: { offer: Offer }) {
   const example = offer.example ? EXAMPLES[offer.example] : null;
-  if (!example) {
-    return (
-      <div className="rounded-[20px] border border-edge bg-night-2 p-6 sm:p-8">
-        <h2 className="text-[1.3rem] text-white">Für wen eignet sich das?</h2>
-        <p className="mt-3 text-[16.5px] leading-relaxed text-haze">{offer.audience}</p>
-      </div>
-    );
-  }
-  return (
-    <figure className="rounded-[20px] border border-edge bg-night-2 p-6 sm:p-8">
+  const panel = !example ? (
+    <div className="on-dark rounded-[20px] border border-edge bg-night-2 p-6 sm:p-8">
+      <h2 className="text-[1.3rem] text-white">Für wen eignet sich das?</h2>
+      <p className="mt-3 text-[16.5px] leading-relaxed text-haze">{offer.audience}</p>
+    </div>
+  ) : (
+    <figure className="on-dark rounded-[20px] border border-edge bg-night-2 p-6 pt-10 sm:p-8 sm:pt-12">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <figcaption className="text-[1.25rem] font-[620] leading-snug text-white [font-variation-settings:'wdth'_104]">
           {example.title}
@@ -41,6 +42,15 @@ function HeaderAside({ offer }: { offer: Offer }) {
         <FlowDiagram steps={example.steps} compact />
       </div>
     </figure>
+  );
+  if (!offer.sticky) return panel;
+  return (
+    <div className="relative pt-16 sm:pt-20">
+      <p className="note absolute left-3 top-0 z-10 w-[min(15rem,70%)] px-4 py-3 text-[1.55rem] [rotate:-4deg] sm:left-6 sm:text-[1.75rem]">
+        {offer.sticky}
+      </p>
+      {panel}
+    </div>
   );
 }
 
@@ -77,7 +87,7 @@ export default function OfferPage({ offer }: { offer: Offer }) {
   return (
     <>
       <Navbar />
-      <main id="inhalt">
+      <main id="inhalt" tabIndex={-1} className="outline-none">
         <PageHeader
           title={offer.title}
           intro={offer.intro}
@@ -85,10 +95,10 @@ export default function OfferPage({ offer }: { offer: Offer }) {
           aside={<HeaderAside offer={offer} />}
         >
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="/kontakt" className={btnSignalLg}>
+            <Link href="/kontakt" className={btnSolidLg}>
               {CTA_LABEL}
             </Link>
-            <Link href="#umfang" className={btnGhostDarkLg}>
+            <Link href="#umfang" className={btnGhostLightLg}>
               {offer.scopeTitle}
             </Link>
           </div>
@@ -153,18 +163,20 @@ export default function OfferPage({ offer }: { offer: Offer }) {
               <h2 id="verwandt-heading" className="text-[1.6rem] text-white sm:text-[1.8rem]">
                 Passt dazu
               </h2>
-              <ul className="mt-8 grid gap-4 md:grid-cols-3">
+              {/* Als Zeilen statt gleich großer Karten; Text aus dem Einstieg der Zielseite, damit
+                  er sich nicht mit dem Menü wiederholt */}
+              <ul className="mt-8 border-t border-edge">
                 {related.map((o) => (
                   <li
                     key={o.slug}
-                    className="relative rounded-[18px] border border-edge bg-night-2 p-6 transition-colors hover:border-signal/45"
+                    className="group relative grid gap-x-10 gap-y-1 border-b border-edge py-5 transition-colors duration-300 hover:bg-night-2 md:grid-cols-[17rem_minmax(0,1fr)] md:items-baseline md:px-3"
                   >
-                    <h3 className="text-[1.25rem] text-white">
+                    <h3 className="text-[1.25rem] text-white transition-[transform,color] duration-300 group-hover:translate-x-1.5 group-hover:text-signal motion-reduce:transition-none">
                       <Link href={offerHref(o)} className={rowLink}>
                         {o.name}
                       </Link>
                     </h3>
-                    <p className="mt-2 text-[15.5px] leading-relaxed text-haze">{o.short}</p>
+                    <p className="text-[15.5px] leading-relaxed text-haze">{firstSentence(o.intro)}</p>
                   </li>
                 ))}
               </ul>

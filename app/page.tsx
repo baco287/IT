@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Hero from "@/components/home/Hero";
+import ShopHero from "@/components/home/ShopHero";
 import ServiceGrid from "@/components/home/ServiceGrid";
 import UseCases from "@/components/home/UseCases";
-import Referenz from "@/components/Referenz";
 import Process from "@/components/Process";
 import Technology from "@/components/home/Technology";
 import Industries from "@/components/home/Industries";
@@ -21,10 +20,9 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main id="inhalt">
-        <Hero />
+      <main id="inhalt" tabIndex={-1} className="outline-none">
+        <ShopHero />
         <ServiceGrid />
-        <Referenz />
         <UseCases />
         <Process />
         <Technology />

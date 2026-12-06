@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import OfferRows from "@/components/OfferRows";
 import Cta from "@/components/Cta";
-import { btnGhostDarkLg, btnSignalLg, container, textLink } from "@/components/ui";
+import { btnGhostLightLg, btnSolidLg, container, textLink } from "@/components/ui";
 import { IT_OFFERS, LEISTUNGEN, LOESUNGEN, offerHref } from "@/lib/offers";
 import { CTA_LABEL } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
@@ -21,17 +21,18 @@ export default function LeistungenPage() {
   return (
     <>
       <Navbar />
-      <main id="inhalt">
+      <main id="inhalt" tabIndex={-1} className="outline-none">
         <PageHeader
           title="Leistungen für digitale Abläufe, die funktionieren"
           intro="Wir entwickeln KI-Systeme, automatisieren Prozesse und bauen Websites und Software. Jede Leistung lässt sich einzeln beauftragen. Oft greifen mehrere ineinander, etwa eine Website, deren Anfragen automatisch im CRM landen."
           crumbs={[{ label: "Leistungen" }]}
+          note={{ hand: "Wer macht das alles??", row: "Fünf Leistungen, ein Ansprechpartner", status: "QonteX" }}
         >
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="/kontakt" className={btnSignalLg}>
+            <Link href="/kontakt" className={btnSolidLg}>
               {CTA_LABEL}
             </Link>
-            <Link href="/loesungen" className={btnGhostDarkLg}>
+            <Link href="/loesungen" className={btnGhostLightLg}>
               Konkrete Lösungen ansehen
             </Link>
           </div>
@@ -59,7 +60,7 @@ export default function LeistungenPage() {
                 <li key={o.slug} className="border-b border-rule">
                   <Link
                     href={offerHref(o)}
-                    className="flex min-h-14 items-center text-[17px] font-semibold text-ink decoration-signal-ink decoration-2 underline-offset-4 hover:underline"
+                    className="flex min-h-14 items-center text-[17px] font-semibold text-ink decoration-signal-ink decoration-2 underline-offset-4 transition-transform duration-300 hover:translate-x-1.5 hover:underline motion-reduce:transition-none"
                   >
                     {o.name}
                   </Link>

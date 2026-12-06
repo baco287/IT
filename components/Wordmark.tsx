@@ -7,7 +7,7 @@ export default function Wordmark({ onDark = true, className = "" }: { onDark?: b
         onDark ? "text-white" : "text-ink"
       } ${className}`}
     >
-      Qonte<span className={onDark ? "text-signal" : "text-signal-ink"}>X</span>
+      Qonte<span className={`mark-x ${onDark ? "text-signal" : "text-signal-ink"}`}>X</span>
     </span>
   );
 }

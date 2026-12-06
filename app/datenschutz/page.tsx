@@ -17,7 +17,7 @@ export default function Datenschutz() {
   return (
     <>
       <Navbar />
-      <main id="inhalt" className="mx-auto max-w-3xl px-5 pb-24 pt-14 [overflow-wrap:anywhere] sm:px-8 lg:pt-20">
+      <main id="inhalt" tabIndex={-1} className="outline-none mx-auto max-w-3xl px-5 pb-24 pt-14 [overflow-wrap:anywhere] sm:px-8 lg:pt-20">
         <h1 className="text-[2.2rem] font-bold tracking-tight">
           Datenschutzerklärung
         </h1>

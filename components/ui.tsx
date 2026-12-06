@@ -8,17 +8,19 @@ import { Check } from "lucide-react";
 export const container = "mx-auto w-full max-w-[78rem] px-5 sm:px-8";
 
 /* ---------------------------------------------------------------- Buttons */
+/* Alle Hauptknöpfe füllen sich beim Überfahren von links mit der Gegenfarbe (`.btn-fx` in
+   globals.css). Eine Behandlung für die ganze Seite, passend zum Bewegungsverb „einsortieren“. */
 const btnBase =
-  "inline-flex items-center justify-center gap-2 rounded-[10px] text-center font-semibold leading-snug transition-colors duration-200 motion-reduce:transition-none";
+  "btn-fx inline-flex items-center justify-center gap-2 rounded-[10px] text-center font-semibold leading-snug transition-[color,border-color] duration-300 motion-reduce:transition-none";
 const sizeMd = "min-h-12 px-6 py-3 text-[15.5px]";
 const sizeLg = "min-h-14 px-7 py-3.5 text-[16.5px]";
 
 /* Auf dunklem Grund: Cyan mit dunkler Schrift (≈ 9 : 1) bzw. heller Rahmen */
-const signal = "bg-signal text-night hover:bg-signal-hover";
-const ghostDark = "border border-white/25 text-white hover:border-white/60 hover:bg-white/5";
+const signal = "fx-signal bg-signal text-night";
+const ghostDark = "fx-ghost-dark border border-white/25 text-white hover:border-white hover:text-night";
 /* Auf hellem Grund: Navy mit weißer Schrift bzw. dunkler Rahmen */
-const solid = "bg-night text-white hover:bg-night-3";
-const ghostLight = "border border-ink/25 text-ink hover:border-ink hover:bg-ink/[0.03]";
+const solid = "fx-solid bg-night text-white hover:text-night";
+const ghostLight = "fx-ghost-light border border-ink/25 text-ink hover:border-ink hover:text-white";
 
 export const btnSignal = `${btnBase} ${sizeMd} ${signal}`;
 export const btnSignalLg = `${btnBase} ${sizeLg} ${signal}`;
@@ -27,6 +29,7 @@ export const btnGhostDarkLg = `${btnBase} ${sizeLg} ${ghostDark}`;
 export const btnSolid = `${btnBase} ${sizeMd} ${solid}`;
 export const btnSolidLg = `${btnBase} ${sizeLg} ${solid}`;
 export const btnGhostLight = `${btnBase} ${sizeMd} ${ghostLight}`;
+export const btnGhostLightLg = `${btnBase} ${sizeLg} ${ghostLight}`;
 
 /* Ältere Namen (Demo, Formular, 404) */
 export const btnPrimary = btnSolid;
@@ -34,11 +37,12 @@ export const btnPrimaryLg = btnSolidLg;
 export const btnSecondary = btnGhostLight;
 export const btnOnDark = btnSignal;
 
-/* Textlinks */
-export const textLink =
-  "font-semibold text-signal-ink underline decoration-signal-ink/35 decoration-2 underline-offset-[5px] transition-colors hover:decoration-signal-ink";
-export const textLinkDark =
-  "font-semibold text-signal underline decoration-signal/40 decoration-2 underline-offset-[5px] transition-colors hover:decoration-signal";
+/* Textlinks: Unterstrich rückt beim Überfahren hoch und wird kräftig. `py-[3px]` vergrößert die
+   Tippfläche, ohne die Zeile zu verschieben. */
+const linkMotion =
+  "underline decoration-2 underline-offset-[6px] py-[3px] transition-[text-underline-offset,text-decoration-color] duration-300 hover:underline-offset-[3px] motion-reduce:transition-none";
+export const textLink = `font-semibold text-signal-ink decoration-signal-ink/35 hover:decoration-signal-ink ${linkMotion}`;
+export const textLinkDark = `font-semibold text-signal decoration-signal/40 hover:decoration-signal ${linkMotion}`;
 
 /* Ganze Fläche anklickbar: Der Link trägt nur den Titel, seine Klickfläche liegt über
    dem Element (das dafür „relative" braucht). */

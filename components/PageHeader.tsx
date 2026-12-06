@@ -1,29 +1,30 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { container, keepDash } from "./ui";
+import NoteToRow, { type NoteToRowData } from "./NoteToRow";
 
 export type Crumb = { href?: string; label: string };
 
 function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Pfadnavigation" className="mb-8 text-[14px] text-haze lg:mb-10">
+    <nav aria-label="Pfadnavigation" className="mb-8 text-[14px] text-muted lg:mb-10">
       <ol className="flex flex-wrap items-center gap-x-2">
         <li>
-          <Link href="/" className="inline-flex min-h-11 items-center hover:text-white">
+          <Link href="/" className="inline-flex min-h-11 items-center transition-colors hover:text-ink">
             Startseite
           </Link>
         </li>
         {crumbs.map((c) => (
           <li key={c.label} className="flex items-center gap-2">
-            <span aria-hidden className="text-edge">
+            <span aria-hidden className="text-rule">
               /
             </span>
             {c.href ? (
-              <Link href={c.href} className="inline-flex min-h-11 items-center hover:text-white">
+              <Link href={c.href} className="inline-flex min-h-11 items-center transition-colors hover:text-ink">
                 {c.label}
               </Link>
             ) : (
-              <span className="font-medium text-white" aria-current="page">
+              <span className="font-medium text-ink" aria-current="page">
                 {c.label}
               </span>
             )}
@@ -35,36 +36,39 @@ function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
 }
 
 /**
- * Seitenkopf aller Unterseiten: dunkel wie der Kopf der Startseite.
- * Mit `aside` zweigeteilt (rechts z. B. ein Anwendungsbeispiel oder Kontaktdaten).
+ * Seitenkopf aller Unterseiten: hell wie der Kopf der Startseite (Papier, Konzept „Von Zettel zu
+ * System“). Rechts entweder ein eigenes `aside` (z. B. Anwendungsbeispiel als dunkle Systemfläche)
+ * oder ein `note`: Zettel, der zur erledigten Zeile wird. Ohne beides einspaltig.
  */
 export default function PageHeader({
   title,
   intro,
   crumbs,
   aside,
+  note,
   children,
 }: {
   title: string;
   intro?: string;
   crumbs?: Crumb[];
   aside?: ReactNode;
+  note?: NoteToRowData;
   children?: ReactNode;
 }) {
+  const side = aside ?? (note ? <NoteToRow {...note} /> : null);
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-night">
-      <div className="grid-field pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden />
+    <section className="relative isolate overflow-hidden border-b border-rule bg-white">
       <div className={`${container} pb-16 pt-6 lg:pb-24 lg:pt-8`}>
         {crumbs && <Crumbs crumbs={crumbs} />}
-        <div className={aside ? "grid items-start gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : ""}>
-          <div className={aside ? "" : "max-w-[50rem]"}>
-            <h1 className="text-[clamp(1.95rem,7.6vw,2.4rem)] leading-[1.08] tracking-[-0.02em] text-white sm:text-[2.9rem] lg:text-[3.1rem]">
+        <div className={side ? "grid items-start gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : ""}>
+          <div className={side ? "" : "max-w-[50rem]"}>
+            <h1 className="text-[clamp(2.2rem,8.4vw,2.8rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink [font-variation-settings:'wdth'_108] sm:text-[3.3rem] lg:text-[3.6rem]">
               {keepDash(title)}
             </h1>
-            {intro && <p className="mt-6 max-w-[38rem] text-[1.125rem] leading-[1.65] text-haze sm:text-[1.2rem]">{intro}</p>}
+            {intro && <p className="mt-6 max-w-[38rem] text-[1.125rem] leading-[1.65] text-muted sm:text-[1.2rem]">{intro}</p>}
             {children}
           </div>
-          {aside && <div className="min-w-0">{aside}</div>}
+          {side && <div className="min-w-0">{side}</div>}
         </div>
       </div>
     </section>

@@ -6,7 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import Process from "@/components/Process";
 import Cta from "@/components/Cta";
 import { PROMISES } from "@/components/home/Industries";
-import { SplitSection, btnSignalLg, container } from "@/components/ui";
+import { SplitSection, btnSolidLg, container } from "@/components/ui";
 import { COMPANY, CTA_LABEL } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
 
@@ -44,14 +44,15 @@ export default function UeberPage() {
   return (
     <>
       <Navbar />
-      <main id="inhalt">
+      <main id="inhalt" tabIndex={-1} className="outline-none">
         <PageHeader
           title="Wir verbinden Software, KI und bestehende Systeme zu durchgängigen Abläufen."
           intro="QonteX ist ein IT- und KI-Dienstleister für Unternehmen aller Branchen. Wir entwickeln KI-Agenten, automatisieren Geschäftsprozesse und bauen Websites und individuelle Software. Jede Lösung messen wir daran, ob sie Ihrem Team im Alltag Arbeit abnimmt."
           crumbs={[{ label: "Über QonteX" }]}
+          note={{ hand: "Wer steckt eigentlich dahinter?", row: "IT, KI und Automatisierung", status: "QonteX" }}
         >
           <div className="mt-9">
-            <Link href="/kontakt" className={btnSignalLg}>
+            <Link href="/kontakt" className={`${btnSolidLg} w-full sm:w-auto`}>
               {CTA_LABEL}
             </Link>
           </div>

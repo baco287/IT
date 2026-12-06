@@ -17,19 +17,19 @@ function Item({ faq, index }: { faq: FaqEntry; index: number }) {
       <h3>
         <button
           type="button"
-          className="flex min-h-16 w-full items-center justify-between gap-5 py-4 text-left"
+          className="group flex min-h-16 w-full items-center justify-between gap-5 py-4 text-left"
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen(!open)}
         >
-          <span className="font-[family-name:var(--font-body)] text-[17px] font-semibold leading-snug text-ink">
+          <span className="font-[family-name:var(--font-body)] text-[17px] font-semibold leading-snug text-ink transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
             {faq.q}
           </span>
           <Plus
             size={20}
             strokeWidth={2.2}
-            className={`flex-none text-signal-ink transition-transform duration-200 motion-reduce:transition-none ${
-              open ? "rotate-45" : ""
+            className={`flex-none text-signal-ink transition-transform duration-300 motion-reduce:transition-none ${
+              open ? "rotate-45" : "group-hover:rotate-90"
             }`}
             aria-hidden
           />

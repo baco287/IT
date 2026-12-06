@@ -10,17 +10,21 @@ import { container, textLink } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 import hairvenly from "@/public/images/referenzen/hairvenly-desktop.webp";
 import reifencenter from "@/public/images/referenz-reifencenter.webp";
+import greenfix from "@/public/images/referenzen/greenfix-desktop.webp";
+import kfz from "@/public/images/referenzen/kfz-zulassungsprofis-desktop.webp";
 
-/* Übersicht der echten Referenzen. Nur Kunden aufnehmen, deren Website von QonteX stammt. */
+/* Übersicht der echten Referenzen. Nur Seiten aufnehmen, die von QonteX stammen und online sind.
+   `id` ist das Sprungziel für die Schaufenster der Startseite (/referenzen/#id). */
 
 export const metadata: Metadata = pageMeta({
   title: "Referenzen: Websites von QonteX",
   description:
-    "Websites, die QonteX für Kunden gebaut hat: der Online-Shop von Hairvenly und die Website des Reifencenters Bremen.",
+    "Websites von QonteX, alle online: Hairvenly, Reifencenter Bremen, Greenfix Service und KFZ-Zulassungsprofis.",
   path: "/referenzen/",
 });
 
 type Ref = {
+  id: string;
   name: string;
   what: string;
   text: string;
@@ -33,6 +37,7 @@ type Ref = {
 
 const REFERENZEN: Ref[] = [
   {
+    id: "hairvenly",
     name: "Hairvenly",
     what: "Website mit Online-Shop · Echthaar Extensions, Bremen",
     text: "Shop mit Farbauswahl aus echten Fotos, Methoden-Finder, Aktionen mit Countdown und Beratung per WhatsApp.",
@@ -42,6 +47,7 @@ const REFERENZEN: Ref[] = [
     page: "/referenzen/hairvenly/",
   },
   {
+    id: "reifencenter",
     name: "Reifencenter Bremen",
     what: "Website · Reifenservice an zwei Standorten, Bremen",
     text: "Leistungen, Preisliste mit Preisrechner, beide Standorte mit Zeiten und Terminanfrage per WhatsApp.",
@@ -49,17 +55,36 @@ const REFERENZEN: Ref[] = [
     address: "reifencenterbremen.de",
     url: "https://www.reifencenterbremen.de/",
   },
+  {
+    id: "greenfix",
+    name: "Greenfix Service",
+    what: "Website · iPhone-, MacBook- und iPad-Reparatur, Bremen",
+    text: "Reparatur auswählen, Gerät einschicken oder vorbeikommen, dazu der Verkauf von Geräten und Telefon mit einem Tipp.",
+    image: greenfix,
+    address: "greenfix-service.de",
+    url: "https://greenfix-service.de/",
+  },
+  {
+    id: "kfz-zulassungsprofis",
+    name: "KFZ-Zulassungsprofis",
+    what: "Website und Automatisierung · Zulassungsdienst online",
+    text: "Leistung auswählen, Festpreis sehen und den Auftrag direkt online starten. Betreuung per WhatsApp, E-Mail und Telefon.",
+    image: kfz,
+    address: "kfz-zulassungsprofis.de",
+    url: "https://kfz-zulassungsprofis.de/",
+  },
 ];
 
 export default function ReferenzenPage() {
   return (
     <>
       <Navbar />
-      <main id="inhalt">
+      <main id="inhalt" tabIndex={-1} className="outline-none">
         <PageHeader
           crumbs={[{ label: "Referenzen" }]}
           title="Referenzen"
-          intro="Websites, die wir für Kunden gebaut haben und die heute online sind."
+          intro="Websites, die wir gebaut haben und die heute online sind."
+          note={{ hand: "Gibt's dafür Beispiele??", row: "Vier Betriebe, alle online", status: "live" }}
         />
 
         <section aria-label="Referenzen" className="bg-white">
@@ -68,6 +93,7 @@ export default function ReferenzenPage() {
               {REFERENZEN.map((r) => (
                 <li
                   key={r.name}
+                  id={r.id}
                   className="grid gap-x-14 gap-y-6 border-b border-rule py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:py-14"
                 >
                   <BrowserFrame src={r.image} address={r.address} href={r.page ? undefined : r.url} />

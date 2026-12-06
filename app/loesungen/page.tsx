@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import OfferRows from "@/components/OfferRows";
 import Cta from "@/components/Cta";
-import { btnSignalLg, container, textLink } from "@/components/ui";
+import { btnSolidLg, container, textLink } from "@/components/ui";
 import { LOESUNGEN } from "@/lib/offers";
 import { CTA_LABEL } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
@@ -21,14 +21,15 @@ export default function LoesungenPage() {
   return (
     <>
       <Navbar />
-      <main id="inhalt">
+      <main id="inhalt" tabIndex={-1} className="outline-none">
         <PageHeader
           title="Lösungen für wiederkehrende Aufgaben im Unternehmen"
           intro="Kundenanfragen beantworten, Anrufe annehmen, Termine vergeben, Anfragen nachverfolgen, Daten zusammenführen: Für diese Aufgaben entwickeln wir Lösungen, die mit Ihren bestehenden Systemen zusammenarbeiten."
           crumbs={[{ label: "Lösungen" }]}
+          note={{ hand: "Telefon, Mails, WhatsApp: alles durcheinander!", row: "Anfragen an einem Ort", status: "läuft" }}
         >
           <div className="mt-9">
-            <Link href="/kontakt" className={btnSignalLg}>
+            <Link href="/kontakt" className={`${btnSolidLg} w-full sm:w-auto`}>
               {CTA_LABEL}
             </Link>
           </div>

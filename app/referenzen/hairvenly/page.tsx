@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import BrowserFrame from "@/components/BrowserFrame";
 import Cta from "@/components/Cta";
-import { DefRows, SplitSection, btnGhostDarkLg, btnSignalLg, container } from "@/components/ui";
+import { DefRows, SplitSection, btnGhostLightLg, btnSolidLg, container } from "@/components/ui";
 import { CTA_LABEL } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
 import desktop from "@/public/images/referenzen/hairvenly-desktop.webp";
@@ -58,19 +58,19 @@ export default function HairvenlyPage() {
   return (
     <>
       <Navbar />
-      <main id="inhalt">
+      <main id="inhalt" tabIndex={-1} className="outline-none">
         <PageHeader
           crumbs={[{ href: "/referenzen", label: "Referenzen" }, { label: "Hairvenly" }]}
           title="Die Website von Hairvenly hat QonteX gebaut."
           intro="Hairvenly aus Bremen verkauft Echthaar Extensions online und setzt sie im eigenen Studio in der Überseestadt ein. Für Hairvenly haben wir die Website mit Online-Shop umgesetzt: vom Shop über die Farbauswahl bis zur Beratung per WhatsApp."
-          aside={<BrowserFrame src={desktop} address="hairvenly.de" href={URL} onDark priority />}
+          aside={<BrowserFrame src={desktop} address="hairvenly.de" href={URL} priority />}
         >
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href={URL} target="_blank" rel="noopener" className={btnSignalLg}>
+            <a href={URL} target="_blank" rel="noopener" className={btnSolidLg}>
               hairvenly.de ansehen
               <span className="sr-only"> (öffnet in neuem Tab)</span>
             </a>
-            <Link href="/kontakt" className={btnGhostDarkLg}>
+            <Link href="/kontakt" className={btnGhostLightLg}>
               {CTA_LABEL}
             </Link>
           </div>

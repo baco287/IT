@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, MessageCircle, Phone, X } from "lucide-react";
 import Wordmark from "./Wordmark";
-import { btnSignal } from "./ui";
+import { btnSolid } from "./ui";
 import { NAV, NAV_GROUPS, isActive, type NavGroup } from "@/lib/navigation";
 import { CTA_LABEL, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "@/lib/company";
 
@@ -80,8 +80,8 @@ function DesktopGroup({
           if (open) onClose();
           else onOpen();
         }}
-        className={`relative inline-flex h-[72px] items-center gap-1 px-1 text-[15px] font-medium transition-colors ${
-          active || open ? "text-white" : "text-haze hover:text-white"
+        className={`nav-fx relative inline-flex h-[72px] items-center gap-1 px-1 text-[15px] font-medium transition-colors ${
+          active || open ? "text-ink" : "text-muted hover:text-ink"
         }`}
       >
         {group.label}
@@ -91,7 +91,7 @@ function DesktopGroup({
           className={`transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
           aria-hidden
         />
-        {active && <span className="absolute inset-x-1 bottom-[18px] h-px bg-signal" aria-hidden />}
+        {active && <span className="absolute inset-x-1 bottom-[18px] h-0.5 bg-signal-ink" aria-hidden />}
       </button>
 
       <div
@@ -99,17 +99,17 @@ function DesktopGroup({
         hidden={!open}
         className="absolute left-1/2 top-[64px] z-50 w-[27rem] -translate-x-1/2 pt-2"
       >
-        <div className="rounded-[18px] border border-edge bg-night-2 p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)]">
+        <div className="rounded-[18px] border border-rule bg-white p-2 shadow-[0_24px_60px_-24px_rgba(10,18,32,0.35)]">
           <ul>
             {group.items.map((it) => (
               <li key={it.href}>
                 <Link
                   href={it.href}
                   onClick={() => onClose()}
-                  className="block rounded-[10px] px-4 py-3 transition-colors hover:bg-night-3"
+                  className="lift-fx block rounded-[10px] px-4 py-3 hover:bg-fog"
                 >
-                  <span className="block text-[15px] font-semibold text-white">{it.label}</span>
-                  <span className="mt-0.5 block text-[13.5px] leading-snug text-haze">{it.text}</span>
+                  <span className="block text-[15px] font-semibold text-ink">{it.label}</span>
+                  <span className="mt-0.5 block text-[13.5px] leading-snug text-muted">{it.text}</span>
                 </Link>
               </li>
             ))}
@@ -117,7 +117,7 @@ function DesktopGroup({
           <Link
             href={group.href}
             onClick={() => onClose()}
-            className="mt-1 block rounded-[10px] border-t border-edge px-4 py-3 text-[14px] font-semibold text-signal transition-colors hover:bg-night-3"
+            className="mt-1 block rounded-[10px] border-t border-rule px-4 py-3 text-[14px] font-semibold text-signal-ink transition-colors hover:bg-fog"
           >
             {group.overview}
           </Link>
@@ -173,13 +173,13 @@ export default function Navbar() {
 
   return (
     <header
-      className={`on-dark sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-200 ${
-        scrolled || mobileOpen ? "border-edge bg-night/95" : "border-transparent bg-night"
+      className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-200 ${
+        scrolled || mobileOpen ? "border-rule bg-white/95" : "border-transparent bg-white"
       }`}
     >
       <div className="mx-auto flex h-[72px] w-full max-w-[78rem] items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" aria-label="QonteX – zur Startseite" className="flex min-h-11 flex-none items-center">
-          <Wordmark />
+          <Wordmark onDark={false} />
         </Link>
 
         <nav aria-label="Hauptnavigation" className="hidden lg:block">
@@ -205,12 +205,12 @@ export default function Navbar() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative inline-flex h-[72px] items-center px-1 text-[15px] font-medium transition-colors ${
-                      active ? "text-white" : "text-haze hover:text-white"
+                    className={`nav-fx relative inline-flex h-[72px] items-center px-1 text-[15px] font-medium transition-colors ${
+                      active ? "text-ink" : "text-muted hover:text-ink"
                     }`}
                   >
                     {item.label}
-                    {active && <span className="absolute inset-x-1 bottom-[18px] h-px bg-signal" aria-hidden />}
+                    {active && <span className="absolute inset-x-1 bottom-[18px] h-0.5 bg-signal-ink" aria-hidden />}
                   </Link>
                 </li>
               );
@@ -221,21 +221,21 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/kontakt"
-            className="hidden min-h-11 items-center justify-center rounded-[10px] bg-signal px-5 text-[15px] font-semibold text-night transition-colors hover:bg-signal-hover sm:inline-flex"
+            className="btn-fx fx-solid hidden min-h-11 items-center justify-center rounded-[10px] bg-night px-5 text-[15px] font-semibold text-white transition-colors duration-300 hover:text-night sm:inline-flex"
           >
             {CTA_LABEL}
           </Link>
           <a
             href={PHONE_HREF}
             aria-label={`QonteX anrufen: ${PHONE_DISPLAY}`}
-            className="grid h-11 w-11 place-items-center rounded-[10px] border border-edge text-white sm:hidden"
+            className="grid h-11 w-11 place-items-center rounded-[10px] border border-rule text-ink sm:hidden"
           >
             <Phone size={18} strokeWidth={2} aria-hidden />
           </a>
           <button
             ref={menuButtonRef}
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-[10px] border border-edge text-white transition-colors hover:border-haze lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-[10px] border border-rule text-ink transition-colors hover:border-ink lg:hidden"
             aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -250,10 +250,10 @@ export default function Navbar() {
         <nav
           id="mobile-menu"
           aria-label="Mobiles Menü"
-          className="h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-edge bg-night lg:hidden"
+          className="h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-rule bg-white lg:hidden"
         >
           <div className="mx-auto w-full max-w-2xl px-5 pb-10 pt-2 sm:px-8">
-            <ul className="divide-y divide-edge">
+            <ul className="divide-y divide-rule">
               {NAV.map((item) => {
                 if (item.kind === "link") {
                   const active = isActive(pathname, item.href);
@@ -264,7 +264,7 @@ export default function Navbar() {
                         onClick={closeMobile}
                         aria-current={active ? "page" : undefined}
                         className={`flex min-h-14 items-center text-[17px] font-semibold ${
-                          active ? "text-signal" : "text-white"
+                          active ? "text-signal-ink" : "text-ink"
                         }`}
                       >
                         {item.label}
@@ -278,7 +278,7 @@ export default function Navbar() {
                   <li key={item.key}>
                     <button
                       type="button"
-                      className="flex min-h-14 w-full items-center justify-between text-left text-[17px] font-semibold text-white"
+                      className="flex min-h-14 w-full items-center justify-between text-left text-[17px] font-semibold text-ink"
                       aria-expanded={expanded}
                       aria-controls={`mobile-${item.key}`}
                       onClick={() => setMobileGroup(expanded ? null : item.key)}
@@ -287,7 +287,7 @@ export default function Navbar() {
                       <ChevronDown
                         size={20}
                         strokeWidth={2}
-                        className={`text-haze transition-transform duration-200 motion-reduce:transition-none ${
+                        className={`text-muted transition-transform duration-200 motion-reduce:transition-none ${
                           expanded ? "rotate-180" : ""
                         }`}
                         aria-hidden
@@ -300,7 +300,7 @@ export default function Navbar() {
                             href={it.href}
                             onClick={closeMobile}
                             aria-current={isActive(pathname, it.href) ? "page" : undefined}
-                            className="flex min-h-12 items-center pl-4 text-[16px] text-white/85"
+                            className="flex min-h-12 items-center pl-4 text-[16px] text-text"
                           >
                             {it.label}
                           </Link>
@@ -310,7 +310,7 @@ export default function Navbar() {
                         <Link
                           href={group.href}
                           onClick={closeMobile}
-                          className="flex min-h-12 items-center pl-4 text-[15px] font-semibold text-signal"
+                          className="flex min-h-12 items-center pl-4 text-[15px] font-semibold text-signal-ink"
                         >
                           {group.overview}
                         </Link>
@@ -321,15 +321,15 @@ export default function Navbar() {
               })}
             </ul>
 
-            <Link href="/kontakt" onClick={closeMobile} className={`${btnSignal} mt-6 w-full`}>
+            <Link href="/kontakt" onClick={closeMobile} className={`${btnSolid} mt-6 w-full`}>
               {CTA_LABEL}
             </Link>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <a
                 href={PHONE_HREF}
-                className="flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-edge text-[15px] font-semibold text-white"
+                className="flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-rule text-[15px] font-semibold text-ink"
               >
-                <Phone size={17} strokeWidth={2} className="text-signal" aria-hidden />
+                <Phone size={17} strokeWidth={2} className="text-signal-ink" aria-hidden />
                 Anrufen
               </a>
               <a
@@ -337,9 +337,9 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeMobile}
-                className="flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-edge text-[15px] font-semibold text-white"
+                className="flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-rule text-[15px] font-semibold text-ink"
               >
-                <MessageCircle size={17} strokeWidth={2} className="text-signal" aria-hidden />
+                <MessageCircle size={17} strokeWidth={2} className="text-signal-ink" aria-hidden />
                 WhatsApp
               </a>
             </div>

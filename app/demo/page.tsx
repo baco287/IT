@@ -61,11 +61,12 @@ export default function DemoPage() {
   return (
     <>
       <Navbar />
-      <main id="inhalt">
+      <main id="inhalt" tabIndex={-1} className="outline-none">
         <PageHeader
           title="Online-Buchung zum Ausprobieren – Restaurant und Werkstatt."
           intro="So sieht es aus, wenn Ihre Gäste oder Kunden online reservieren und Termine buchen – per Widget oder im Gespräch mit einem KI-Assistenten. Klicken Sie sich durch: Alles hier ist eine Demo mit erfundenen Betrieben, nichts wird gespeichert."
           crumbs={[{ label: "Demo" }]}
+          note={{ hand: "Reservierung Sa 20 Uhr, 4 Pers.?", row: "Tisch für 4, Samstag 20:00", status: "bestätigt" }}
         />
 
         {/* Die eigentliche Demo */}

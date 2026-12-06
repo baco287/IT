@@ -35,6 +35,8 @@ export type Offer = {
   related: string[];
   /** Echte Referenz (Reifencenter Bremen) auf dieser Seite zeigen */
   reference?: boolean;
+  /** Notizzettel im Seitenkopf: so klingt das Problem heute (Handschrift, Konzept „Von Zettel zu System“) */
+  sticky?: string;
   ctaText: string;
 };
 
@@ -42,6 +44,7 @@ export const LEISTUNGEN: Offer[] = [
   {
     kind: "leistung",
     slug: "ki-entwicklung",
+    sticky: "Kann das nicht die KI machen??",
     name: "KI-Entwicklung",
     short: "KI-Agenten, Assistenten und KI-Anwendungen, eingebunden in Ihre Abläufe.",
     title: "KI-Entwicklung und KI-Agenten für Unternehmen",
@@ -93,6 +96,7 @@ export const LEISTUNGEN: Offer[] = [
   {
     kind: "leistung",
     slug: "prozessautomatisierung",
+    sticky: "Rechnungen abtippen, schon wieder!",
     name: "Prozessautomatisierung",
     short: "Wiederkehrende Abläufe automatisieren und Ihre Systeme miteinander verbinden.",
     title: "Prozessautomatisierung und Systemintegration",
@@ -141,6 +145,7 @@ export const LEISTUNGEN: Offer[] = [
   {
     kind: "leistung",
     slug: "webentwicklung",
+    sticky: "Website endlich neu machen!!",
     name: "Webentwicklung",
     short: "Unternehmenswebsites, Webanwendungen und Kundenportale, technisch sauber umgesetzt.",
     title: "Webentwicklung: Websites, Webanwendungen und Portale",
@@ -189,6 +194,7 @@ export const LEISTUNGEN: Offer[] = [
   {
     kind: "leistung",
     slug: "softwareentwicklung",
+    sticky: "Excel-Liste stürzt dauernd ab",
     name: "Softwareentwicklung",
     short: "Individuelle Anwendungen, interne Tools und SaaS-Plattformen für Ihre Prozesse.",
     title: "Individuelle Softwareentwicklung für Unternehmen",
@@ -236,6 +242,7 @@ export const LEISTUNGEN: Offer[] = [
   {
     kind: "leistung",
     slug: "seo-marketingautomatisierung",
+    sticky: "Warum findet uns keiner bei Google?",
     name: "SEO & Marketingautomatisierung",
     short: "SEO-Automatisierung, Lead-Management und Marketing-Workflows, die regelmäßig laufen.",
     title: "SEO, Marketingautomatisierung und digitale Kundengewinnung",
@@ -289,6 +296,7 @@ export const LOESUNGEN: Offer[] = [
   {
     kind: "loesung",
     slug: "ki-chatbots",
+    sticky: "Öffnungszeiten?? Heute zum 5. Mal",
     name: "KI-Chatbots",
     short: "Assistenten für Website und WhatsApp, die Fragen beantworten und Anliegen übergeben.",
     title: "KI-Chatbots für Website und WhatsApp",
@@ -329,6 +337,7 @@ export const LOESUNGEN: Offer[] = [
   {
     kind: "loesung",
     slug: "telefon-ki",
+    sticky: "Anruf verpasst, 21:40 Uhr",
     name: "Telefon-KI",
     short: "Voice Agents, die Anrufe annehmen, Anliegen aufnehmen und Termine vereinbaren.",
     title: "Telefon-KI: Anrufe annehmen, auch wenn niemand frei ist",
@@ -370,6 +379,7 @@ export const LOESUNGEN: Offer[] = [
   {
     kind: "loesung",
     slug: "crm-automatisierung",
+    sticky: "Wer hat Herrn Wolf zuletzt angerufen?",
     name: "CRM-Automatisierung",
     short: "Anfragen, Kontakte und Aufgaben automatisch im CRM erfassen und nachverfolgen.",
     title: "CRM-Automatisierung: Anfragen strukturiert nachverfolgen",
@@ -407,6 +417,7 @@ export const LOESUNGEN: Offer[] = [
   {
     kind: "loesung",
     slug: "termin-buchungssysteme",
+    sticky: "Termin Fr 14 Uhr?? eintragen!",
     name: "Termin- und Buchungssysteme",
     short: "Online-Terminbuchung und Reservierungen über Website, WhatsApp oder Telefon.",
     title: "Termin- und Buchungssysteme für Website, WhatsApp und Telefon",
@@ -444,6 +455,7 @@ export const LOESUNGEN: Offer[] = [
   {
     kind: "loesung",
     slug: "business-tools",
+    sticky: "Lagerbestand zählen!!",
     name: "Individuelle Business-Tools",
     short: "Passgenaue Anwendungen für Aufgaben, die heute in Tabellen und E-Mails stecken.",
     title: "Individuelle Business-Tools für Ihr Team",

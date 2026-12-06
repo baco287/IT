@@ -73,7 +73,7 @@ function ServiceCard({ card }: { card: Card }) {
   const horizontal = card.layout === "wide" || card.layout === "band";
   return (
     <li
-      className={`group relative flex rounded-[20px] border border-edge bg-night-2 transition-colors duration-300 hover:border-signal/45 motion-reduce:transition-none ${span[card.layout]} ${
+      className={`group relative flex rounded-[20px] border border-edge bg-night-2 lift-fx hover:border-signal/45 ${span[card.layout]} ${
         horizontal ? "flex-col lg:flex-row lg:items-center" : "flex-col"
       } ${card.layout === "band" ? "lg:flex-row-reverse" : ""}`}
     >

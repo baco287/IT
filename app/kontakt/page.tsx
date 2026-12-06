@@ -37,11 +37,12 @@ export default function KontaktPage() {
   return (
     <>
       <Navbar />
-      <main id="inhalt">
+      <main id="inhalt" tabIndex={-1} className="outline-none">
         <PageHeader
           title="Sprechen wir über Ihr Projekt."
           intro="Ob KI-Agent, Automatisierung, Website oder eigene Software: Im ersten Gespräch klären wir, was Sie vorhaben, was technisch sinnvoll ist und wie ein Projekt aussehen kann. Kostenlos und unverbindlich."
           crumbs={[{ label: "Kontakt" }]}
+          note={{ hand: "QonteX anrufen!", row: "Rückruf mit Terminvorschlag", status: "heute" }}
         />
         <Contact
           aside={
