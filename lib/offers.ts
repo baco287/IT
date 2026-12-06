@@ -459,7 +459,7 @@ export const LOESUNGEN: Offer[] = [
     name: "Individuelle Business-Tools",
     short: "Passgenaue Anwendungen für Aufgaben, die heute in Tabellen und E-Mails stecken.",
     title: "Individuelle Business-Tools für Ihr Team",
-    metaTitle: "Individuelle Business-Tools, Dashboards & interne Software",
+    metaTitle: "Business-Tools, Dashboards und interne Software",
     metaDescription:
       "QonteX entwickelt individuelle Business-Tools: interne Anwendungen, Dashboards und Verwaltungsoberflächen, die Excel-Listen und Insellösungen ablösen.",
     intro:
@@ -510,6 +510,9 @@ export const IT_OFFERS: Offer[] = IT_SERVICES.map((s) => ({
   related: ["/leistungen/prozessautomatisierung", "/leistungen/softwareentwicklung"],
   ctaText: s.ctaText,
 }));
+
+/** Erster Satz eines Textes (für kurze Verweise, ohne die Menütexte zu wiederholen) */
+export const firstSentence = (s: string) => s.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s;
 
 export function offerHref(o: Pick<Offer, "kind" | "slug">): string {
   return o.kind === "loesung" ? `/loesungen/${o.slug}` : `/leistungen/${o.slug}`;

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Check, Loader2 } from "lucide-react";
 import { PHONE_DISPLAY } from "@/lib/company";
-import { btnPrimaryLg, container } from "./ui";
+import { btnPrimaryLg, container, textLink } from "./ui";
 import { sendForm } from "@/lib/form";
 
 /* Freiwillige Angabe – sieben grobe Richtungen statt Selbstdiagnose aus zehn Leistungen */
@@ -21,7 +21,7 @@ const TOPICS = [
 type Status = "idle" | "sending" | "success" | "error";
 
 const inputCls =
-  "w-full rounded-[10px] border border-ink/55 bg-white px-4 py-3 text-[16px] text-text placeholder:text-muted transition-colors hover:border-ink focus:border-signal-ink aria-[invalid=true]:border-red-700";
+  "w-full rounded-[10px] border border-ink/55 bg-white px-4 py-3 text-[16px] text-text placeholder:text-[#8a97a8] transition-colors hover:border-ink focus:border-signal-ink aria-[invalid=true]:border-red-700";
 const labelCls = "mb-1.5 block text-sm font-semibold text-ink";
 const errCls = "mt-1.5 text-sm text-red-700";
 
@@ -141,7 +141,7 @@ export default function Contact({ aside }: { aside?: ReactNode }) {
             <label htmlFor="c-service" className={labelCls}>
               Worum geht es?
             </label>
-            <select id="c-service" name="leistung" defaultValue="" className={inputCls}>
+            <select id="c-service" name="leistung" defaultValue="" className={`${inputCls} select-arrow`}>
               <option value="">Bitte auswählen (freiwillig)</option>
               {TOPICS.map((t) => (
                 <option key={t} value={t}>
@@ -163,7 +163,7 @@ export default function Contact({ aside }: { aside?: ReactNode }) {
               <span>
                 Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet
                 werden. Details in der{" "}
-                <Link href="/datenschutz" target="_blank" rel="noopener" className="font-medium text-signal-ink underline underline-offset-2">
+                <Link href="/datenschutz" target="_blank" rel="noopener" className={`${textLink} inline-block`}>
                   Datenschutzerklärung
                 </Link>
                 . *

@@ -62,7 +62,13 @@ export default function PageHeader({
         {crumbs && <Crumbs crumbs={crumbs} />}
         <div className={side ? "grid items-start gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : ""}>
           <div className={side ? "" : "max-w-[50rem]"}>
-            <h1 className="text-[clamp(2.2rem,8.4vw,2.8rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink [font-variation-settings:'wdth'_108] sm:text-[3.3rem] lg:text-[3.6rem]">
+            <h1
+              className={`font-extrabold leading-[0.98] tracking-[-0.035em] text-ink [font-variation-settings:'wdth'_108] ${
+                title.length > 52
+                  ? "text-[clamp(2rem,7.6vw,2.5rem)] sm:text-[2.8rem] lg:text-[3rem]"
+                  : "text-[clamp(2.2rem,8.4vw,2.8rem)] sm:text-[3.3rem] lg:text-[3.6rem]"
+              }`}
+            >
               {keepDash(title)}
             </h1>
             {intro && <p className="mt-6 max-w-[38rem] text-[1.125rem] leading-[1.65] text-muted sm:text-[1.2rem]">{intro}</p>}

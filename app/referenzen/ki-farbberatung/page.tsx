@@ -24,7 +24,7 @@ const LIVE = "/live-demo/farbberatung/";
 export const metadata: Metadata = pageMeta({
   title: "Projekt: KI-Farbberatung per Foto",
   description:
-    "Für Hairvenly hat QonteX eine Farbberatung im Online-Shop gebaut: Kundinnen laden ein Foto hoch, die KI erkennt Helligkeit, Unterton und Farbverlauf und empfiehlt die passenden Extensions. Mit Live-Demo.",
+    "KI-Farbberatung für Hairvenly: Kundinnen laden ein Foto hoch, die KI empfiehlt die passenden Extensions. Lernt aus Korrekturen. Mit Live-Demo.",
   path: "/referenzen/ki-farbberatung/",
 });
 

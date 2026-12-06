@@ -2,13 +2,12 @@ import Link from "next/link";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import PageHeader from "./PageHeader";
-import Process from "./Process";
 import Cta from "./Cta";
 import Referenz from "./Referenz";
 import FlowDiagram from "./viz/FlowDiagram";
 import { CheckList, Note, SplitSection, btnGhostLightLg, btnSolidLg, container, rowLink, textLinkDark } from "./ui";
 import { EXAMPLES } from "@/lib/examples";
-import { offerByPath, offerHref, type Offer } from "@/lib/offers";
+import { firstSentence, offerByPath, offerHref, type Offer } from "@/lib/offers";
 import { COMPANY, CTA_LABEL } from "@/lib/company";
 
 const KIND: Record<Offer["kind"], { label: string; href: string }> = {
@@ -16,9 +15,6 @@ const KIND: Record<Offer["kind"], { label: string; href: string }> = {
   loesung: { label: "Lösungen", href: "/loesungen" },
   it: { label: "Leistungen", href: "/leistungen" },
 };
-
-/* Erster Satz eines Textes (für kurze Verweise) */
-const firstSentence = (s: string) => (s.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s);
 
 /* Rechte Spalte im Seitenkopf: dunkle Systemfläche (Anwendungsbeispiel als Ablauf, sonst
    „Für wen?“). Darauf klebt ein Zettel mit dem Problem, wie es heute klingt. */
@@ -109,20 +105,20 @@ export default function OfferPage({ offer }: { offer: Offer }) {
           tone="fog"
           headingId="ausgangslage-heading"
           title="Typische Ausgangslage"
-          text={offer.audience}
+          text={offer.example ? offer.audience : undefined}
         >
-          {offer.problems.length > 1 ? (
-            <ul className="border-t border-ink/80">
-              {offer.problems.map((p) => (
-                <li key={p} className="flex gap-4 border-b border-rule py-4 text-[17px] leading-relaxed text-text">
-                  <span aria-hidden className="mt-[0.62em] h-1.5 w-1.5 flex-none rounded-full bg-ink/45" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="border-t border-ink/80 pt-5 text-[17px] leading-relaxed text-text">{offer.problems[0]}</p>
-          )}
+          {/* Die Ausgangslage, wie sie heute auf Zetteln steht (Konzept „Von Zettel zu System“) */}
+          <ul className="grid gap-x-6 gap-y-7 pt-2 sm:grid-cols-2">
+            {offer.problems.map((p, i) => (
+              <li
+                key={p}
+                className={`note relative px-5 pb-5 pt-6 text-[1.5rem] leading-[1.08] sm:text-[1.6rem] ${i % 3 === 1 ? "is-paper" : ""}`}
+                style={{ rotate: `${[-1.6, 1.2, -0.8, 1.8][i % 4]}deg` }}
+              >
+                {p}
+              </li>
+            ))}
+          </ul>
         </SplitSection>
 
         {/* Leistungsumfang */}
@@ -150,11 +146,9 @@ export default function OfferPage({ offer }: { offer: Offer }) {
           </div>
         </section>
 
-        {/* Echte Referenz zwischen Nutzen (hellgrau) und Ablauf – der Ablauf wird dann
-            hellgrau, damit sich die Flächen weiter abwechseln */}
+        {/* Echte Referenz nach dem Nutzen (hellgrau). „So arbeiten wir“ steht nur auf der
+            Startseite und auf „Über uns“, damit sich Abschnitte nicht wiederholen. */}
         {offer.reference && <Referenz />}
-
-        <Process id="ablauf" tone={offer.reference ? "fog" : undefined} />
 
         {/* Verwandte Seiten */}
         {related.length > 0 && (
@@ -171,9 +165,11 @@ export default function OfferPage({ offer }: { offer: Offer }) {
                     key={o.slug}
                     className="group relative grid gap-x-10 gap-y-1 border-b border-edge py-5 transition-colors duration-300 hover:bg-night-2 md:grid-cols-[17rem_minmax(0,1fr)] md:items-baseline md:px-3"
                   >
-                    <h3 className="text-[1.25rem] text-white transition-[transform,color] duration-300 group-hover:translate-x-1.5 group-hover:text-signal motion-reduce:transition-none">
-                      <Link href={offerHref(o)} className={rowLink}>
-                        {o.name}
+                    <h3 className="text-[1.25rem] text-white">
+                      <Link href={offerHref(o)} className={`group/link py-1 ${rowLink}`}>
+                        <span className="inline-block transition-[transform,color] duration-300 group-hover/link:translate-x-1.5 group-hover/link:text-signal motion-reduce:transition-none">
+                          {o.name}
+                        </span>
                       </Link>
                     </h3>
                     <p className="text-[15.5px] leading-relaxed text-haze">{firstSentence(o.intro)}</p>

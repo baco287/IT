@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { PHONE_DISPLAY } from "@/lib/company";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/datenschutz/" },
   title: "Datenschutzerklärung",
   description: "Datenschutzerklärung für die QonteX-Website der Volt Gas UG (haftungsbeschränkt).",
   robots: { index: false },

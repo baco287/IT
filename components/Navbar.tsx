@@ -70,7 +70,7 @@ function DesktopGroup({
         ref={buttonRef}
         type="button"
         aria-expanded={open}
-        aria-controls={panelId}
+        aria-controls={open ? panelId : undefined}
         onClick={() => {
           if (open && openedByHover.current) {
             openedByHover.current = false;
@@ -94,9 +94,10 @@ function DesktopGroup({
         {active && <span className="absolute inset-x-1 bottom-[18px] h-0.5 bg-signal-ink" aria-hidden />}
       </button>
 
+      {/* Nur geöffnet im Dokument: Links im zugeklappten Menü wären sonst unsichtbare Tab-Ziele */}
+      {open && (
       <div
         id={panelId}
-        hidden={!open}
         className="absolute left-1/2 top-[64px] z-50 w-[27rem] -translate-x-1/2 pt-2"
       >
         <div className="rounded-[18px] border border-rule bg-white p-2 shadow-[0_24px_60px_-24px_rgba(10,18,32,0.35)]">
@@ -123,6 +124,7 @@ function DesktopGroup({
           </Link>
         </div>
       </div>
+      )}
     </li>
   );
 }

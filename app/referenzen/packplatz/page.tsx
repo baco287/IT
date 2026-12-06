@@ -24,7 +24,7 @@ const LIVE = "/live-demo/packplatz/";
 export const metadata: Metadata = pageMeta({
   title: "Projekt: Packplatz mit Scanner",
   description:
-    "Für Hairvenly hat QonteX einen Packplatz gebaut: Jeder Artikel wird vor dem Versand gegen die Shopify-Bestellung gescannt, falsche Ware fällt sofort auf, jedes Paket bekommt ein Beweisfoto. Mit Live-Demo.",
+    "Packplatz für Hairvenly: Jeder Artikel wird vor dem Versand gegen die Shopify-Bestellung gescannt, jedes Paket bekommt ein Beweisfoto. Mit Live-Demo.",
   path: "/referenzen/packplatz/",
 });
 

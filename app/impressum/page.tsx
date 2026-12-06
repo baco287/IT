@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { PHONE_DISPLAY } from "@/lib/company";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/impressum/" },
   title: "Impressum",
   description: "Impressum und Anbieterkennzeichnung von QonteX, einer Marke der Volt Gas UG (haftungsbeschränkt).",
   robots: { index: false },

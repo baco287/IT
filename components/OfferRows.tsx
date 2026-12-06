@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { offerHref, type Offer } from "@/lib/offers";
+import { firstSentence, offerHref, type Offer } from "@/lib/offers";
 import { rowLink } from "./ui";
 
 /* Große, ganz anklickbare Zeilen für die Übersichtsseiten: Name, ein Satz, Auszug aus dem Umfang */
@@ -11,11 +11,13 @@ export default function OfferRows({ offers, linkLabel }: { offers: Offer[]; link
           <div className="relative -mx-4 grid gap-x-12 gap-y-4 rounded-[18px] px-4 py-8 transition-colors hover:bg-fog lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-start lg:py-10">
             <div>
               <h2 className="text-[1.65rem] leading-[1.15] sm:text-[1.9rem]">
-                <Link href={offerHref(o)} className={rowLink}>
-                  {o.name}
+                <Link href={offerHref(o)} className={`group/link ${rowLink}`}>
+                  <span className="inline-block transition-transform duration-300 group-hover/link:translate-x-1.5 motion-reduce:transition-none">
+                    {o.name}
+                  </span>
                 </Link>
               </h2>
-              <p className="mt-2.5 max-w-[30rem] text-[17px] leading-relaxed text-muted">{o.short}</p>
+              <p className="mt-2.5 max-w-[30rem] text-[17px] leading-relaxed text-muted">{firstSentence(o.intro)}</p>
             </div>
             <ul className="grid gap-y-1.5 text-[15.5px] leading-snug text-text lg:pt-2">
               {o.scope.slice(0, 4).map((s) => (

@@ -57,7 +57,7 @@ export default function KontaktPage() {
                         <a
                           href={f.href}
                           {...(f.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                          className="inline-flex min-h-11 items-center decoration-signal-ink decoration-2 underline-offset-4 hover:underline"
+                          className="inline-flex min-h-11 items-center decoration-signal-ink decoration-2 underline-offset-4 transition-transform duration-300 hover:translate-x-1 hover:underline motion-reduce:transition-none"
                         >
                           {f.value}
                         </a>

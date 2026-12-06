@@ -20,7 +20,6 @@ const hand = Nanum_Pen_Script({
   weight: "400",
   variable: "--font-hand",
   display: "swap",
-  preload: false,
 });
 
 export const viewport: Viewport = {

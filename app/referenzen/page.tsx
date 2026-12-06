@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import BrowserFrame from "@/components/BrowserFrame";
 import Cta from "@/components/Cta";
-import { container, textLink } from "@/components/ui";
+import { btnGhostLightLg, btnSolidLg, container, textLink } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 import hairvenly from "@/public/images/referenzen/hairvenly-desktop.webp";
 import reifencenter from "@/public/images/referenz-reifencenter.webp";
@@ -131,9 +131,18 @@ export default function ReferenzenPage() {
           title="Referenzen"
           intro="Software und Websites, die wir gebaut haben und die heute im Einsatz sind."
           note={{ hand: "Gibt's dafür Beispiele??", row: "4 Software-Projekte, 4 Websites", status: "live" }}
-        />
+        >
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#software" className={btnSolidLg}>
+              Software-Projekte
+            </a>
+            <a href="#websites" className={btnGhostLightLg}>
+              Websites
+            </a>
+          </div>
+        </PageHeader>
 
-        <section aria-labelledby="projekte-heading" className="bg-white">
+        <section id="software" aria-labelledby="projekte-heading" className="scroll-mt-24 bg-white">
           <div className={`${container} pt-20 lg:pt-28`}>
             <h2 id="projekte-heading" className="text-[clamp(1.7rem,5.6vw,2rem)] leading-[1.12] sm:text-[2.15rem]">
               Software-Projekte
@@ -166,7 +175,7 @@ export default function ReferenzenPage() {
           </div>
         </section>
 
-        <section aria-labelledby="websites-heading" className="bg-white">
+        <section id="websites" aria-labelledby="websites-heading" className="scroll-mt-24 bg-white">
           <div className={`${container} py-20 lg:py-28`}>
             <h2 id="websites-heading" className="text-[clamp(1.7rem,5.6vw,2rem)] leading-[1.12] sm:text-[2.15rem]">
               Websites

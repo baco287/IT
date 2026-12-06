@@ -73,7 +73,7 @@ export default function OwnerPanel({
                 {b.dayLabel}, {b.time} Uhr
               </p>
             </div>
-            <span className="flex-none text-[11px] text-white/40">{b.createdAt}</span>
+            <span className="flex-none text-[11px] text-white/65">{b.createdAt}</span>
           </li>
         ))}
       </ul>

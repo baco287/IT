@@ -24,7 +24,7 @@ const LIVE = "/live-demo/liquiditaet/";
 export const metadata: Metadata = pageMeta({
   title: "Projekt: Finanz-Cockpit mit Liquiditätsvorschau",
   description:
-    "Für Hairvenly hat QonteX ein Finanz-Cockpit gebaut: Kontostand der nächsten Monate mit allen Zahlungen und Steuerterminen, Umsatzsteuer Monat für Monat, Steuer-Hochrechnung und Gesundheits-Check. Mit Live-Demo.",
+    "Finanz-Cockpit für Hairvenly: Kontostand der nächsten Monate, Steuertermine, Umsatzsteuer und Gesundheits-Check auf einen Blick. Mit Live-Demo.",
   path: "/referenzen/finanz-cockpit/",
 });
 

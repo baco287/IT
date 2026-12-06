@@ -61,7 +61,7 @@ export default function UseCases() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(i)}
                   onKeyDown={onKeyDown}
-                  className={`min-h-12 min-w-0 rounded-[10px] border px-3 py-2 text-left text-[14.5px] font-semibold leading-snug [hyphens:auto] [overflow-wrap:anywhere] transition-colors lg:[hyphens:manual] lg:flex lg:min-h-14 lg:items-center lg:justify-between lg:rounded-none lg:border-0 lg:border-b lg:border-rule lg:px-1 lg:py-3 lg:text-[16.5px] ${
+                  className={`group min-h-12 min-w-0 rounded-[10px] border px-3 py-2 text-left text-[14.5px] font-semibold leading-snug [hyphens:auto] [overflow-wrap:anywhere] transition-[color,background-color,border-color,transform] duration-300 hover:-translate-y-px motion-reduce:transition-none lg:[hyphens:manual] lg:hover:translate-x-1.5 lg:hover:translate-y-0 lg:flex lg:min-h-14 lg:items-center lg:justify-between lg:rounded-none lg:border-0 lg:border-b lg:border-rule lg:px-1 lg:py-3 lg:text-[16.5px] ${
                     selected
                       ? "border-night bg-night text-white lg:bg-transparent lg:text-ink"
                       : "border-rule bg-white text-muted hover:text-ink lg:bg-transparent"
@@ -70,7 +70,7 @@ export default function UseCases() {
                   <span>{ex.title}</span>
                   <span
                     aria-hidden
-                    className={`hidden h-2 w-2 flex-none rounded-full lg:block ${selected ? "bg-signal-ink" : "bg-transparent"}`}
+                    className={`hidden h-2 w-2 flex-none rounded-full transition-colors duration-300 lg:block ${selected ? "bg-signal-ink" : "bg-transparent group-hover:bg-ink/30"}`}
                   />
                 </button>
               );

@@ -87,7 +87,7 @@ export default function Process({
               </span>
               <div className="lg:mt-7">
                 <h3 className="text-[1.45rem]">{s.title}</h3>
-                <p className="mt-2 text-[16.5px] leading-relaxed text-muted">{s.text}</p>
+                <p className="mt-2 text-[16.5px] leading-relaxed text-muted lg:min-h-[4.9em]">{s.text}</p>
                 <div className="mt-5 border-t border-rule pt-3">
                   <p className="text-[14px] font-semibold text-ink">Ergebnis</p>
                   <p className="mt-0.5 text-[15px] leading-snug text-text">{s.result}</p>

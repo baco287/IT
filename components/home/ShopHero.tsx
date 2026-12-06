@@ -21,9 +21,9 @@ import kfz from "@/public/images/referenzen/kfz-zulassungsprofis-desktop.webp";
 
 const NOTES = [
   { hand: "Termine nur per Telefon!", row: "Online-Termine", status: "läuft", paper: false },
-  { hand: "Frau Yilmaz zurückrufen!!", row: "Rückruf Yilmaz", status: "erledigt", paper: true },
+  { hand: "Frau Yilmaz anrufen!!", row: "Rückruf Yilmaz", status: "erledigt", paper: true },
   { hand: "Angebot Müller??", row: "Angebot Müller", status: "versendet", paper: true },
-  { hand: "WhatsApp beantworten", row: "WhatsApp gestern", status: "beantwortet", paper: false },
+  { hand: "WhatsApp antworten!", row: "WhatsApp", status: "beantwortet", paper: false },
 ];
 
 /* Lage der Zettel im Fenster (Neigung sitzt auf dem inneren Element). Abgearbeitet wird von
@@ -77,6 +77,7 @@ export default function ShopHero() {
           const note = notes[n];
           tl.to(note, { y: -10, duration: 0.25 }, i)
             .to(note, { y: 70, x: i % 2 ? -24 : 24, scale: 0.5, autoAlpha: 0, duration: 0.5, ease: "power2.in" }, i + 0.25)
+            .fromTo(q("[data-rowbox]")[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 }, i + 0.42)
             .fromTo(q("[data-row]")[i], { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "steps(16)" }, i + 0.45)
             .fromTo(q("[data-badge]")[i], { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, i + 0.85);
         });
@@ -88,7 +89,7 @@ export default function ShopHero() {
         ScrollTrigger.create(
           pin
             ? { trigger: section, start: "top top+=72", end: "+=1000", pin: true, scrub: 0.6, animation: tl }
-            : { trigger: win, start: "top 70%", end: "+=760", scrub: 0.6, animation: tl },
+            : { trigger: win, start: "top 45%", end: "+=700", scrub: 0.6, animation: tl },
         );
       };
 
@@ -104,11 +105,15 @@ export default function ShopHero() {
   }, []);
 
   return (
-    <section ref={root} aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-white">
+    <section
+      ref={root}
+      aria-labelledby="hero-heading"
+      className="relative isolate flex flex-col overflow-hidden bg-white lg:[@media(min-height:640px)]:min-h-[calc(100svh-72px)]"
+    >
       {/* Bürgersteig */}
       <div className="absolute inset-x-0 bottom-0 -z-10 h-[42%] bg-fog" aria-hidden />
 
-      <div className="mx-auto w-full max-w-[78rem] px-5 pt-10 sm:px-8 lg:pt-12">
+      <div className="mx-auto flex w-full max-w-[78rem] flex-1 flex-col justify-between px-5 pt-7 sm:px-8 sm:pt-10 lg:pt-12">
         <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
           <h1
             id="hero-heading"
@@ -117,7 +122,7 @@ export default function ShopHero() {
             Von Zettel zu System.
           </h1>
           <div className="lg:pb-2">
-            <p className="max-w-[30rem] text-[1.1rem] leading-[1.6] text-muted sm:text-[1.15rem]">
+            <p className="max-w-[30rem] text-[1.05rem] leading-[1.55] text-muted sm:text-[1.15rem] sm:leading-[1.6]">
               Rückrufe auf Notizzetteln, Termine im Kopf, Anfragen in drei Postfächern. Wir machen
               daraus Websites, Online-Shops und Abläufe, die von selbst laufen. Vier Betriebe haben
               den Schritt schon gemacht.
@@ -126,7 +131,7 @@ export default function ShopHero() {
               <Link href="/kontakt" className={`${btnSolidLg} w-full sm:w-auto`}>
                 {CTA_LABEL}
               </Link>
-              <Link href="/referenzen" className={`inline-flex min-h-11 items-center text-[16.5px] ${textLink}`}>
+              <Link href="/referenzen" className={`hidden min-h-11 items-center text-[16.5px] sm:inline-flex ${textLink}`}>
                 Referenzen ansehen
               </Link>
             </div>
@@ -136,7 +141,7 @@ export default function ShopHero() {
         {/* Ladenzeile: am Desktop nebeneinander, am Handy zum Wischen */}
         <ul
           aria-label="Ihr Betrieb und vier Betriebe, für die wir Websites gebaut haben"
-          className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-10 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:mt-10 lg:gap-[22px] lg:overflow-visible lg:px-0 lg:pb-12"
+          className="-mx-5 mt-7 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 pb-10 sm:scroll-pl-8 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:mt-10 lg:gap-[22px] lg:overflow-visible lg:px-0 lg:pb-12"
         >
           {/* Ihr Betrieb heute */}
           <li ref={today} className="w-[68%] flex-none snap-start sm:w-[40%] lg:w-auto lg:flex-1">
@@ -164,7 +169,7 @@ export default function ShopHero() {
                   {NOTES.map((n, i) => (
                     <div key={n.hand} data-note className={`absolute z-20 w-[47%] ${NOTE_POS[i]}`}>
                       <div
-                        className={`note relative min-h-[4.6rem] px-2.5 py-2 text-[clamp(1.05rem,1.35vw,1.25rem)] [rotate:var(--tilt)] ${
+                        className={`note relative min-h-[4.6rem] px-2.5 py-2 text-[clamp(1rem,1.25vw,1.18rem)] [rotate:var(--tilt)] ${
                           n.paper ? "is-paper" : ""
                         } ${i === 0 ? "note-sway" : ""}`}
                       >
@@ -178,7 +183,11 @@ export default function ShopHero() {
                     className="hero-card absolute inset-x-2 bottom-2 z-30 rounded-[6px] border border-rule bg-white px-2.5 py-1.5 shadow-[0_8px_20px_-12px_rgba(10,18,32,0.5)]"
                   >
                     {ORDER.map((idx) => NOTES[idx]).map((n) => (
-                      <div key={n.row} className="flex items-center justify-between gap-2 border-b border-rule py-[5px] last:border-b-0">
+                      <div
+                        key={n.row}
+                        data-rowbox
+                        className="hero-rowbox flex items-center justify-between gap-2 border-b border-rule py-[5px] last:border-b-0"
+                      >
                         <span data-row className="hero-row truncate text-[12px] font-semibold text-ink">
                           {n.row}
                         </span>

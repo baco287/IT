@@ -6,7 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import Process from "@/components/Process";
 import Cta from "@/components/Cta";
 import { PROMISES } from "@/components/home/Industries";
-import { SplitSection, btnSolidLg, container } from "@/components/ui";
+import { SplitSection, btnSolidLg, container, textLink } from "@/components/ui";
 import { COMPANY, CTA_LABEL } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
 
@@ -46,7 +46,7 @@ export default function UeberPage() {
       <Navbar />
       <main id="inhalt" tabIndex={-1} className="outline-none">
         <PageHeader
-          title="Wir verbinden Software, KI und bestehende Systeme zu durchgängigen Abläufen."
+          title="Wir verbinden Software, KI und Ihre Systeme zu einem Ablauf."
           intro="QonteX ist ein IT- und KI-Dienstleister für Unternehmen aller Branchen. Wir entwickeln KI-Agenten, automatisieren Geschäftsprozesse und bauen Websites und individuelle Software. Jede Lösung messen wir daran, ob sie Ihrem Team im Alltag Arbeit abnimmt."
           crumbs={[{ label: "Über QonteX" }]}
           note={{ hand: "Wer steckt eigentlich dahinter?", row: "IT, KI und Automatisierung", status: "QonteX" }}
@@ -99,7 +99,7 @@ export default function UeberPage() {
             <p className="max-w-[40rem] text-[17px] leading-relaxed text-text">
               QonteX ist ein Angebot der {COMPANY.legalName} mit Sitz in {COMPANY.street},{" "}
               {COMPANY.zip} {COMPANY.city}. Alle Angaben zum Unternehmen finden Sie im{" "}
-              <Link href="/impressum" className="font-semibold text-signal-ink underline underline-offset-4">
+              <Link href="/impressum" className={textLink}>
                 Impressum
               </Link>
               .

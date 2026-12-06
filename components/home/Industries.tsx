@@ -33,7 +33,7 @@ export const PROMISES = [
   },
 ];
 
-/* Branchenübergreifend: Branchen bewusst als ruhige Liste, darunter die Zusagen */
+/* Branchenübergreifend: Branchen bewusst als ruhige Liste. Die Zusagen (PROMISES) stehen auf „Über uns“. */
 export default function Industries() {
   return (
     <section aria-labelledby="branchen-heading" className="bg-white">
@@ -57,17 +57,6 @@ export default function Industries() {
           </ul>
         </div>
 
-        <div className="mt-20 lg:mt-24">
-          <h2 className="text-[1.6rem] sm:text-[1.8rem]">Worauf Sie sich verlassen können</h2>
-          <ul className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {PROMISES.map((p) => (
-              <li key={p.title} className="border-t-2 border-signal-ink pt-5">
-                <h3 className="text-[1.2rem]">{p.title}</h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-muted">{p.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

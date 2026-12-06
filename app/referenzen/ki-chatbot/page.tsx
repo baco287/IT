@@ -24,7 +24,7 @@ const LIVE = "/live-demo/chatbot/";
 export const metadata: Metadata = pageMeta({
   title: "Projekt: KI-Chatbot für Instagram und WhatsApp",
   description:
-    "Für Hairvenly hat QonteX einen KI-Chatbot gebaut, der Kundenfragen auf Instagram und WhatsApp beantwortet: mit Wissen aus Shop und Lager, Entwürfen zur Freigabe, Wächter für heikle Fälle und einem Posteingang fürs Team. Mit Live-Demo.",
+    "KI-Chatbot für Hairvenly: beantwortet Fragen auf Instagram und WhatsApp mit Wissen aus Shop und Lager, heikle Fälle gehen ans Team. Mit Live-Demo.",
   path: "/referenzen/ki-chatbot/",
 });
 

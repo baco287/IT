@@ -17,6 +17,7 @@ export default function PageTransition() {
   const router = useRouter();
   const pathname = usePathname();
   const curtain = useRef<HTMLDivElement>(null);
+  const label = useRef<HTMLParagraphElement>(null);
   const pending = useRef(false);
   const first = useRef(true);
 
@@ -34,6 +35,15 @@ export default function PageTransition() {
       const el = curtain.current;
       if (!el) return;
       e.preventDefault(); // next/link sieht defaultPrevented und navigiert nicht selbst
+      // Zettel auf dem Blatt: wohin es geht (sichtbarer Linktext, ohne Hinweise für Screenreader)
+      const text = (a.querySelector("[data-label]")?.textContent || a.innerText || a.getAttribute("aria-label") || "")
+        .replace(/\s+/g, " ")
+        .replace(/\(öffnet in neuem Tab\)/, "")
+        .trim();
+      if (label.current) {
+        label.current.textContent = text.length > 2 && text.length <= 42 ? text : "";
+        label.current.hidden = !label.current.textContent;
+      }
       if (pending.current) return;
       pending.current = true;
       const href = url.pathname + url.search + url.hash;
@@ -77,5 +87,9 @@ export default function PageTransition() {
     });
   }, [pathname]);
 
-  return <div ref={curtain} className="page-curtain" aria-hidden />;
+  return (
+    <div ref={curtain} className="page-curtain grid place-items-center" aria-hidden>
+      <p ref={label} hidden className="note relative max-w-[80vw] px-7 py-5 text-[clamp(2rem,5vw,3.2rem)] [rotate:-3deg]" />
+    </div>
+  );
 }

@@ -7,7 +7,7 @@ import { CTA_LABEL, EMAIL, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "@/li
 export { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/company";
 
 const rowCls =
-  "flex min-h-14 items-center gap-4 text-[17px] font-medium text-white transition-colors hover:text-signal";
+  "flex min-h-14 items-center gap-4 text-[17px] font-medium text-white transition-[color,transform] duration-300 hover:translate-x-1.5 hover:text-signal motion-reduce:transition-none";
 
 /* Dunkler Kontaktbereich am Seitenende */
 export default function Cta({

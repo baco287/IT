@@ -16,7 +16,7 @@ export default function NoteToRow({ hand, row, status }: NoteToRowData) {
       <div className="note-row absolute bottom-[4%] right-0 w-[78%] rounded-[12px] border border-rule bg-white p-4 shadow-[0_24px_48px_-24px_rgba(10,18,32,0.45)] sm:w-[70%]">
         <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">Im System</p>
         <div className="mt-2 flex items-center justify-between gap-3 border-t border-rule pt-2.5">
-          <span className="note-row-text truncate text-[15.5px] font-semibold text-ink">{row}</span>
+          <span className="note-row-text min-w-0 text-[15.5px] font-semibold leading-snug text-ink">{row}</span>
           <span className="note-row-badge flex-none rounded-[5px] bg-[#e7f6ef] px-2 py-0.5 text-[12.5px] font-semibold text-[#0b6b4f]">
             {status}
           </span>

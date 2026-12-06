@@ -17,7 +17,7 @@ function Item({ faq, index }: { faq: FaqEntry; index: number }) {
       <h3>
         <button
           type="button"
-          className="group flex min-h-16 w-full items-center justify-between gap-5 py-4 text-left"
+          className="group -mx-3 flex min-h-16 w-[calc(100%+1.5rem)] items-center justify-between gap-5 rounded-[10px] px-3 py-4 text-left transition-colors duration-300 hover:bg-white"
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen(!open)}

@@ -273,7 +273,6 @@ export default function BookingWidget({
             key={d.iso}
             type="button"
             aria-pressed={selected}
-            aria-label={d.label}
             onClick={() => {
               setDay(d);
               setTime(null);
@@ -567,7 +566,7 @@ export default function BookingWidget({
           {summary.map((s, i) => (
             <span key={i} className="inline-flex items-center gap-2">
               {i > 0 && <span className="h-1 w-1 rounded-full bg-[var(--w-line)]" aria-hidden />}
-              <span className={s.set ? "font-semibold text-[var(--w-ink)]" : "text-[var(--w-muted)]/70"}>{s.text}</span>
+              <span className={s.set ? "font-semibold text-[var(--w-ink)]" : "text-[var(--w-muted)]"}>{s.text}</span>
             </span>
           ))}
         </div>

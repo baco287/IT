@@ -40,9 +40,10 @@ export const btnOnDark = btnSignal;
 /* Textlinks: Unterstrich rückt beim Überfahren hoch und wird kräftig. `py-[3px]` vergrößert die
    Tippfläche, ohne die Zeile zu verschieben. */
 const linkMotion =
-  "underline decoration-2 underline-offset-[6px] py-[3px] transition-[text-underline-offset,text-decoration-color] duration-300 hover:underline-offset-[3px] motion-reduce:transition-none";
-export const textLink = `font-semibold text-signal-ink decoration-signal-ink/35 hover:decoration-signal-ink ${linkMotion}`;
-export const textLinkDark = `font-semibold text-signal decoration-signal/40 hover:decoration-signal ${linkMotion}`;
+  "underline decoration-2 underline-offset-[6px] py-1 bg-no-repeat bg-[position:0_88%] bg-[length:100%_0%] transition-[background-size,text-decoration-color] duration-300 hover:bg-[length:100%_48%] motion-reduce:transition-none";
+/* Beim Überfahren streicht ein Textmarker unter das Wort (Zettel-Welt), der Unterstrich bleibt */
+export const textLink = `font-semibold text-signal-ink decoration-signal-ink/35 hover:decoration-signal-ink bg-[linear-gradient(#f6e58d,#f6e58d)] ${linkMotion}`;
+export const textLinkDark = `font-semibold text-signal decoration-signal/40 hover:decoration-signal bg-[linear-gradient(rgb(76_201_240/0.22),rgb(76_201_240/0.22))] ${linkMotion}`;
 
 /* Ganze Fläche anklickbar: Der Link trägt nur den Titel, seine Klickfläche liegt über
    dem Element (das dafür „relative" braucht). */

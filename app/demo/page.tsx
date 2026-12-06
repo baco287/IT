@@ -17,20 +17,21 @@ import {
 import { CTA_LABEL } from "@/lib/company";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/demo/" },
   title: "Demo: Online-Reservierung & Terminbuchung",
   description:
-    "Interaktive Demo: So funktioniert Online-Reservierung für Restaurants und Online-Terminbuchung für Werkstätten – mit KI-Chat-Assistent und Betreiberansicht.",
+    "Interaktive Demo: So funktioniert Online-Reservierung für Restaurants und Online-Terminbuchung für Werkstätten, mit KI-Chat-Assistent und Betreiberansicht.",
   robots: { index: false, follow: false },
 };
 
 const FEATURES: Array<{ title: string; text: string }> = [
   {
     title: "Buchungen rund um die Uhr",
-    text: "Gäste und Kunden buchen, wann es ihnen passt – auch sonntags um 22 Uhr, wenn bei Ihnen niemand ans Telefon geht.",
+    text: "Gäste und Kunden buchen, wann es ihnen passt, auch sonntags um 22 Uhr, wenn bei Ihnen niemand ans Telefon geht.",
   },
   {
     title: "KI-Assistent im Chat",
-    text: "Beantwortet Fragen, prüft freie Zeiten und bucht direkt im Gespräch – auf Wunsch später auch am Telefon.",
+    text: "Beantwortet Fragen, prüft freie Zeiten und bucht direkt im Gespräch, auf Wunsch später auch am Telefon.",
   },
   {
     title: "Bestätigung & Erinnerung",
@@ -38,14 +39,14 @@ const FEATURES: Array<{ title: string; text: string }> = [
   },
   {
     title: "Keine Doppelbuchungen",
-    text: "Öffnungszeiten, Ruhetage und Kapazitäten pflegt das System automatisch – belegte Zeiten sind gesperrt.",
+    text: "Öffnungszeiten, Ruhetage und Kapazitäten pflegt das System automatisch, belegte Zeiten sind gesperrt.",
   },
 ];
 
 const STEPS: Array<{ title: string; text: string }> = [
   {
     title: "Erstgespräch",
-    text: "Wir schauen uns an, wie Reservierungen oder Termine bei Ihnen heute laufen – und was sich lohnt.",
+    text: "Wir schauen uns an, wie Reservierungen oder Termine bei Ihnen heute laufen und was sich lohnt.",
   },
   {
     title: "Einrichtung & Anbindung",
@@ -63,8 +64,8 @@ export default function DemoPage() {
       <Navbar />
       <main id="inhalt" tabIndex={-1} className="outline-none">
         <PageHeader
-          title="Online-Buchung zum Ausprobieren – Restaurant und Werkstatt."
-          intro="So sieht es aus, wenn Ihre Gäste oder Kunden online reservieren und Termine buchen – per Widget oder im Gespräch mit einem KI-Assistenten. Klicken Sie sich durch: Alles hier ist eine Demo mit erfundenen Betrieben, nichts wird gespeichert."
+          title="Online-Buchung zum Ausprobieren: Restaurant und Werkstatt."
+          intro="So sieht es aus, wenn Ihre Gäste oder Kunden online reservieren und Termine buchen, per Widget oder im Gespräch mit einem KI-Assistenten. Klicken Sie sich durch: Alles hier ist eine Demo mit erfundenen Betrieben, nichts wird gespeichert."
           crumbs={[{ label: "Demo" }]}
           note={{ hand: "Reservierung Sa 20 Uhr, 4 Pers.?", row: "Tisch für 4, Samstag 20:00", status: "bestätigt" }}
         />
@@ -80,7 +81,7 @@ export default function DemoPage() {
         <SplitSection
           headingId="features-heading"
           title="Buchen ohne Telefonpingpong."
-          text="Das System übernimmt die Arbeit, die heute am Telefon und im Terminbuch hängen bleibt – und Ihr Team kümmert sich um Gäste und Autos statt um Zettel."
+          text="Das System übernimmt die Arbeit, die heute am Telefon und im Terminbuch hängen bleibt und Ihr Team kümmert sich um Gäste und Autos statt um Zettel."
         >
           <DefRows items={FEATURES} />
         </SplitSection>
