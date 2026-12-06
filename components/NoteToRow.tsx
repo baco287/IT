@@ -7,9 +7,9 @@ export type NoteToRowData = { hand: string; row: string; status: string };
 
 export default function NoteToRow({ hand, row, status }: NoteToRowData) {
   return (
-    <figure className="relative mx-auto h-[12.5rem] w-full max-w-[30rem] sm:h-[16rem] lg:mt-2">
+    <figure className="relative mx-auto h-[14.5rem] w-full max-w-[30rem] sm:h-[16rem] lg:mt-2">
       <div className="absolute left-[2%] top-[4%] w-[58%] [--tilt:-5deg] sm:w-[52%]">
-        <p className="note relative px-5 py-4 text-[clamp(1.6rem,3.4vw,2.2rem)] [rotate:var(--tilt)]">
+        <p className="note relative px-5 py-4 text-[clamp(1.4rem,3.4vw,2.2rem)] [rotate:var(--tilt)]">
           {hand}
         </p>
       </div>

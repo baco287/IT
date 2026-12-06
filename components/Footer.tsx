@@ -12,7 +12,7 @@ const COMPANY_LINKS = [
   { label: "Buchungs-Demo", href: "/demo" },
 ];
 
-const linkCls = "inline-flex min-h-10 items-center text-[15px] text-haze transition-colors hover:text-white";
+const linkCls = "inline-flex min-h-10 items-center py-1 text-[15px] leading-snug text-haze transition-[color,transform] duration-300 hover:translate-x-1 hover:text-white motion-reduce:transition-none";
 
 export default function Footer() {
   const groups = [
@@ -58,7 +58,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-10 min-[420px]:grid-cols-2 sm:grid-cols-3">
             {groups.map((g) => (
               <nav key={g.title} aria-label={g.title}>
                 <p className="text-[15px] font-semibold text-white">{g.title}</p>

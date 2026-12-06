@@ -57,7 +57,7 @@ export const keepDash = (s: string) => s.replace(/ – /g, " – ");
 /* Skala nach Quarte (1,333): 17 · 22,7 · 30 · 40 · 53 */
 export const h1Class =
   "text-[clamp(2rem,8.4vw,2.6rem)] leading-[1.06] tracking-[-0.022em] sm:text-[clamp(2.6rem,5.2vw,3.35rem)]";
-export const h2Class = "text-[clamp(1.85rem,6vw,2.25rem)] leading-[1.1] sm:text-[2.5rem]";
+export const h2Class = "text-[clamp(2rem,6.6vw,2.4rem)] sm:text-[2.9rem] lg:text-[3.3rem]";
 export const h3Class = "text-[1.4rem] leading-[1.2]";
 export const leadClass = "text-[1.125rem] leading-[1.65] sm:text-[1.2rem]";
 
@@ -148,7 +148,7 @@ export function SplitSection({
           }`}
         >
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 id={headingId} className="text-[clamp(1.7rem,5.6vw,2rem)] leading-[1.12] sm:text-[2.15rem]">
+            <h2 id={headingId} className="text-[clamp(1.85rem,6vw,2.2rem)] sm:text-[2.5rem] lg:text-[2.8rem]">
               {keepDash(title)}
             </h2>
             {text && <p className="mt-4 max-w-md text-[17px] leading-relaxed text-muted">{text}</p>}

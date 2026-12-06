@@ -19,7 +19,7 @@ export default function Cta({
 }) {
   return (
     <section aria-labelledby="cta-heading" className="on-dark relative isolate overflow-hidden bg-night">
-      <div className="glow-signal pointer-events-none absolute -right-40 top-1/2 -z-10 h-[40rem] w-[40rem] -translate-y-1/2" aria-hidden />
+      <div className="glow-signal pointer-events-none absolute -right-40 top-1/2 -z-10 h-[40rem] w-[40rem] -translate-y-1/2 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]" aria-hidden />
       <div className={`${container} grid gap-14 py-20 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center lg:gap-20 lg:py-28`}>
         <div>
           <h2 id="cta-heading" className={`${h2Class} text-white`}>

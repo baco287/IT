@@ -93,7 +93,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Sprunglink für Tastatur- und Screenreader-Nutzer – erst bei Fokus sichtbar */}
         <a
           href="#inhalt"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-signal focus:px-5 focus:py-3 focus:text-[15px] focus:font-semibold focus:text-night"
+          className="fixed left-4 top-3 z-[100] -translate-y-[200%] rounded-lg bg-night px-5 py-3 text-[15px] font-semibold text-white transition-transform duration-200 focus:translate-y-0 motion-reduce:transition-none"
         >
           Zum Inhalt springen
         </a>

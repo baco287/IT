@@ -3,7 +3,7 @@ import { LEISTUNGEN, LOESUNGEN, offerHref } from "./offers";
 export type NavLink = { href: string; label: string; text?: string };
 export type NavGroup = { label: string; href: string; overview: string; items: NavLink[] };
 
-/** Hauptnavigation: Startseite | Leistungen | Lösungen | Über QonteX | Kontakt */
+/** Hauptnavigation: Leistungen | Lösungen | Referenzen | Über QonteX | Kontakt (Startseite über das Logo) */
 export const NAV_GROUPS: Record<"leistungen" | "loesungen", NavGroup> = {
   leistungen: {
     label: "Leistungen",
@@ -22,9 +22,9 @@ export const NAV_GROUPS: Record<"leistungen" | "loesungen", NavGroup> = {
 export type NavItem = { kind: "link"; href: string; label: string } | { kind: "group"; key: "leistungen" | "loesungen" };
 
 export const NAV: NavItem[] = [
-  { kind: "link", href: "/", label: "Startseite" },
   { kind: "group", key: "leistungen" },
   { kind: "group", key: "loesungen" },
+  { kind: "link", href: "/referenzen", label: "Referenzen" },
   { kind: "link", href: "/ueber", label: "Über QonteX" },
   { kind: "link", href: "/kontakt", label: "Kontakt" },
 ];

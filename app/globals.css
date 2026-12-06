@@ -103,10 +103,15 @@
   h2 {
     --heading-width: 100;
   }
+  h2 {
+    font-weight: 780;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+  }
   @media (min-width: 40rem) {
     h1,
     h2 {
-      --heading-width: 106;
+      --heading-width: 108;
     }
   }
   @media (max-width: 30rem) {

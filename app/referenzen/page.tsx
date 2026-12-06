@@ -22,7 +22,7 @@ import kfz from "@/public/images/referenzen/kfz-zulassungsprofis-desktop.webp";
    Software-Projekte: echte Projekte, gezeigt mit Beispieldaten (Hinweis auf der Projektseite). */
 
 export const metadata: Metadata = pageMeta({
-  title: "Referenzen: Software und Websites von QonteX",
+  title: "Referenzen: Software und Websites",
   description:
     "Software und Websites von QonteX: KI-Chatbot, Farbberatung, Packplatz und Finanz-Cockpit für Hairvenly, dazu vier Websites, alle online.",
   path: "/referenzen/",

@@ -15,7 +15,7 @@ export default function NotFound() {
     <>
       <Navbar />
       <main id="inhalt" tabIndex={-1} className="relative isolate overflow-hidden bg-white outline-none">
-        <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-[24%] bg-fog lg:block" aria-hidden />
+        <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-[17%] bg-fog lg:block" aria-hidden />
         <div className={`${container} grid items-end gap-x-16 gap-y-12 pb-20 pt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:pb-28 lg:pt-24`}>
           <div>
             <h1 className="text-[clamp(2.6rem,9vw,5.2rem)] font-extrabold leading-[0.92] tracking-[-0.045em] text-ink [font-variation-settings:'wdth'_108]">
