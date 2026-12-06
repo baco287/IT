@@ -5,10 +5,12 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { btnSolidLg, textLink } from "../ui";
 import { CTA_LABEL } from "@/lib/company";
-import reifencenter from "@/public/images/referenz-reifencenter.webp";
-import hairvenly from "@/public/images/referenzen/hairvenly-desktop.webp";
-import greenfix from "@/public/images/referenzen/greenfix-desktop.webp";
-import kfz from "@/public/images/referenzen/kfz-zulassungsprofis-desktop.webp";
+/* Handy-Ansichten der Kundenseiten: passen ins hohe Schaufenster, Logo und Kopf bleiben erkennbar
+   (aufgenommen am 06.12.2026, Cookie-Hinweise abgelehnt, schwebende Chat-Knöpfe ausgeblendet) */
+import reifencenter from "@/public/images/referenzen/fenster-reifencenter.webp";
+import hairvenly from "@/public/images/referenzen/fenster-hairvenly.webp";
+import greenfix from "@/public/images/referenzen/fenster-greenfix.webp";
+import kfz from "@/public/images/referenzen/fenster-kfz-zulassungsprofis.webp";
 
 /**
  * Seitenkopf der Startseite, Konzept „Von Zettel zu System“ (DESIGN.md):
@@ -39,7 +41,7 @@ const NOTE_POS = [
 type Shop = { name: string; sign: string; what: string; href: string; image: StaticImageData };
 
 const SHOPS: Shop[] = [
-  { name: "Reifencenter Bremen", sign: "REIFENCENTER BREMEN", what: "Website für zwei Standorte", href: "/referenzen/#reifencenter", image: reifencenter },
+  { name: "Reifencenter Bremen", sign: "REIFENCENTER BREMEN", what: "Website und automatisiertes Kalendersystem", href: "/referenzen/#reifencenter", image: reifencenter },
   { name: "Hairvenly", sign: "HAIRVENLY", what: "Website mit Online-Shop", href: "/referenzen/hairvenly/", image: hairvenly },
   { name: "Greenfix Service", sign: "GREENFIX SERVICE", what: "Website für iPhone-Reparatur", href: "/referenzen/#greenfix", image: greenfix },
   { name: "KFZ-Zulassungsprofis", sign: "KFZ-ZULASSUNGSPROFIS", what: "Website und Automatisierung", href: "/referenzen/#kfz-zulassungsprofis", image: kfz },
@@ -235,7 +237,7 @@ export default function ShopHero() {
                       src={s.image}
                       alt=""
                       sizes="(min-width: 1024px) 230px, 68vw"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [transition-timing-function:var(--ease-out-quart)] group-hover:scale-[1.06] motion-reduce:transition-none"
+                      className="absolute inset-0 h-full w-full object-cover object-top"
                     />
                   </div>
                 </div>

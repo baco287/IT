@@ -54,7 +54,7 @@ const REFERENZEN: Ref[] = [
   {
     id: "reifencenter",
     name: "Reifencenter Bremen",
-    what: "Website · Reifenservice an zwei Standorten, Bremen",
+    what: "Website und automatisiertes Kalendersystem · Reifenservice, Bremen",
     text: "Leistungen, Preisliste mit Preisrechner, beide Standorte mit Zeiten und Terminanfrage per WhatsApp.",
     image: reifencenter,
     address: "reifencenterbremen.de",
