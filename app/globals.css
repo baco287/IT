@@ -400,6 +400,59 @@ a:hover .mark-x {
     0 12px 18px -12px rgb(10 18 32 / 0.55),
     0 1px 0 rgb(0 0 0 / 0.05);
 }
+/* Excel-Liste im Startseiten-Kopf: dasselbe Durcheinander wie die Zettel, nur am Bildschirm */
+.sheet {
+  background: #fff;
+  color: #262626;
+  border: 1px solid #c9d0cc;
+  border-radius: 2px;
+  box-shadow:
+    0 12px 18px -12px rgb(10 18 32 / 0.55),
+    0 1px 0 rgb(0 0 0 / 0.05);
+  overflow: hidden;
+}
+.sheet-file {
+  background: #1f6e43;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 5px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sheet-grid {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 0.8fr) minmax(0, 1.4fr);
+  font-size: 10.5px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.sheet-grid > span {
+  border-right: 1px solid #dde2df;
+  border-bottom: 1px solid #dde2df;
+  padding: 4px 3px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sheet-grid > span:nth-child(3n) {
+  border-right: 0;
+}
+.sheet-grid > .sheet-head {
+  background: #f1f3f2;
+  color: #6b7280;
+  font-size: 9px;
+  text-align: center;
+  padding: 2px 0;
+}
+.sheet-grid > .sheet-hot {
+  background: #fff3a6;
+  font-weight: 700;
+  color: #9a1c1c;
+  outline: 2px solid #1f6e43;
+  outline-offset: -2px;
+}
 .note.is-paper {
   background: #fffdf6;
 }

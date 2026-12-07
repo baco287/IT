@@ -51,6 +51,10 @@ Frau Yilmaz: erledigt“), bis auch dieses Fenster aufleuchtet und zur Kontaktau
 Hell (Weiß/Fog) statt dunkel. Die Zettel sind ausdrücklich ein Beispiel; den echten Kunden wird
 kein „Vorher“ angedichtet.
 
+Seit 07.12.2026 (Sezers Wunsch) lautet das Motto „Von Zettel / Excel zum System.“; im ersten
+Fenster hängt dafür statt des Zettels „Angebot Müller??“ eine kleine Excel-Liste
+(`angebote_v3_FINAL.xlsx`, Klasse `.sheet` in `app/globals.css`).
+
 ## Entscheidung (06.12.2026)
 
 Sezer hat **D · Mischung aus B und C** gewählt („Ja, D bauen“). Gebaut wird im Zweig `awwwards`.
@@ -112,7 +116,7 @@ dunkel, Seitenköpfe aller Unterseiten hell mit je einem eigenen Zettel, damit d
 ### Aufbau Startseite
 
 ```
-[Kopf hell]  H1 „Von Zettel zu System.“      | Text + Knöpfe
+[Kopf hell]  H1 „Von Zettel / Excel zum System.“ | Text + Knöpfe
 [Ladenzeile] [Ihr Betrieb heute: Zettel] [Reifencenter] [Hairvenly] [Greenfix] [KFZ-Profis]
              └ gepinnt: Zettel werden zu Zeilen, Fenster wird hell
 [Navy]       Was wir entwickeln (System)

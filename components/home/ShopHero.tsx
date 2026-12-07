@@ -13,7 +13,7 @@ import greenfix from "@/public/images/referenzen/fenster-greenfix.webp";
 import kfz from "@/public/images/referenzen/fenster-kfz-zulassungsprofis.webp";
 
 /**
- * Seitenkopf der Startseite, Konzept „Von Zettel zu System“ (DESIGN.md):
+ * Seitenkopf der Startseite, Konzept „Von Zettel / Excel zum System“ (DESIGN.md, Motto seit 07.12.2026):
  * eine Ladenzeile. Das erste Fenster ist „Ihr Betrieb heute“ voller Notizzettel, daneben die
  * echten Websites von Kunden. Beim Scrollen wird ein Zettel nach dem anderen abgetippt und als
  * erledigte Zeile einsortiert, bis das Fenster hell wird. Eine Treiber-Variable (Scroll-
@@ -24,7 +24,7 @@ import kfz from "@/public/images/referenzen/fenster-kfz-zulassungsprofis.webp";
 const NOTES = [
   { hand: "Termine nur per Telefon!", row: "Online-Termine", status: "läuft", paper: false },
   { hand: "Frau Yilmaz anrufen!!", row: "Rückruf Yilmaz", status: "erledigt", paper: true },
-  { hand: "Angebot Müller??", row: "Angebot Müller", status: "versendet", paper: true },
+  { hand: "Angebot Müller??", row: "Angebot Müller", status: "versendet", paper: true, sheet: true },
   { hand: "WhatsApp antworten!", row: "WhatsApp", status: "beantwortet", paper: false },
 ];
 
@@ -34,8 +34,8 @@ const ORDER = [2, 3, 0, 1];
 const NOTE_POS = [
   "left-[4%] top-[5%] [--tilt:-6deg]",
   "right-[3%] top-[12%] [--tilt:5deg]",
-  "left-[7%] top-[38%] [--tilt:3deg]",
-  "right-[5%] top-[46%] [--tilt:-4deg]",
+  "left-[4%] top-[37%] [--tilt:3deg]",
+  "right-[4%] top-[63%] [--tilt:-4deg]",
 ];
 
 type Shop = { name: string; sign: string; what: string; href: string; image: StaticImageData };
@@ -132,13 +132,13 @@ export default function ShopHero() {
         <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
           <h1
             id="hero-heading"
-            className="text-[clamp(3.1rem,min(7.4vw,12.5vh),7rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink [font-variation-settings:'wdth'_108]"
+            className="text-[clamp(3.1rem,min(7.4vw,10.5vh),7rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink [font-variation-settings:'wdth'_108]"
           >
-            Von Zettel zu System.
+            Von Zettel / Excel zum System.
           </h1>
           <div className="lg:pb-2">
             <p className="max-w-[30rem] text-[1.05rem] leading-[1.55] text-muted sm:text-[1.15rem] sm:leading-[1.6]">
-              Rückrufe auf Notizzetteln, Termine im Kopf, Anfragen in drei Postfächern. Wir machen
+              Rückrufe auf Zetteln, Angebote in Excel, Anfragen in drei Postfächern. Wir machen
               daraus Websites, Online-Shops und Abläufe, die von selbst laufen. Vier Betriebe haben
               den Schritt schon gemacht.
             </p>
@@ -169,7 +169,7 @@ export default function ShopHero() {
             <div className={frame}>
               <div className={glass}>
                 <p className="sr-only">
-                  Beispiel: Vier Notizzettel werden zu erledigten Aufgaben im System.
+                  Beispiel: Drei Notizzettel und eine Excel-Liste werden zu erledigten Aufgaben im System.
                 </p>
                 <div aria-hidden>
                   {/* Fertig-Zustand oben im hellen Fenster */}
@@ -182,14 +182,32 @@ export default function ShopHero() {
                   {/* Dunkle Scheibe, solange es Zettel gibt */}
                   <div data-dark className="hero-dark absolute inset-0 z-10 bg-gradient-to-b from-[#1b2739] to-[#121c2c]" />
                   {NOTES.map((n, i) => (
-                    <div key={n.hand} data-note className={`hero-note absolute z-20 w-[47%] ${NOTE_POS[i]}`}>
-                      <div
-                        className={`note relative min-h-[4.6rem] px-2.5 py-2 text-[clamp(1rem,1.25vw,1.18rem)] [rotate:var(--tilt)] ${
-                          n.paper ? "is-paper" : ""
-                        } ${i === 0 ? "note-sway" : ""}`}
-                      >
-                        {n.hand}
-                      </div>
+                    <div key={n.hand} data-note className={`hero-note absolute ${n.sheet ? "z-[21] w-[62%]" : "z-20 w-[47%]"} ${NOTE_POS[i]}`}>
+                      {n.sheet ? (
+                        /* Statt Zettel: eine Excel-Liste, in der das Angebot untergeht */
+                        <div className="sheet relative [rotate:var(--tilt)]">
+                          <p className="sheet-file">angebote_v3_FINAL.xlsx</p>
+                          <div className="sheet-grid">
+                            <span className="sheet-head" />
+                            <span className="sheet-head">A</span>
+                            <span className="sheet-head">B</span>
+                            <span className="sheet-head">1</span>
+                            <span>Kaya</span>
+                            <span>ok</span>
+                            <span className="sheet-head">2</span>
+                            <span>Müller</span>
+                            <span className="sheet-hot">Angebot??</span>
+                          </div>
+                        </div>
+                      ) : (
+                        <div
+                          className={`note relative min-h-[4.6rem] px-2.5 py-2 text-[clamp(1rem,1.25vw,1.18rem)] [rotate:var(--tilt)] ${
+                            n.paper ? "is-paper" : ""
+                          } ${i === 0 ? "note-sway" : ""}`}
+                        >
+                          {n.hand}
+                        </div>
+                      )}
                     </div>
                   ))}
                   {/* System: die Zettel als erledigte Zeilen */}
