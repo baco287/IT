@@ -1,0 +1,81 @@
+{
+  "slug": "was-ist-ein-ki-agent",
+  "art": "ratgeber",
+  "suchbegriff": "Was ist ein KI-Agent",
+  "kurz": "KI-Agent erklärt",
+  "titel": "Was ist ein KI-Agent? Einfach erklärt für Betriebe",
+  "seitentitel": "Was ist ein KI-Agent? Einfach erklärt",
+  "beschreibung": "Was ein KI-Agent ist, worin er sich von einem Chatbot unterscheidet und welche Aufgaben er im Betrieb übernehmen kann. Mit Beispielen aus dem Alltag.",
+  "einleitung": "Ein KI-Agent beantwortet nicht nur Fragen, er erledigt Aufgaben. Was das im Betrieb bedeutet und wo die Grenzen liegen, lesen Sie hier.",
+  "zettel": {
+    "hand": "Frau Meier zurückrufen wg. Termin!",
+    "zeile": "Termin Frau Meier, Di 10:00",
+    "stand": "gebucht"
+  },
+  "angebot": "/leistungen/ki-entwicklung",
+  "abschnitte": [
+    {
+      "ueberschrift": "Ein KI-Agent erledigt Aufgaben, statt nur zu antworten",
+      "absaetze": [
+        "Ein KI-Agent ist ein Programm, das mit einem Sprachmodell arbeitet und dabei selbst Schritte ausführt. Er liest eine Anfrage, entscheidet, was zu tun ist, und nutzt dafür Werkzeuge: den Kalender, das Kundenverzeichnis, das Postfach oder Ihre Auftragsliste.",
+        "Der Unterschied zu einem einfachen Chatfenster liegt im Handeln. Ein Sprachmodell allein formuliert Texte. Ein Agent trägt den Termin wirklich ein, legt die Anfrage wirklich an und meldet sich wirklich beim Kunden zurück."
+      ]
+    },
+    {
+      "ueberschrift": "Chatbot oder KI-Agent: wo der Unterschied liegt",
+      "absaetze": [
+        "Im Alltag werden beide Begriffe oft vermischt. Ein klassischer Chatbot folgt festen Abläufen: Auf Frage A folgt Antwort B. Sobald jemand anders fragt als vorgesehen, kommt er nicht weiter.",
+        "Ein KI-Agent versteht frei formulierte Nachrichten, fragt fehlende Angaben nach und wählt den passenden nächsten Schritt. Dafür braucht er klare Regeln, was er darf und was nicht. Diese Regeln legen Sie fest, nicht die KI."
+      ]
+    },
+    {
+      "ueberschrift": "Was ein KI-Agent im Betrieb übernehmen kann",
+      "absaetze": [
+        "Am meisten bringt ein Agent dort, wo dieselbe Aufgabe jeden Tag wiederkommt und nach klaren Regeln abläuft. Typische Beispiele:"
+      ],
+      "punkte": [
+        "Anfragen per WhatsApp, E-Mail oder Website annehmen und einsortieren",
+        "Termine vorschlagen, buchen, verschieben und bestätigen",
+        "Häufige Fragen zu Leistungen, Zeiten und Abläufen beantworten",
+        "Angaben aus Dokumenten auslesen und in Ihr System übertragen",
+        "Rückrufe und offene Punkte an die richtige Person übergeben"
+      ]
+    },
+    {
+      "ueberschrift": "Wo die Grenzen liegen",
+      "absaetze": [
+        "Ein KI-Agent kann sich irren. Deshalb gehört zu jedem Agenten eine Grenze: Was er sicher weiß, erledigt er. Was unklar ist oder Folgen hat, etwa eine Reklamation, ein Sonderpreis oder eine Absage, geht mit allen Angaben an einen Menschen.",
+        "Dazu kommt der Umgang mit Daten. Vor dem Start wird festgelegt, welche Daten der Agent sehen darf, welcher Anbieter das Sprachmodell stellt und wo die Verarbeitung stattfindet. Jeder Schritt wird protokolliert, damit Sie nachvollziehen können, was der Agent getan hat."
+      ]
+    },
+    {
+      "ueberschrift": "So finden Sie heraus, ob sich ein Agent für Sie lohnt",
+      "absaetze": [
+        "Schreiben Sie eine Woche lang auf, welche Anfragen und Handgriffe sich wiederholen. Kommt dieselbe Art von Aufgabe mehrmals am Tag vor und läuft sie fast immer gleich ab, ist sie ein guter Kandidat.",
+        "Beginnen Sie mit einer einzigen Aufgabe, nicht mit allem auf einmal. Ein Agent, der nur Terminanfragen bearbeitet und das zuverlässig tut, hilft Ihrem Team mehr als ein Alleskönner, dem niemand vertraut.",
+        "Nicht jede Aufgabe eignet sich. Wo es auf Fingerspitzengefühl ankommt oder jede Anfrage anders ist, bleibt der Mensch die bessere Wahl. Das sagen wir im Gespräch auch offen."
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Ersetzt ein KI-Agent Mitarbeiter?",
+      "antwort": "Nein. Er übernimmt Vorarbeit und Routine, etwa das Annehmen von Anfragen oder das Eintragen von Terminen. Entscheidungen, Freigaben und der persönliche Kontakt bleiben bei Ihrem Team."
+    },
+    {
+      "frage": "Braucht ein KI-Agent neue Software im Betrieb?",
+      "antwort": "Meist nicht. Ein Agent arbeitet mit den Programmen, die Sie schon nutzen, zum Beispiel Kalender, E-Mail oder Kundenverwaltung. Ob Ihre Programme eine passende Schnittstelle haben, wird vor dem Angebot geprüft."
+    },
+    {
+      "frage": "Woher weiß der Agent, was er antworten darf?",
+      "antwort": "Aus den Informationen, die Sie freigeben: Leistungen, Zeiten, Abläufe und häufige Fragen. Dazu kommen Regeln, bei welchen Themen er an einen Menschen übergibt."
+    },
+    {
+      "frage": "Merken Kunden, dass sie mit einer KI schreiben?",
+      "antwort": "Ja, und das soll auch so sein. Ein Assistent von QonteX gibt sich als KI zu erkennen und übergibt an einen Mitarbeiter, sobald er etwas nicht sicher beantworten kann."
+    }
+  ],
+  "verwandt": ["whatsapp-ki-fuer-handwerker"],
+  "veroeffentlicht": "2026-12-09",
+  "quelle": "redaktion"
+}

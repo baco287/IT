@@ -1,0 +1,123 @@
+# SEO-Pilot für qontex.de (nach dem Vorbild von Volt-Gas und Reifencenter)
+# Montags und donnerstags früh:
+#   1. Prüft die Live-Seite technisch (Titel, Beschreibung, Canonical, Sitemap, defekte Links).
+#   2. Schreibt per Claude die nächste Seite aus inhalte/themen.json.
+#   3. Baut die Website zur Probe und speichert die Seite auf main. Der Server von qontex.de
+#      holt main alle 5 Minuten selbst ab und stellt die Seite online.
+# Von Hand: Actions → SEO-Pilot → Run workflow (oder im SEO Center auf dem Mac).
+# Braucht das Secret ANTHROPIC_API_KEY. Ohne Secret läuft nur die Prüfung.
+# Bei Fehlern schlägt der Lauf fehl, dann schickt GitHub eine Mail.
+# Anleitung: docs/SEO-PILOT.md
+name: SEO-Pilot
+
+on:
+  schedule:
+    # 05:20 UTC = 06:20 Uhr Winterzeit, 07:20 Uhr Sommerzeit
+    - cron: "20 5 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      schreiben:
+        description: "Neue Seite schreiben"
+        type: boolean
+        default: true
+
+concurrency:
+  group: seo-pilot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  pilot:
+    name: Prüfen und schreiben
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Pakete installieren
+        run: npm ci
+
+      - name: Live-Seite prüfen
+        id: live
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/seo-bericht"
+          npm run seo:pruefen -- --json "$RUNNER_TEMP/seo-bericht/pruefung.json"
+
+      - name: Neue Seite schreiben
+        id: schreiben
+        if: github.event_name == 'schedule' || inputs.schreiben
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SEO_PROTOKOLL: ${{ runner.temp }}/seo-bericht/schreiben.json
+        run: npm run seo:schreiben
+
+      - name: Neue Seite zur Probe bauen
+        if: steps.schreiben.outputs.neu != ''
+        run: |
+          npx tsc --noEmit
+          npx eslint .
+          npm run build
+          npm run seo:pruefen -- --lokal
+
+      - name: Auf main speichern
+        id: speichern
+        if: steps.schreiben.outcome == 'success'
+        env:
+          TITEL: ${{ steps.schreiben.outputs.titel }}
+        run: |
+          git config user.name "SEO-Pilot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add inhalte
+          if git diff --cached --quiet; then
+            echo "Nichts zu speichern."
+            exit 0
+          fi
+          git commit -m "SEO-Pilot: ${TITEL:-Themenliste aktualisiert}"
+          for versuch in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
+
+      # Ein Push mit dem GitHub-Token startet keine anderen Abläufe. Die Testfassung auf
+      # GitHub Pages deshalb von Hand anstoßen; qontex.de selbst holt main per Cron ab.
+      - name: Testfassung aktualisieren
+        if: steps.schreiben.outputs.neu != '' && steps.speichern.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy.yml --ref main
+          echo "Neue Seite (in etwa 10 Minuten online): https://qontex.de${{ steps.schreiben.outputs.neu }}" >> "$GITHUB_STEP_SUMMARY"
+
+      # Bericht für das SEO Center (seo-center/ im Repo), 90 Tage aufbewahrt
+      - name: Bericht ablegen
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: seo-bericht
+          path: ${{ runner.temp }}/seo-bericht/
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Ergebnis
+        if: always()
+        run: |
+          if [ "${{ steps.live.outcome }}" = "failure" ]; then
+            echo "::error::Die Live-Seite hat kritische SEO-Fehler, siehe Bericht oben."
+            exit 1
+          fi
+          if [ "${{ steps.schreiben.outputs.fehler }}" = "1" ]; then
+            echo "::error::Die neue Seite hat die Prüfung nicht bestanden und wurde nicht veröffentlicht."
+            exit 1
+          fi

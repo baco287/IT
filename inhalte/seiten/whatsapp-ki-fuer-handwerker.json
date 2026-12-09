@@ -1,0 +1,81 @@
+{
+  "slug": "whatsapp-ki-fuer-handwerker",
+  "art": "landingpage",
+  "suchbegriff": "WhatsApp KI für Handwerker",
+  "kurz": "WhatsApp-KI im Handwerk",
+  "titel": "WhatsApp-KI für Handwerker: Anfragen annehmen trotz Baustelle",
+  "seitentitel": "WhatsApp-KI für Handwerksbetriebe",
+  "beschreibung": "Ein KI-Assistent beantwortet Kundenanfragen per WhatsApp, nimmt Aufträge mit allen Angaben auf und erfasst Terminwünsche, während Ihr Team arbeitet.",
+  "einleitung": "Kunden schreiben per WhatsApp, Sie stehen auf der Leiter. Ein KI-Assistent nimmt die Anfrage an, fragt nach, was fehlt, und legt sie fertig sortiert für Sie ab.",
+  "zettel": {
+    "hand": "Heizung Fam. Krüger, wann??",
+    "zeile": "Wartung Krüger, Do 8:00",
+    "stand": "bestätigt"
+  },
+  "angebot": "/loesungen/ki-chatbots",
+  "abschnitte": [
+    {
+      "ueberschrift": "Wenn die Anfrage kommt, ist niemand am Handy",
+      "absaetze": [
+        "Im Handwerk kommen Anfragen dann, wenn gearbeitet wird: morgens auf dem Weg zum Kunden, mittags auf der Baustelle, abends nach Feierabend. Viele Kunden schreiben heute lieber eine WhatsApp, als anzurufen.",
+        "Bleibt die Nachricht bis zum Abend liegen, hat der Kunde oft schon beim nächsten Betrieb angefragt. Und wer abends zwanzig Nachrichten nacharbeitet, stellt fest, dass bei vielen die Adresse, ein Foto oder der Wunschtermin fehlt."
+      ]
+    },
+    {
+      "ueberschrift": "Was der Assistent per WhatsApp übernimmt",
+      "absaetze": [
+        "Der KI-Assistent läuft über die WhatsApp-Business-Plattform auf einer Nummer Ihres Betriebs. Er antwortet sofort, auch abends und am Wochenende, und hält sich dabei an die Informationen, die Sie freigegeben haben."
+      ],
+      "punkte": [
+        "Fragen zu Leistungen, Einsatzgebiet und Zeiten beantworten",
+        "Anliegen aufnehmen: was zu tun ist, wo und wie dringend",
+        "Fehlende Angaben nachfragen, zum Beispiel Adresse, Fotos oder Gerätetyp",
+        "Terminwünsche erfassen und an Ihr Büro weitergeben",
+        "Dringende Fälle erkennen und sofort an Ihr Team übergeben"
+      ]
+    },
+    {
+      "ueberschrift": "So sieht ein Gespräch aus",
+      "absaetze": [
+        "Ein Kunde schreibt am Dienstagabend, dass sein Wasserhahn tropft. Der Assistent fragt nach der Adresse, bittet um ein Foto und möchte wissen, wann jemand zu Hause ist. Danach fasst er alles in einer Nachricht zusammen.",
+        "Am nächsten Morgen finden Sie keinen losen Chatverlauf vor, sondern einen fertigen Eintrag: Name, Adresse, Anliegen, Foto, Wunschtermin. Sie entscheiden, wer hinfährt, und der Kunde bekommt die Bestätigung."
+      ]
+    },
+    {
+      "ueberschrift": "Was der Assistent nicht entscheidet",
+      "absaetze": [
+        "Preise für den Einzelfall, Zusagen zu Lieferzeiten und alles, was eine Besichtigung braucht, bleibt bei Ihnen. Der Assistent sagt dem Kunden offen, dass sich dazu ein Mitarbeiter meldet.",
+        "Er gibt sich außerdem als KI-Assistent zu erkennen. Welche Daten er verarbeitet und welcher Anbieter dahintersteht, legen wir vor dem Start gemeinsam mit Ihnen fest."
+      ]
+    },
+    {
+      "ueberschrift": "So starten wir gemeinsam",
+      "absaetze": [
+        "Am Anfang steht ein Gespräch über Ihre häufigsten Anfragen. Bringen Sie die zehn Fragen mit, die in Ihrem Büro am häufigsten ankommen. Daraus entsteht die Wissensbasis des Assistenten.",
+        "Danach richten wir die Verbindung zu WhatsApp ein, legen die Regeln für Übergaben fest und testen mit Beispielen aus Ihrem Alltag. Erst wenn die Antworten stimmen, geht der Assistent an Ihre Kunden.",
+        "Wie Automatisierung in einem Betrieb mit Kundenverkehr aussieht, zeigt ein Projekt aus Bremen: Für das Reifencenter Bremen haben wir die Website und ein automatisiertes Kalendersystem gebaut."
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Brauche ich dafür eine neue Telefonnummer?",
+      "antwort": "Das hängt von Ihrer Nummer ab. Ob sie sich für die WhatsApp-Business-Plattform eignet oder eine eigene Nummer sinnvoller ist, klären wir vor dem Start."
+    },
+    {
+      "frage": "Kann mein Team ein Gespräch selbst übernehmen?",
+      "antwort": "Ja. Der Assistent übergibt an Ihr Team, sobald er etwas nicht sicher beantworten kann. Wie diese Übergabe abläuft und wer benachrichtigt wird, legen wir gemeinsam fest."
+    },
+    {
+      "frage": "Was passiert bei einem Notfall, etwa einem Rohrbruch?",
+      "antwort": "Dafür gibt es eine eigene Regel. Der Assistent leitet dringende Meldungen sofort an die Stelle weiter, die Sie dafür bestimmen, statt sie wie eine normale Anfrage zu behandeln."
+    },
+    {
+      "frage": "Lohnt sich das auch für einen kleinen Betrieb?",
+      "antwort": "Das hängt davon ab, wie viele Anfragen Sie per WhatsApp bekommen und wie viele davon liegen bleiben. Im ersten Gespräch schätzen wir das ehrlich ein, auch wenn sich zeigt, dass es sich noch nicht lohnt."
+    }
+  ],
+  "verwandt": ["was-ist-ein-ki-agent"],
+  "veroeffentlicht": "2026-12-09",
+  "quelle": "redaktion"
+}

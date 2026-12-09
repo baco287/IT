@@ -7,6 +7,7 @@ import { ADDRESS_LINE, COMPANY, EMAIL, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF 
 const COMPANY_LINKS = [
   { label: "Über QonteX", href: "/ueber" },
   { label: "Referenzen", href: "/referenzen" },
+  { label: "Ratgeber", href: "/ratgeber" },
   { label: "Kontakt", href: "/kontakt" },
   { label: "IT-Betreuung", href: "/leistungen#it-betreuung" },
   { label: "Buchungs-Demo", href: "/demo" },

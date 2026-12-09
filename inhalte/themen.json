@@ -1,0 +1,89 @@
+{
+  "_hinweis": "Warteschlange des SEO-Piloten. Er nimmt bei jedem Lauf das oberste Thema, schreibt die Seite und streicht es hier. Ist die Liste leer, schlägt er selbst neue Themen vor. Eigene Wünsche einfach oben einfügen. art: „ratgeber“ (Adresse /ratgeber/…/) oder „landingpage“ (Adresse /…/). angebot: Pfad einer Leistung oder Lösung, zu der die Seite gehört.",
+  "themen": [
+    {
+      "slug": "ki-telefonassistent-wie-funktioniert-das",
+      "art": "ratgeber",
+      "suchbegriff": "KI Telefonassistent",
+      "angebot": "/loesungen/telefon-ki",
+      "hinweis": "Wie ein KI-Telefonassistent einen Anruf annimmt, das Anliegen aufnimmt und an das Team übergibt. Für wen er sich eignet, wo die Grenzen liegen, was vor dem Start zu klären ist. Keine Anbieter- oder Produktnamen."
+    },
+    {
+      "slug": "online-terminbuchung-fuer-werkstaetten",
+      "art": "landingpage",
+      "suchbegriff": "Online Terminbuchung Werkstatt",
+      "angebot": "/loesungen/termin-buchungssysteme",
+      "hinweis": "Kfz-Werkstätten und Reifenservice: Kunden buchen selbst, der Kalender füllt sich ohne Telefon. Die Referenz Reifencenter Bremen darf genannt werden, aber nur mit dem, was im Faktenblatt steht."
+    },
+    {
+      "slug": "was-kostet-ein-ki-chatbot",
+      "art": "ratgeber",
+      "suchbegriff": "Was kostet ein KI-Chatbot",
+      "angebot": "/loesungen/ki-chatbots",
+      "hinweis": "Wovon der Aufwand abhängt: Kanäle, Wissensbasis, Anbindung an bestehende Systeme, Übergaben, laufender Betrieb. Ehrlich sagen, dass es ohne Kenntnis des Betriebs keine Zahl gibt. Keine Beträge, keine Preisspannen."
+    },
+    {
+      "slug": "excel-durch-eigene-software-ersetzen",
+      "art": "landingpage",
+      "suchbegriff": "Excel durch Software ersetzen",
+      "angebot": "/loesungen/business-tools",
+      "hinweis": "Woran man merkt, dass eine Excel-Liste an ihre Grenze kommt (mehrere Bearbeiter, Versionen, Fehler beim Abtippen) und wie daraus eine eigene Anwendung wird. Passt zum Motto der Website „Von Zettel / Excel zum System“."
+    },
+    {
+      "slug": "prozesse-automatisieren-wo-anfangen",
+      "art": "ratgeber",
+      "suchbegriff": "Prozesse automatisieren kleine Unternehmen",
+      "angebot": "/leistungen/prozessautomatisierung",
+      "hinweis": "Wie ein kleiner Betrieb die erste Aufgabe für eine Automatisierung auswählt: häufig, regelgebunden, wenig Ausnahmen. Typische erste Kandidaten. Auch sagen, was sich nicht lohnt."
+    },
+    {
+      "slug": "website-fuer-handwerker",
+      "art": "landingpage",
+      "suchbegriff": "Website für Handwerker erstellen lassen",
+      "angebot": "/leistungen/webentwicklung",
+      "hinweis": "Was eine Website für einen Handwerksbetrieb leisten muss: Leistungen klar, Einsatzgebiet, Anfrage in wenigen Schritten, am Handy gut bedienbar, schnell. Keine Preise, keine Aussagen zu Google-Platzierungen."
+    },
+    {
+      "slug": "verpasste-anrufe-im-betrieb",
+      "art": "ratgeber",
+      "suchbegriff": "Verpasste Anrufe Betrieb",
+      "angebot": "/loesungen/telefon-ki",
+      "hinweis": "Warum Anrufe in kleinen Betrieben liegen bleiben und welche Wege es gibt: Rückrufliste, Anrufbeantworter, Büroservice, Telefon-KI, Online-Buchung. Sachlich vergleichen, jede Möglichkeit mit Stärke und Schwäche."
+    },
+    {
+      "slug": "ki-chatbot-fuer-online-shops",
+      "art": "landingpage",
+      "suchbegriff": "KI Chatbot Online-Shop",
+      "angebot": "/loesungen/ki-chatbots",
+      "hinweis": "Fragen zu Produkten, Bestellungen und Lieferung im Shop beantworten, heikle Fälle ans Team geben. Das Projekt KI-Chatbot für Hairvenly darf genannt werden, aber nur mit dem, was im Faktenblatt steht."
+    },
+    {
+      "slug": "chatbot-oder-ki-agent",
+      "art": "ratgeber",
+      "suchbegriff": "Unterschied Chatbot KI-Agent",
+      "angebot": "/loesungen/ki-chatbots",
+      "hinweis": "Entscheidungshilfe: Wann reicht ein Chatbot mit festen Antworten, wann braucht es einen Agenten mit Zugriff auf Kalender oder Kundendaten. Nicht wiederholen, was schon im Beitrag „Was ist ein KI-Agent“ steht."
+    },
+    {
+      "slug": "crm-fuer-kleine-unternehmen",
+      "art": "ratgeber",
+      "suchbegriff": "CRM für kleine Unternehmen",
+      "angebot": "/loesungen/crm-automatisierung",
+      "hinweis": "Ab wann sich eine Kundenverwaltung lohnt, was sie im Alltag ändert (Anfragen nachverfolgen, Erinnerungen, ein gemeinsamer Stand) und woran Einführungen scheitern. Keine Produktempfehlungen, keine Preise."
+    },
+    {
+      "slug": "whatsapp-terminbuchung-fuer-friseure",
+      "art": "landingpage",
+      "suchbegriff": "Terminbuchung WhatsApp Friseur",
+      "angebot": "/loesungen/termin-buchungssysteme",
+      "hinweis": "Salons: Kundinnen und Kunden buchen, verschieben und sagen ab per WhatsApp, während im Salon gearbeitet wird. Erinnerungen vor dem Termin. Keine erfundenen Zahlen zu Ausfällen."
+    },
+    {
+      "slug": "website-relaunch-wann-sinnvoll",
+      "art": "ratgeber",
+      "suchbegriff": "Website Relaunch wann sinnvoll",
+      "angebot": "/leistungen/webentwicklung",
+      "hinweis": "Anzeichen, dass eine Website erneuert werden sollte (am Handy schlecht bedienbar, langsam, Inhalte veraltet, keine Anfragen) und wann eine Überarbeitung reicht. Ablauf eines Relaunchs in groben Schritten."
+    }
+  ]
+}

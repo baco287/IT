@@ -1,0 +1,62 @@
+{
+  "_hinweis": "Faktenblatt für den SEO-Piloten. Zusammen mit lib/company.ts, lib/offers.ts und lib/faqs.ts ist das alles, was Claude über QonteX behaupten darf. Neue Referenz auf der Website? Dann auch hier eintragen. Was hier nicht steht, erfindet der Pilot nicht.",
+  "ueber": [
+    "QonteX ist eine IT-Agentur für KI-Agenten, Automatisierung, Websites und individuelle Software.",
+    "QonteX arbeitet für kleine und mittelständische Unternehmen aller Branchen in ganz Deutschland. Gespräche finden telefonisch oder per Video statt.",
+    "Jeder Kunde hat einen festen Ansprechpartner, der seine Abläufe und Systeme kennt.",
+    "Ablauf eines Projekts: unverbindliches Erstgespräch, kurze Analyse, Angebot mit festem Leistungsumfang, erst dann die Umsetzung.",
+    "QonteX sagt offen, wenn sich eine Automatisierung nicht lohnt.",
+    "Datenschutz: Vor dem Start wird gemeinsam festgelegt, welche Daten verarbeitet werden, welcher Anbieter eingesetzt wird und wo die Verarbeitung stattfindet.",
+    "KI-Assistenten von QonteX geben sich als KI zu erkennen und übergeben an einen Menschen, wenn sie etwas nicht sicher beantworten können."
+  ],
+  "referenzen": [
+    {
+      "name": "Reifencenter Bremen",
+      "was": "Website und automatisiertes Kalendersystem für einen Reifenservice in Bremen",
+      "text": "Leistungen, Preisliste mit Preisrechner, beide Standorte mit Zeiten. Kunden buchen ihre Termine selbst."
+    },
+    {
+      "name": "Hairvenly",
+      "was": "Website mit Online-Shop für Echthaar-Extensions aus Bremen",
+      "text": "Shop mit Farbauswahl aus echten Fotos, Methoden-Finder, Aktionen mit Countdown und Beratung per WhatsApp."
+    },
+    {
+      "name": "Greenfix Service",
+      "was": "Website für iPhone-, MacBook- und iPad-Reparatur in Bremen",
+      "text": "Reparatur auswählen, Gerät einschicken oder vorbeikommen, dazu der Verkauf von Geräten."
+    },
+    {
+      "name": "KFZ-Zulassungsprofis",
+      "was": "Website und Automatisierung für einen Online-Zulassungsdienst",
+      "text": "Leistung auswählen, Festpreis sehen und den Auftrag direkt online starten."
+    },
+    {
+      "name": "KI-Chatbot für Instagram und WhatsApp (für Hairvenly)",
+      "was": "Software, auf der Website mit Beispieldaten gezeigt",
+      "text": "Beantwortet Kundenfragen, empfiehlt Produkte, findet Bestellungen und bucht Termine. Heikle Fälle landen mit fertigem Entwurf beim Team."
+    },
+    {
+      "name": "KI-Farbberatung per Foto (für Hairvenly)",
+      "was": "Software, auf der Website mit Beispieldaten gezeigt",
+      "text": "Kundinnen laden ein Foto hoch, die KI empfiehlt die passenden Extensions und lernt aus den Korrekturen von Friseurinnen."
+    },
+    {
+      "name": "Packplatz mit Scanner (für Hairvenly)",
+      "was": "Software, auf der Website mit Beispieldaten gezeigt",
+      "text": "Jeder Artikel wird vor dem Versand gegen die Bestellung gescannt, jedes Paket bekommt ein Beweisfoto."
+    },
+    {
+      "name": "Finanz-Cockpit mit Liquiditätsvorschau (für Hairvenly)",
+      "was": "Software, auf der Website mit Beispieldaten gezeigt",
+      "text": "Kontostand der nächsten Monate mit allen Zahlungen und Steuerterminen."
+    }
+  ],
+  "nicht_behaupten": [
+    "Keine Preise, Preisspannen, Stundensätze oder Paketnamen. QonteX nennt Preise erst im Angebot.",
+    "Keine Zusagen zu Einsparungen, Umsatz, Antwortzeiten oder Google-Platzierungen.",
+    "Keine Kundenzahlen, Projektzahlen, Erfahrungsjahre, Teamgröße, Auszeichnungen oder Zertifikate.",
+    "Keine weiteren Kunden, Branchenprojekte oder Ergebnisse von Projekten als die Referenzen oben.",
+    "Keine Aussagen zum Standort außer dem, was auf der Website steht. Keine Seiten für einzelne Städte.",
+    "Keine Rechtsauskünfte, auch nicht zu Datenschutz oder KI-Verordnung. Bei rechtlichen Fragen nur allgemein darauf hinweisen, dass das vor dem Start geklärt wird."
+  ]
+}

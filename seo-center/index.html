@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SEO Center QonteX</title>
+<style>
+  :root {
+    --akzent: #0b63c4; --akzent-tief: #084a94; --cyan: #4cc9f0; --rot: #b42318; --rot-tief: #8f1b12;
+    --schwarz: #0a1220; --grau: #4f5d72; --linie: #d8e0ea;
+    --flaeche: #eef2f6; --weiss: #fff; --gruen: #0b6b4f; --gelb: #8a5a00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--schwarz); background: var(--flaeche); }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; }
+  header { background: var(--schwarz); color: #fff; border-bottom: 4px solid var(--cyan); }
+  .rand { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; }
+  .kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding-block: 1.1rem; }
+  .kopf h1 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+  .kopf h1 span { color: #9fadc2; font-weight: 600; font-size: 1rem; margin-left: 0.6rem; }
+  .kopf .aktionen { margin-left: auto; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .knopf { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.6rem; padding: 0.4rem 1rem; border: 0; border-radius: 10px; cursor: pointer; font-weight: 700; background: var(--akzent); color: #fff; border-bottom: 3px solid var(--akzent-tief); transition: background-color .15s, transform .15s; }
+  .knopf:hover { background: var(--akzent-tief); }
+  .knopf:active { transform: translateY(1px); }
+  .knopf.hell { background: #fff; color: var(--schwarz); border-bottom-color: #9fadc2; }
+  .knopf.hell:hover { background: #e9eaee; }
+  .knopf.klein { min-height: 2.1rem; padding: 0.2rem 0.7rem; font-size: 0.92rem; }
+  .knopf:disabled { opacity: .55; cursor: wait; }
+  .knopf:focus-visible, .reiter button:focus-visible, .symbol:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  nav.reiter { background: #101b2d; }
+  .reiter .rand { display: flex; gap: 0.25rem; overflow-x: auto; }
+  .reiter button { background: none; border: 0; color: #9fadc2; padding: 0.8rem 1rem; cursor: pointer; font-weight: 600; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .reiter button:hover { color: #fff; }
+  .reiter button[aria-selected="true"] { color: #fff; border-bottom-color: var(--cyan); }
+  main { padding-block: 1.5rem 4rem; }
+  .zahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .zahl { background: #fff; border-radius: 10px; padding: 1rem 1.2rem; border-left: 5px solid var(--schwarz); }
+  .zahl b { display: block; font-size: 1.9rem; line-height: 1.1; letter-spacing: -0.02em; }
+  .zahl small { color: var(--grau); font-size: 0.93rem; }
+  .zahl.gut { border-left-color: var(--gruen); } .zahl.warn { border-left-color: var(--gelb); } .zahl.schlecht { border-left-color: var(--rot); }
+  section.feld { background: #fff; border-radius: 10px; padding: 1.25rem 1.4rem; margin-bottom: 1.25rem; }
+  section.feld h2 { margin: 0 0 0.75rem; font-size: 1.15rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  section.feld h2 .neben { margin-left: auto; font-size: 0.92rem; font-weight: 500; color: var(--grau); }
+  p.leise, .leise { color: var(--grau); }
+  ul.punkte { margin: 0; padding-left: 1.2rem; } ul.punkte li { margin: 0.3rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.96rem; }
+  th { text-align: left; font-size: 0.85rem; color: var(--grau); font-weight: 600; padding: 0.45rem 0.6rem; border-bottom: 2px solid var(--schwarz); white-space: nowrap; }
+  td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--linie); vertical-align: top; }
+  tr:hover td { background: #fafafb; }
+  .tabelle { overflow-x: auto; }
+  .marke { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.05rem 0.5rem; border-radius: 4px; background: var(--flaeche); color: var(--grau); white-space: nowrap; }
+  .marke.gut { background: #e3f4ec; color: var(--gruen); } .marke.warn { background: #fdf1dc; color: var(--gelb); } .marke.schlecht { background: #fbe4e5; color: var(--rot-tief); } .marke.pilot { background: var(--schwarz); color: #fff; } .marke.naechstes { background: #e3f2fb; color: var(--akzent-tief); }
+  .zahlwert { font-variant-numeric: tabular-nums; }
+  .zu-lang { color: var(--rot-tief); font-weight: 700; }
+  .thema { display: grid; grid-template-columns: 2.2rem minmax(0,1fr) auto; gap: 0.75rem; align-items: start; padding: 0.75rem 0; border-bottom: 1px solid var(--linie); }
+  .thema:first-child { border-top: 2px solid var(--schwarz); }
+  .thema .nr { font-weight: 800; color: var(--grau); font-size: 1.1rem; }
+  .thema .nr.erstes { color: var(--akzent); }
+  .thema .was b { font-size: 1.02rem; }
+  .thema .was div { color: var(--grau); font-size: 0.93rem; }
+  .symbole { display: flex; gap: 0.3rem; }
+  .symbol { width: 2.1rem; height: 2.1rem; border: 1px solid var(--linie); background: #fff; border-radius: 6px; cursor: pointer; font-size: 1rem; line-height: 1; }
+  .symbol:hover { background: var(--flaeche); border-color: var(--grau); }
+  .symbol:disabled { opacity: .35; cursor: default; }
+  form.neu { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 1rem; padding: 1rem; background: var(--flaeche); border-radius: 8px; }
+  form.neu label { display: grid; gap: 0.25rem; font-size: 0.9rem; font-weight: 600; }
+  form.neu .breit { grid-column: 1 / -1; }
+  input, select, textarea { border: 1px solid #c3c6cd; border-radius: 6px; padding: 0.5rem 0.6rem; background: #fff; font-weight: 400; }
+  textarea { min-height: 4.2rem; resize: vertical; }
+  .speichern-leiste { position: sticky; bottom: 0; background: var(--schwarz); color: #fff; padding: 0.8rem 1.2rem; border-radius: 10px; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
+  .meldung { position: fixed; left: 50%; bottom: 1.25rem; translate: -50% 0; background: var(--schwarz); color: #fff; padding: 0.75rem 1.1rem; border-radius: 8px; max-width: min(40rem, 92vw); box-shadow: 0 10px 30px rgba(0,0,0,.3); border-left: 5px solid var(--gruen); z-index: 10; }
+  .meldung.fehler { border-left-color: var(--rot); }
+  .laden { color: var(--grau); font-style: italic; }
+  [hidden] { display: none !important; }
+  .schritt { counter-increment: schritt; margin: 0.6rem 0; padding-left: 2.2rem; position: relative; }
+  .schritt::before { content: counter(schritt); position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--schwarz); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; }
+  @media (max-width: 40rem) { .thema { grid-template-columns: 1.6rem minmax(0,1fr); } .thema .symbole { grid-column: 2; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="rand kopf">
+    <h1>SEO Center <span>qontex.de</span></h1>
+    <div class="aktionen">
+      <button class="knopf hell" id="knopf-pruefen" type="button">Jetzt prüfen</button>
+      <button class="knopf" id="knopf-schreiben" type="button">Neue Seite schreiben</button>
+    </div>
+  </div>
+</header>
+<nav class="reiter" aria-label="Bereiche">
+  <div class="rand" role="tablist">
+    <button role="tab" aria-selected="true" data-reiter="uebersicht">Übersicht</button>
+    <button role="tab" aria-selected="false" data-reiter="seiten">Seiten</button>
+    <button role="tab" aria-selected="false" data-reiter="themen">Themen</button>
+    <button role="tab" aria-selected="false" data-reiter="laeufe">Läufe</button>
+    <button role="tab" aria-selected="false" data-reiter="google">Google</button>
+  </div>
+</nav>
+
+<main class="rand">
+  <!-- Übersicht -->
+  <div data-bereich="uebersicht">
+    <div class="zahlen" id="zahlen"></div>
+    <section class="feld">
+      <h2>Prüfbericht der Live-Seite <span class="neben" id="pruef-zeit"></span></h2>
+      <div id="pruef-inhalt"><p class="laden">Lädt …</p></div>
+    </section>
+    <section class="feld">
+      <h2>Zuletzt geschrieben</h2>
+      <div id="zuletzt"><p class="laden">Lädt …</p></div>
+    </section>
+  </div>
+
+  <!-- Seiten -->
+  <div data-bereich="seiten" hidden>
+    <section class="feld">
+      <h2>Ratgeber und Landingpages auf der Website <span class="neben" id="seiten-anzahl"></span></h2>
+      <p class="leise">Alle Seiten, die der Pilot oder die Redaktion geschrieben hat. Ein Klick auf den Titel öffnet die Seite auf qontex.de.</p>
+      <div class="tabelle" id="seiten-tabelle"><p class="laden">Lädt …</p></div>
+    </section>
+  </div>
+
+  <!-- Themen -->
+  <div data-bereich="themen" hidden>
+    <section class="feld">
+      <h2>Warteschlange <span class="neben" id="themen-anzahl"></span></h2>
+      <p class="leise">Der Pilot nimmt bei jedem Lauf das oberste Thema. Mit den Pfeilen änderst du die Reihenfolge. Ist die Liste leer, schlägt Claude selbst neue Themen vor.</p>
+      <div id="themen-liste"><p class="laden">Lädt …</p></div>
+      <form class="neu" id="themen-form">
+        <label>Suchbegriff (wonach Leute bei Google suchen)
+          <input name="suchbegriff" required placeholder="z. B. KI Chatbot für Arztpraxen">
+        </label>
+        <label>Art der Seite
+          <select name="art">
+            <option value="ratgeber">Ratgeber (Adresse /ratgeber/…/)</option>
+            <option value="landingpage">Landingpage (Adresse /…/)</option>
+          </select>
+        </label>
+        <label>Gehört zu (Leistung oder Lösung)
+          <select name="angebot" id="leistung-auswahl"><option value="">keine</option></select>
+        </label>
+        <label>Adresse
+          <input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="wird aus dem Suchbegriff gebildet">
+        </label>
+        <label class="breit">Worauf soll die Seite eingehen? (für Claude, ein bis zwei Sätze)
+          <textarea name="hinweis" placeholder="z. B. Welche Fragen der Chatbot in einer Praxis beantworten darf und welche nicht. Keine Preise, keine Rechtsauskünfte."></textarea>
+        </label>
+        <div class="breit"><button class="knopf hell" type="submit">Thema hinzufügen</button>
+          <label style="display:inline-flex;gap:.4rem;align-items:center;margin-left:1rem;font-weight:500"><input type="checkbox" name="oben" checked> ganz oben einreihen</label>
+        </div>
+      </form>
+      <div class="speichern-leiste" id="themen-speichern" hidden>
+        <span>Die Themenliste wurde geändert.</span>
+        <button class="knopf" type="button" id="themen-speichern-knopf">Speichern</button>
+        <button class="knopf hell" type="button" id="themen-verwerfen">Verwerfen</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Läufe -->
+  <div data-bereich="laeufe" hidden>
+    <section class="feld">
+      <h2>Läufe bei GitHub <span class="neben" id="naechster"></span></h2>
+      <p class="leise">Montags und donnerstags früh automatisch, dazu jeder Klick auf „Neue Seite schreiben“. Neue Seiten sind etwa 10 Minuten nach dem Lauf online.</p>
+      <div class="tabelle" id="laeufe-tabelle"><p class="laden">Lädt …</p></div>
+    </section>
+  </div>
+
+  <!-- Google -->
+  <div data-bereich="google" hidden>
+    <section class="feld">
+      <h2>Google Search Console <span class="marke warn">noch nicht verbunden</span></h2>
+      <p>Mit der Search Console sieht das SEO Center, wie oft die Seiten bei Google erscheinen, wie oft sie angeklickt werden, auf welchem Platz sie stehen und nach welchen Wörtern die Leute wirklich suchen. Daraus kann der Pilot dann die nächsten Themen wählen.</p>
+      <div style="counter-reset: schritt">
+        <p class="schritt">In der Google Search Console die Domain <b>qontex.de</b> anlegen und bestätigen. Dafür wird ein TXT-Eintrag beim Anbieter der Domain gesetzt.</p>
+        <p class="schritt">In Google Cloud einen Dienstzugang mit Lesezugriff auf die Search Console anlegen und ihn in der Search Console als Nutzer eintragen.</p>
+        <p class="schritt">Den Schlüssel als Secret bei GitHub hinterlegen. Danach holt der Pilot die Zahlen bei jedem Lauf mit.</p>
+      </div>
+      <p class="leise">Sag Claude Bescheid, wenn du das angehen möchtest. Die Anmeldungen und Bestätigungen machst du selbst, den Rest richtet Claude ein.</p>
+    </section>
+  </div>
+</main>
+
+<div class="meldung" id="meldung" role="status" hidden></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (z) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[z]);
+const datum = (iso, mitZeit = true) => iso ? new Date(iso.length === 10 ? `${iso}T12:00:00` : iso).toLocaleString("de-DE", mitZeit
+  ? { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }
+  : { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
+const zahl = (n) => new Intl.NumberFormat("de-DE").format(n);
+
+async function api(pfad, optionen = {}) {
+  const antwort = await fetch(pfad, {
+    ...optionen,
+    headers: { "Content-Type": "application/json", "X-SEO-Center": "1", ...(optionen.headers ?? {}) },
+  });
+  const daten = await antwort.json().catch(() => ({}));
+  if (!antwort.ok) throw new Error(daten.fehler ?? `Fehler ${antwort.status}`);
+  return daten;
+}
+
+let meldungTimer;
+function melden(text, fehler = false) {
+  const m = $("#meldung");
+  m.textContent = text;
+  m.classList.toggle("fehler", fehler);
+  m.hidden = false;
+  clearTimeout(meldungTimer);
+  meldungTimer = setTimeout(() => (m.hidden = true), fehler ? 9000 : 5000);
+}
+
+/* ---------- Reiter ---------- */
+document.querySelectorAll("[data-reiter]").forEach((knopf) =>
+  knopf.addEventListener("click", () => zeigeReiter(knopf.dataset.reiter))
+);
+function zeigeReiter(name) {
+  document.querySelectorAll("[data-reiter]").forEach((k) => k.setAttribute("aria-selected", String(k.dataset.reiter === name)));
+  document.querySelectorAll("[data-bereich]").forEach((b) => (b.hidden = b.dataset.bereich !== name));
+  history.replaceState(null, "", `#${name}`);
+}
+if (location.hash) zeigeReiter(location.hash.slice(1));
+
+/* ---------- Daten ---------- */
+const stand = { seiten: null, themen: null, gespeicherteThemen: null, leistungen: [], laeufe: null, naechsterLauf: null, pruefung: null };
+
+function zeichneZahlen() {
+  const p = stand.pruefung;
+  const kritisch = p ? p.kritisch.length : null;
+  const kacheln = [
+    { wert: stand.seiten ? zahl(stand.seiten.length) : "…", text: "Ratgeber und Landingpages online", art: "" },
+    { wert: stand.themen ? zahl(stand.themen.length) : "…", text: "Themen in der Warteschlange", art: stand.themen && stand.themen.length < 3 ? "warn" : "" },
+    { wert: p ? (kritisch ? zahl(kritisch) : "0") : "…", text: p ? `kritische Fehler, ${p.hinweise.length === 1 ? "1 Hinweis" : `${zahl(p.hinweise.length)} Hinweise`}` : "kritische Fehler", art: p ? (kritisch ? "schlecht" : "gut") : "" },
+    { wert: stand.naechsterLauf ? new Date(stand.naechsterLauf).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : "…",
+      text: stand.naechsterLauf ? `nächster Lauf um ${new Date(stand.naechsterLauf).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr` : "nächster Lauf", art: "" },
+  ];
+  $("#zahlen").innerHTML = kacheln.map((k) => `<div class="zahl ${k.art}"><b class="zahlwert">${esc(k.wert)}</b><small>${esc(k.text)}</small></div>`).join("");
+}
+
+function zeichnePruefung() {
+  const p = stand.pruefung;
+  if (!p) {
+    $("#pruef-zeit").textContent = "";
+    $("#pruef-inhalt").innerHTML = `<p class="leise">Noch keine Prüfung auf diesem Mac. Klick oben auf „Jetzt prüfen“, das dauert etwa eine halbe Minute.</p>`;
+    return;
+  }
+  $("#pruef-zeit").textContent = `geprüft ${datum(p.zeit)}`;
+  const liste = (eintraege, leer) => eintraege.length ? `<ul class="punkte">${eintraege.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : `<p class="leise">${leer}</p>`;
+  const zeilen = p.seiten.map((s) => `<tr>
+      <td><a href="https://qontex.de${esc(s.pfad)}" target="_blank" rel="noopener">${esc(s.pfad)}</a></td>
+      <td>${s.status === 200 ? '<span class="marke gut">200</span>' : `<span class="marke schlecht">${esc(s.status)}</span>`}</td>
+      <td>${esc(s.titel ?? "")}</td>
+      <td class="zahlwert ${(s.titel ?? "").length > 65 ? "zu-lang" : ""}">${(s.titel ?? "").length}</td>
+      <td class="zahlwert ${(s.beschreibung ?? "").length > 165 || (s.beschreibung ?? "").length < 70 ? "zu-lang" : ""}">${(s.beschreibung ?? "").length}</td>
+    </tr>`).join("");
+  $("#pruef-inhalt").innerHTML = `
+    <p>${zahl(p.seiten.length)} Seiten aus der Sitemap und ${zahl(p.linkziele)} interne Linkziele geprüft.</p>
+    <h3 style="margin:1rem 0 .3rem;font-size:1rem">Kritisch <span class="marke ${p.kritisch.length ? "schlecht" : "gut"}">${p.kritisch.length}</span></h3>
+    ${liste(p.kritisch, "Keine kritischen Fehler.")}
+    <h3 style="margin:1rem 0 .3rem;font-size:1rem">Hinweise <span class="marke ${p.hinweise.length ? "warn" : "gut"}">${p.hinweise.length}</span></h3>
+    ${liste(p.hinweise, "Keine Hinweise.")}
+    <details style="margin-top:1rem"><summary style="cursor:pointer;font-weight:600">Alle Seiten mit Titel und Länge</summary>
+      <div class="tabelle"><table><thead><tr><th>Seite</th><th>Status</th><th>Titel bei Google</th><th>Zeichen Titel</th><th>Zeichen Beschreibung</th></tr></thead><tbody>${zeilen}</tbody></table></div>
+    </details>`;
+}
+
+function zeichneSeiten() {
+  const s = stand.seiten;
+  if (!s) return;
+  $("#seiten-anzahl").textContent = `${s.length} Seiten`;
+  $("#seiten-tabelle").innerHTML = `<table><thead><tr><th>Titel</th><th>Suchbegriff</th><th>Art</th><th>Datum</th><th>Von</th><th>Wörter</th></tr></thead><tbody>${s.map((x) => `<tr>
+      <td><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.titel)}</b></a><div class="leise" style="font-size:.88rem">${esc(x.pfad)}</div></td>
+      <td>${esc(x.suchbegriff)}</td>
+      <td><span class="marke">${x.art === "ratgeber" ? "Ratgeber" : "Landingpage"}</span></td>
+      <td class="zahlwert">${datum(x.veroeffentlicht, false)}</td>
+      <td>${x.quelle === "autopilot" ? '<span class="marke pilot">Pilot</span>' : '<span class="marke">Redaktion</span>'}</td>
+      <td class="zahlwert">${zahl(x.woerter)}</td></tr>`).join("")}</tbody></table>`;
+  const neueste = s.slice(0, 5);
+  $("#zuletzt").innerHTML = `<div class="tabelle"><table><tbody>${neueste.map((x) => `<tr>
+      <td class="zahlwert" style="width:7rem">${datum(x.veroeffentlicht, false)}</td>
+      <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titel)}</a></td>
+      <td style="width:6rem">${x.quelle === "autopilot" ? '<span class="marke pilot">Pilot</span>' : '<span class="marke">Redaktion</span>'}</td></tr>`).join("")}</tbody></table></div>
+      <p class="leise" style="margin-bottom:0">Alle ${s.length} Seiten unter „Seiten“.</p>`;
+}
+
+/* ---------- Themen ---------- */
+const geaendert = () => JSON.stringify(stand.themen) !== JSON.stringify(stand.gespeicherteThemen);
+
+function zeichneThemen() {
+  const t = stand.themen;
+  if (!t) return;
+  $("#themen-anzahl").textContent = `${t.length} Themen`;
+  const name = (slug) => stand.leistungen.find((l) => l.slug === slug)?.name;
+  $("#themen-liste").innerHTML = t.length ? t.map((x, i) => `<div class="thema">
+      <span class="nr ${i === 0 ? "erstes" : ""}">${i + 1}</span>
+      <div class="was">
+        <b>${esc(x.suchbegriff)}</b> <span class="marke">${x.art === "ratgeber" ? "Ratgeber" : "Landingpage"}</span>
+        ${x.fehlversuche ? '<span class="marke warn">1 Fehlversuch</span>' : ""}
+        ${i === 0 ? '<span class="marke naechstes">als Nächstes</span>' : ""}
+        <div>${esc(x.art === "ratgeber" ? `/ratgeber/${x.slug}/` : `/${x.slug}/`)}${x.angebot ? `, gehört zu: ${esc(name(x.angebot) ?? x.angebot)}` : ""}</div>
+        ${x.hinweis ? `<div>${esc(x.hinweis)}</div>` : ""}
+      </div>
+      <div class="symbole">
+        <button class="symbol" type="button" data-aktion="hoch" data-i="${i}" ${i === 0 ? "disabled" : ""} aria-label="${esc(x.suchbegriff)} nach oben">↑</button>
+        <button class="symbol" type="button" data-aktion="runter" data-i="${i}" ${i === t.length - 1 ? "disabled" : ""} aria-label="${esc(x.suchbegriff)} nach unten">↓</button>
+        <button class="symbol" type="button" data-aktion="weg" data-i="${i}" aria-label="${esc(x.suchbegriff)} entfernen">✕</button>
+      </div></div>`).join("") : `<p class="leise">Die Warteschlange ist leer. Beim nächsten Lauf schlägt Claude neue Themen vor.</p>`;
+  $("#themen-speichern").hidden = !geaendert();
+}
+
+$("#themen-liste").addEventListener("click", (e) => {
+  const k = e.target.closest("[data-aktion]");
+  if (!k) return;
+  const i = Number(k.dataset.i);
+  const t = stand.themen;
+  if (k.dataset.aktion === "hoch") [t[i - 1], t[i]] = [t[i], t[i - 1]];
+  if (k.dataset.aktion === "runter") [t[i + 1], t[i]] = [t[i], t[i + 1]];
+  if (k.dataset.aktion === "weg") t.splice(i, 1);
+  zeichneThemen();
+});
+
+const slugAus = (text) => text.toLowerCase()
+  .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+const form = $("#themen-form");
+let slugVonHand = false;
+form.suchbegriff.addEventListener("input", () => { if (!slugVonHand) form.slug.value = slugAus(form.suchbegriff.value); });
+form.slug.addEventListener("input", () => (slugVonHand = form.slug.value !== ""));
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const neu = {
+    slug: form.slug.value.trim(),
+    art: form.art.value,
+    suchbegriff: form.suchbegriff.value.trim(),
+    angebot: form.angebot.value || undefined,
+    hinweis: form.hinweis.value.trim(),
+  };
+  if (stand.themen.some((t) => t.slug === neu.slug) || stand.seiten?.some((s) => s.slug === neu.slug))
+    return melden(`Die Adresse „${neu.slug}“ gibt es schon. Bitte eine andere wählen.`, true);
+  if (form.oben.checked) stand.themen.unshift(neu); else stand.themen.push(neu);
+  form.reset();
+  form.oben.checked = true;
+  slugVonHand = false;
+  zeichneThemen();
+  melden("Thema eingereiht. Zum Übernehmen unten auf „Speichern“ klicken.");
+});
+
+$("#themen-verwerfen").addEventListener("click", () => {
+  stand.themen = structuredClone(stand.gespeicherteThemen);
+  zeichneThemen();
+});
+$("#themen-speichern-knopf").addEventListener("click", async (e) => {
+  const knopf = e.currentTarget;
+  knopf.disabled = true;
+  knopf.textContent = "Speichert …";
+  try {
+    const daten = await api("/api/themen", { method: "POST", body: JSON.stringify({ themen: stand.themen }) });
+    stand.themen = daten.themen;
+    stand.gespeicherteThemen = structuredClone(daten.themen);
+    zeichneThemen();
+    zeichneZahlen();
+    melden("Themenliste gespeichert. Der Pilot nimmt beim nächsten Lauf das oberste Thema.");
+  } catch (fehler) {
+    melden(`Nicht gespeichert: ${fehler.message}`, true);
+  } finally {
+    knopf.disabled = false;
+    knopf.textContent = "Speichern";
+  }
+});
+window.addEventListener("beforeunload", (e) => { if (stand.themen && geaendert()) e.preventDefault(); });
+
+/* ---------- Läufe ---------- */
+const ergebnisMarke = (l) => {
+  if (l.status !== "completed") return '<span class="marke warn">läuft</span>';
+  return l.conclusion === "success" ? '<span class="marke gut">erfolgreich</span>' : `<span class="marke schlecht">${l.conclusion === "failure" ? "Fehler" : esc(l.conclusion)}</span>`;
+};
+function berichtText(b) {
+  if (!b) return '<span class="leise">…</span>';
+  if (!b.vorhanden) return '<span class="leise">kein Bericht</span>';
+  const teile = [];
+  const s = b.schreiben;
+  if (s?.ergebnis === "geschrieben") teile.push(`Neue Seite: <a href="https://qontex.de${esc(s.pfad)}" target="_blank" rel="noopener">${esc(s.titel)}</a> (${zahl(s.woerter)} Wörter${s.korrigiert ? ", nach einer Korrektur" : ""}${s.kostenDollar ? `, Claude: ${s.kostenDollar.toLocaleString("de-DE", { style: "currency", currency: "USD" })}` : ""})`);
+  else if (s?.ergebnis === "abgelehnt") teile.push(`<span class="zu-lang">Seite „${esc(s.thema?.suchbegriff)}“ abgelehnt:</span> ${esc(s.fehler.slice(0, 2).join(" "))}`);
+  else if (s?.ergebnis === "kein-schluessel") teile.push("Kein Claude-Schlüssel, nur geprüft.");
+  else if (s?.ergebnis === "fehler") teile.push(`<span class="zu-lang">Fehler beim Schreiben:</span> ${esc(s.fehler.join(" "))}`);
+  else if (!s) teile.push('<span class="leise">nur geprüft</span>');
+  if (b.pruefung) teile.push(`Prüfung: ${b.pruefung.kritisch.length ? `<span class="zu-lang">${b.pruefung.kritisch.length} kritisch</span>` : "keine kritischen Fehler"}, ${b.pruefung.hinweise.length === 1 ? "1 Hinweis" : `${b.pruefung.hinweise.length} Hinweise`}`);
+  return teile.join("<br>");
+}
+function zeichneLaeufe() {
+  if (!stand.laeufe) return;
+  $("#naechster").textContent = stand.naechsterLauf ? `nächster Lauf ${datum(stand.naechsterLauf)} Uhr` : "";
+  $("#laeufe-tabelle").innerHTML = stand.laeufe.length ? `<table><thead><tr><th>Zeit</th><th>Auslöser</th><th>Ergebnis</th><th>Was passiert ist</th><th></th></tr></thead><tbody>${stand.laeufe.map((l) => `<tr>
+      <td class="zahlwert" style="white-space:nowrap">${datum(l.createdAt)}</td>
+      <td>${l.event === "schedule" ? "Zeitplan" : "von Hand"}</td>
+      <td>${ergebnisMarke(l)}</td>
+      <td id="bericht-${l.databaseId}">${l.status === "completed" ? berichtText(l.bericht) : '<span class="leise">läuft gerade</span>'}</td>
+      <td><a href="${esc(l.url)}" target="_blank" rel="noopener">GitHub</a></td></tr>`).join("")}</tbody></table>` : '<p class="leise">Noch keine Läufe.</p>';
+  /* Fehlende Berichte nachladen (einmalig, danach liegen sie im Ordner daten/) */
+  for (const l of stand.laeufe.filter((x) => x.status === "completed" && !x.bericht).slice(0, 10)) {
+    api(`/api/lauf/${l.databaseId}`).then((b) => {
+      l.bericht = b;
+      const zelle = $(`#bericht-${l.databaseId}`);
+      if (zelle) zelle.innerHTML = berichtText(b);
+    }).catch(() => {});
+  }
+}
+
+/* ---------- Aktionen ---------- */
+$("#knopf-pruefen").addEventListener("click", async (e) => {
+  const knopf = e.currentTarget;
+  knopf.disabled = true;
+  knopf.textContent = "Prüft …";
+  zeigeReiter("uebersicht");
+  try {
+    stand.pruefung = (await api("/api/pruefen", { method: "POST" })).pruefung;
+    zeichnePruefung();
+    zeichneZahlen();
+    melden(stand.pruefung.kritisch.length ? `${stand.pruefung.kritisch.length} kritische Fehler gefunden.` : "Geprüft: keine kritischen Fehler.", stand.pruefung.kritisch.length > 0);
+  } catch (fehler) {
+    melden(`Prüfung fehlgeschlagen: ${fehler.message}`, true);
+  } finally {
+    knopf.disabled = false;
+    knopf.textContent = "Jetzt prüfen";
+  }
+});
+
+$("#knopf-schreiben").addEventListener("click", async (e) => {
+  const naechstes = stand.themen?.[0];
+  if (!confirm(`Der Pilot schreibt jetzt bei GitHub die nächste Seite${naechstes ? ` („${naechstes.suchbegriff}“)` : ""} und stellt sie online, wenn sie die Prüfung besteht. Das dauert etwa 5 Minuten und kostet bei Claude meist unter 0,50 €. Starten?`)) return;
+  const knopf = e.currentTarget;
+  knopf.disabled = true;
+  try {
+    await api("/api/schreiben", { method: "POST" });
+    melden("Pilot gestartet. Unter „Läufe“ siehst du den Fortschritt.");
+    setTimeout(ladeLaeufe, 6000);
+  } catch (fehler) {
+    melden(`Start fehlgeschlagen: ${fehler.message}`, true);
+  } finally {
+    knopf.disabled = false;
+  }
+});
+
+/* ---------- Laden ---------- */
+async function ladeLaeufe() {
+  try {
+    const d = await api("/api/laeufe");
+    stand.laeufe = d.laeufe;
+    stand.naechsterLauf = d.naechsterLauf;
+    zeichneLaeufe();
+    zeichneZahlen();
+    if (stand.laeufe.some((l) => l.status !== "completed")) setTimeout(ladeLaeufe, 20000);
+  } catch (fehler) {
+    $("#laeufe-tabelle").innerHTML = `<p class="zu-lang">Läufe nicht geladen: ${esc(fehler.message)}</p>`;
+  }
+}
+
+async function laden() {
+  zeichneZahlen();
+  api("/api/pruefung").then((d) => { stand.pruefung = d.pruefung; zeichnePruefung(); zeichneZahlen(); });
+  api("/api/seiten").then((d) => { stand.seiten = d.seiten; zeichneSeiten(); zeichneZahlen(); })
+    .catch((f) => ($("#seiten-tabelle").innerHTML = $("#zuletzt").innerHTML = `<p class="zu-lang">${esc(f.message)}</p>`));
+  api("/api/themen").then((d) => {
+    stand.themen = d.themen;
+    stand.gespeicherteThemen = structuredClone(d.themen);
+    stand.leistungen = d.leistungen;
+    $("#leistung-auswahl").innerHTML = '<option value="">keine</option>' + d.leistungen.map((l) => `<option value="${esc(l.slug)}">${esc(l.name)}</option>`).join("");
+    zeichneThemen();
+    zeichneZahlen();
+  }).catch((f) => ($("#themen-liste").innerHTML = `<p class="zu-lang">${esc(f.message)}</p>`));
+  ladeLaeufe();
+}
+laden();
+</script>
+</body>
+</html>

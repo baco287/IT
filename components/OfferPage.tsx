@@ -9,6 +9,7 @@ import { CheckList, Note, SplitSection, btnGhostLightLg, btnSolidLg, container, 
 import { EXAMPLES } from "@/lib/examples";
 import { firstSentence, offerByPath, offerHref, type Offer } from "@/lib/offers";
 import { COMPANY, CTA_LABEL } from "@/lib/company";
+import { seitenPfad, seitenZuAngebot } from "@/lib/seiten";
 
 const KIND: Record<Offer["kind"], { label: string; href: string }> = {
   leistung: { label: "Leistungen", href: "/leistungen" },
@@ -56,6 +57,8 @@ export default function OfferPage({ offer }: { offer: Offer }) {
   const url = `${COMPANY.url}${href}/`;
   const kind = KIND[offer.kind];
   const related = offer.related.map((p) => offerByPath(p)).filter((o): o is Offer => Boolean(o));
+  /* Ratgeber und Landingpages des SEO-Piloten, die zu dieser Seite gehören (docs/SEO-PILOT.md) */
+  const beitraege = seitenZuAngebot(href);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -151,7 +154,7 @@ export default function OfferPage({ offer }: { offer: Offer }) {
         {offer.reference && <Referenz />}
 
         {/* Verwandte Seiten */}
-        {related.length > 0 && (
+        {related.length + beitraege.length > 0 && (
           <section aria-labelledby="verwandt-heading" className="on-dark border-t border-edge bg-night">
             <div className={`${container} py-16 lg:py-20`}>
               <h2 id="verwandt-heading" className="text-[1.6rem] text-white sm:text-[1.8rem]">
@@ -173,6 +176,21 @@ export default function OfferPage({ offer }: { offer: Offer }) {
                       </Link>
                     </h3>
                     <p className="text-[15.5px] leading-relaxed text-haze">{firstSentence(o.intro)}</p>
+                  </li>
+                ))}
+                {beitraege.map((s) => (
+                  <li
+                    key={s.slug}
+                    className="group relative grid gap-x-10 gap-y-1 border-b border-edge py-5 transition-colors duration-300 hover:bg-night-2 md:grid-cols-[17rem_minmax(0,1fr)] md:items-baseline md:px-3"
+                  >
+                    <h3 className="text-[1.25rem] text-white">
+                      <Link href={seitenPfad(s).replace(/\/$/, "")} className={`group/link py-1 ${rowLink}`}>
+                        <span className="inline-block transition-[transform,color] duration-300 group-hover/link:translate-x-1.5 group-hover/link:text-signal motion-reduce:transition-none">
+                          {s.kurz}
+                        </span>
+                      </Link>
+                    </h3>
+                    <p className="text-[15.5px] leading-relaxed text-haze">{firstSentence(s.einleitung)}</p>
                   </li>
                 ))}
               </ul>

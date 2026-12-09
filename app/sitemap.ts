@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { IT_OFFERS, LEISTUNGEN, LOESUNGEN, offerHref } from "@/lib/offers";
 import { COMPANY } from "@/lib/company";
+import { alleSeiten, seitenPfad } from "@/lib/seiten";
 
 export const dynamic = "force-static";
 
@@ -29,5 +30,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/referenzen/packplatz", 0.7),
     entry("/kontakt", 0.7),
     ...IT_OFFERS.map((o) => entry(offerHref(o), 0.4)),
+    /* Ratgeber und Landingpages des SEO-Piloten (inhalte/seiten/), mit ihrem eigenen Datum */
+    entry("/ratgeber", 0.6),
+    ...alleSeiten().map((s) => ({
+      ...entry(seitenPfad(s).replace(/\/$/, ""), s.art === "ratgeber" ? 0.5 : 0.7),
+      lastModified: new Date(s.aktualisiert ?? s.veroeffentlicht),
+    })),
   ];
 }
