@@ -58,7 +58,7 @@ export default function OfferPage({ offer }: { offer: Offer }) {
   const kind = KIND[offer.kind];
   const related = offer.related.map((p) => offerByPath(p)).filter((o): o is Offer => Boolean(o));
   /* Ratgeber und Landingpages des SEO-Piloten, die zu dieser Seite gehören (docs/SEO-PILOT.md) */
-  const beitraege = seitenZuAngebot(href);
+  const beitraege = seitenZuAngebot(href).slice(0, 3); // die drei neuesten, der Rest steht im Ratgeber
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -194,10 +194,15 @@ export default function OfferPage({ offer }: { offer: Offer }) {
                   </li>
                 ))}
               </ul>
-              <p className="mt-8">
+              <p className="mt-8 flex flex-wrap gap-x-8 gap-y-1">
                 <Link href={kind.href} className={`inline-flex min-h-11 items-center text-[15.5px] ${textLinkDark}`}>
                   Alle {kind.label} im Überblick
                 </Link>
+                {beitraege.length > 0 && (
+                  <Link href="/ratgeber" className={`inline-flex min-h-11 items-center text-[15.5px] ${textLinkDark}`}>
+                    Mehr im Ratgeber
+                  </Link>
+                )}
               </p>
             </div>
           </section>

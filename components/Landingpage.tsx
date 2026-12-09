@@ -5,7 +5,7 @@ import Footer from "./Footer";
 import PageHeader, { type Crumb } from "./PageHeader";
 import Faq from "./Faq";
 import Cta from "./Cta";
-import { CheckList, btnGhostLightLg, btnSolidLg, container, rowLink, textLink, textLinkDark } from "./ui";
+import { btnGhostLightLg, btnSolidLg, container, rowLink, textLink, textLinkDark } from "./ui";
 import { COMPANY, CTA_LABEL } from "@/lib/company";
 import { OG_IMAGE } from "@/lib/seo";
 import { firstSentence, offerByPath, offerHref, type Offer } from "@/lib/offers";
@@ -19,6 +19,20 @@ const datum = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
 
 const ohneSchraegstrich = (pfad: string) => pfad.replace(/\/$/, "");
+
+/* Sprungmarke eines Abschnitts aus seiner Überschrift: bleibt gleich, wenn ein Abschnitt dazukommt */
+const anker = (ueberschrift: string) =>
+  `zu-${ueberschrift
+    .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")}`;
+
+const verzeichnisLink =
+  "group flex min-h-12 items-center py-2.5 text-[16px] leading-snug text-text transition-colors duration-300 hover:text-signal-ink";
 
 const BEREICH: Record<Offer["kind"], { label: string; href: string }> = {
   leistung: { label: "Leistungen", href: "/leistungen" },
@@ -107,7 +121,7 @@ function strukturierteDaten(s: Seite, krumen: Crumb[]) {
 function AngebotHinweis({ angebot, className = "" }: { angebot: Offer; className?: string }) {
   return (
     <div className={`rounded-[18px] bg-signal-tint px-6 py-5 sm:px-7 ${className}`}>
-      <h2 className="text-[1.1rem] leading-snug">Das setzen wir für Sie um</h2>
+      <h3 className="text-[1.1rem] leading-snug">Das setzen wir für Sie um</h3>
       <p className="mt-1.5 text-[16px] leading-relaxed text-text">{firstSentence(angebot.intro)}</p>
       <p className="mt-3">
         <Link href={offerHref(angebot)} className={`inline-flex min-h-11 items-center text-[15.5px] ${textLink}`}>
@@ -124,7 +138,23 @@ export function Landingpage({ s }: { s: Seite }) {
   const verwandt = s.verwandt
     .map((slug) => alleSeiten().find((x) => x.slug === slug))
     .filter((x): x is Seite => Boolean(x));
-  const anker = (i: number) => `abschnitt-${i + 1}`;
+  const erster = anker(s.abschnitte[0].ueberschrift);
+  /* Verzeichnis: am Handy zugeklappt über dem Text, am Bildschirm links stehend */
+  const verzeichnis = (
+    <ol className="border-t border-ink/80">
+      {[...s.abschnitte.map((a) => ({ href: `#${anker(a.ueberschrift)}`, text: a.ueberschrift })), { href: "#faq", text: "Häufige Fragen" }].map(
+        (eintrag) => (
+          <li key={eintrag.href} className="border-b border-rule">
+            <a href={eintrag.href} className={verzeichnisLink}>
+              <span className="transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
+                {eintrag.text}
+              </span>
+            </a>
+          </li>
+        )
+      )}
+    </ol>
+  );
 
   return (
     <>
@@ -140,8 +170,8 @@ export function Landingpage({ s }: { s: Seite }) {
             <Link href="/kontakt" className={btnSolidLg}>
               {CTA_LABEL}
             </Link>
-            <a href={`#${anker(0)}`} className={btnGhostLightLg}>
-              {s.art === "ratgeber" ? "Zum Beitrag" : "So läuft es ab"}
+            <a href={`#${erster}`} className={btnGhostLightLg}>
+              {s.art === "ratgeber" ? "Zum Beitrag" : "Weiterlesen"}
             </a>
           </div>
         </PageHeader>
@@ -150,58 +180,49 @@ export function Landingpage({ s }: { s: Seite }) {
         <section aria-label={s.kurz} className="bg-white">
           <div className={container}>
             <div className="grid gap-x-16 gap-y-12 py-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:py-24">
-              <div className="lg:sticky lg:top-28 lg:self-start">
-                <nav aria-labelledby="verzeichnis-heading">
-                  <h2 id="verzeichnis-heading" className="text-[1.25rem] leading-snug">
+              <div className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto">
+                <details className="group/vz lg:hidden">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 border-y border-ink/80 py-2.5 text-[1.1rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                    Auf dieser Seite
+                    <span aria-hidden className="text-[1.4rem] leading-none text-signal-ink transition-transform duration-300 group-open/vz:rotate-45 motion-reduce:transition-none">
+                      +
+                    </span>
+                  </summary>
+                  <nav aria-label="Auf dieser Seite">{verzeichnis}</nav>
+                </details>
+                <nav aria-labelledby="verzeichnis-heading" className="hidden lg:block">
+                  <h2 id="verzeichnis-heading" className="mb-4 text-[1.25rem] leading-snug">
                     Auf dieser Seite
                   </h2>
-                  <ol className="mt-4 border-t border-ink/80">
-                    {s.abschnitte.map((a, i) => (
-                      <li key={a.ueberschrift} className="border-b border-rule">
-                        <a
-                          href={`#${anker(i)}`}
-                          className="group flex min-h-12 items-center py-2.5 text-[16px] leading-snug text-text transition-colors duration-300 hover:text-signal-ink"
-                        >
-                          <span className="transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
-                            {a.ueberschrift}
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                    <li className="border-b border-rule">
-                      <a
-                        href="#faq"
-                        className="group flex min-h-12 items-center py-2.5 text-[16px] leading-snug text-text transition-colors duration-300 hover:text-signal-ink"
-                      >
-                        <span className="transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
-                          Häufige Fragen
-                        </span>
-                      </a>
-                    </li>
-                  </ol>
+                  {verzeichnis}
                 </nav>
                 {angebot && <AngebotHinweis angebot={angebot} className="mt-8 hidden lg:block" />}
               </div>
 
-              <article className="min-w-0 max-w-[44rem]">
+              <article className="min-w-0 max-w-[37rem]">
                 {s.abschnitte.map((a, i) => (
-                  <section key={a.ueberschrift} aria-labelledby={anker(i)} className={i > 0 ? "mt-14" : undefined}>
+                  <section key={a.ueberschrift} aria-labelledby={anker(a.ueberschrift)} className={i > 0 ? "mt-14" : undefined}>
                     <h2
-                      id={anker(i)}
-                      tabIndex={-1}
-                      className="scroll-mt-28 text-[clamp(1.6rem,5.4vw,1.9rem)] leading-[1.12] outline-none sm:text-[2.15rem]"
+                      id={anker(a.ueberschrift)}
+                      className="scroll-mt-6 text-[clamp(1.6rem,5.4vw,1.9rem)] leading-[1.12] sm:text-[2.15rem]"
                     >
                       {a.ueberschrift}
                     </h2>
                     {a.absaetze.map((p) => (
-                      <p key={p.slice(0, 48)} className="mt-4 text-[17.5px] leading-[1.7] text-text">
+                      <p key={p.slice(0, 48)} className="mt-4 text-[17px] leading-[1.7] text-text">
                         {p}
                       </p>
                     ))}
+                    {/* Neutrale Punkte statt Haken: Aufzählungen können auch Grenzen oder Risiken nennen */}
                     {a.punkte && a.punkte.length > 0 && (
-                      <div className="mt-5 border-t border-rule">
-                        <CheckList items={a.punkte} />
-                      </div>
+                      <ul className="mt-5 grid gap-y-2.5 text-[17px] leading-[1.6] text-text">
+                        {a.punkte.map((punkt) => (
+                          <li key={punkt.slice(0, 48)} className="flex gap-3.5">
+                            <span aria-hidden className="mt-[0.68em] h-[5px] w-[5px] flex-none rounded-full bg-signal-ink" />
+                            {punkt}
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </section>
                 ))}

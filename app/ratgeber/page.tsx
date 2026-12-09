@@ -23,12 +23,12 @@ const datum = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
 
 /* Große, ganz anklickbare Zeilen wie auf den Übersichten der Leistungen und Lösungen */
-function Zeilen({ seiten, mitDatum = false }: { seiten: Seite[]; mitDatum?: boolean }) {
+function Zeilen({ seiten, hinweis, mitDatum = false }: { seiten: Seite[]; hinweis: string; mitDatum?: boolean }) {
   return (
     <ul className="border-t border-ink/80">
       {seiten.map((s) => (
         <li key={s.slug} className="border-b border-rule">
-          <div className="relative -mx-4 grid gap-x-12 gap-y-3 rounded-[18px] px-4 py-7 transition-colors hover:bg-fog lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:py-9">
+          <div className="relative -mx-4 grid gap-x-12 gap-y-3 rounded-[18px] px-4 py-7 transition-colors hover:bg-fog lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-start lg:py-9">
             <div>
               <h3 className="text-[1.5rem] leading-[1.15] sm:text-[1.75rem]">
                 <Link href={seitenPfad(s).replace(/\/$/, "")} className={`group/link ${rowLink}`}>
@@ -40,6 +40,9 @@ function Zeilen({ seiten, mitDatum = false }: { seiten: Seite[]; mitDatum?: bool
               {mitDatum && <p className="tnum mt-2 text-[14.5px] text-muted">{datum(s.aktualisiert ?? s.veroeffentlicht)}</p>}
             </div>
             <p className="max-w-[34rem] text-[17px] leading-relaxed text-muted lg:pt-1">{s.einleitung}</p>
+            <span aria-hidden className="text-[15px] font-semibold text-signal-ink underline decoration-signal-ink/35 decoration-2 underline-offset-[5px] lg:pt-1.5">
+              {hinweis}
+            </span>
           </div>
         </li>
       ))}
@@ -76,7 +79,7 @@ export default function RatgeberPage() {
                 Wissen für Ihren Betrieb
               </h2>
               <div className="mt-8">
-                <Zeilen seiten={ratgeber} mitDatum />
+                <Zeilen seiten={ratgeber} hinweis="Beitrag lesen" mitDatum />
               </div>
             </div>
           </section>
@@ -89,7 +92,7 @@ export default function RatgeberPage() {
                 Für Ihre Branche und Ihr Vorhaben
               </h2>
               <div className="mt-8">
-                <Zeilen seiten={landingpages} />
+                <Zeilen seiten={landingpages} hinweis="Zur Seite" />
               </div>
             </div>
           </section>
