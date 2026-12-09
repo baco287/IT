@@ -108,7 +108,11 @@ async function laeufe() {
   const roh = await befehl("gh", [
     "run", "list", "--repo", GITHUB, "--workflow", "seo-pilot.yml", "--limit", "25",
     "--json", "databaseId,status,conclusion,createdAt,updatedAt,event,url",
-  ]);
+  ]).catch((e) => {
+    /* Solange der Ablauf noch nicht auf main liegt, gibt es schlicht keine Läufe */
+    if (/not found on the default branch/.test(String(e.stderr ?? e.message))) return "[]";
+    throw e;
+  });
   return JSON.parse(roh).map((l) => {
     const datei = path.join(DATEN, "laeufe", `${l.databaseId}.json`);
     return { ...l, bericht: fs.existsSync(datei) ? JSON.parse(fs.readFileSync(datei, "utf8")) : null };

@@ -6,3 +6,8 @@ akquise/daten/
 akquise/ausgabe/
 *.tsbuildinfo
 next-env.d.ts
+
+# Schlüssel und Zugangsdaten nie ins Git
+.env
+.env.*
+!.env.example
