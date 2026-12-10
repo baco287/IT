@@ -7,8 +7,9 @@ export const dynamic = "force-static";
 
 /* Nur indexierbare Seiten: keine Weiterleitungen, keine Demo, kein Impressum/Datenschutz (noindex) */
 export default function sitemap(): MetadataRoute.Sitemap {
-  /* Stand der Inhalte – bei größeren Textänderungen anpassen, nicht bei jedem Build */
-  const now = new Date("2026-11-23");
+  /* Stand der Inhalte der festen Seiten – bei größeren Textänderungen anpassen, nicht bei jedem
+     Build. Zuletzt: Umbau „Von Zettel zu System“ (06.12.) und neues Motto (07.12.2026). */
+  const now = new Date("2026-12-07");
   const entry = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
     url: `${COMPANY.url}${path}/`.replace(/\/\/$/, "/"),
     lastModified: now,
