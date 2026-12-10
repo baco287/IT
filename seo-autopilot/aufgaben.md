@@ -11,13 +11,17 @@ jede Seite, repariert Technisches und schlägt wöchentlich Textverbesserungen v
 - Seitenliste: `seo-autopilot/seiten.txt` (aus der Sitemap, wird bei jedem Lauf erneuert)
 - Berichte: `seo-autopilot/berichte/` (nicht in Git)
 - Die Aufgaben laufen nur, solange die Desktop-App offen und der Mac wach ist.
+- Zeiten bewusst versetzt zu den gleichnamigen Aufgaben der Kardiologie-Seite (7 Uhr und montags
+  8 Uhr), damit nicht zwei Läufe gleichzeitig dieselbe Plugin-Datenbank benutzen.
+- Ausgangsstand (30 Seiten) am 10.12.2026 angelegt; er liegt beim Plugin unter
+  `~/.cache/claude-seo/drift/baselines.db`, nicht im Projekt.
 
 Unten stehen die Texte der beiden geplanten Aufgaben, so wie sie in der App hinterlegt sind.
 Wer sie ändert, ändert sie bitte an beiden Stellen.
 
 ---
 
-## Aufgabe „SEO-Check“ – täglich 7 Uhr
+## Aufgabe „SEO-Check qontex.de“ – täglich 7:30 Uhr (Kennung `qontex-seo-check`)
 
 Du bist der tägliche SEO-Check für https://qontex.de. Arbeite ohne Rückfragen. Was du nicht
 klären kannst, schreibst du in den Bericht.
@@ -27,7 +31,7 @@ statischer Build, Git, Zweig `main`, GitHub `baco287/IT`). Ein Push auf `main` i
 zehn Minuten live. Lies zuerst `docs/SEO-PILOT.md` und `seo-autopilot/aufgaben.md`.
 
 **Vereinbarung mit Sezer (10.12.2026):** Technische Reparaturen gehen direkt live.
-Textänderungen nie, die macht nur die Aufgabe „SEO-Konkurrenz“ als Vorschlag.
+Textänderungen nie, die macht nur die Aufgabe „SEO-Konkurrenz qontex.de“ als Vorschlag.
 
 **Ablauf**
 
@@ -60,7 +64,12 @@ Textänderungen nie, die macht nur die Aufgabe „SEO-Konkurrenz“ als Vorschla
 6. Nach einem Push bis zu 15 Minuten warten, bis die Änderung auf qontex.de zu sehen ist, dann
    für die geänderten Seiten `/seo drift baseline <Adresse> --skip-cwv`. Ist sie bis dahin
    nicht live: im Bericht vermerken, der Ausgangsstand wird beim nächsten Lauf erneuert.
-7. Bericht nach `seo-autopilot/berichte/JJJJ-MM-TT_seo-check.md`: Zahl der geprüften Seiten,
+7. Nur montags und donnerstags: Der SEO-Pilot bei GitHub soll an diesen Tagen früh laufen, der
+   Zeitplan von GitHub fällt aber manchmal aus. Mit
+   `gh run list --repo baco287/IT --workflow seo-pilot.yml --limit 5 --json createdAt,event,conclusion`
+   nachsehen, ob es heute schon einen Lauf gibt. Wenn nicht:
+   `gh workflow run seo-pilot.yml --repo baco287/IT --ref main` und im Bericht vermerken.
+8. Bericht nach `seo-autopilot/berichte/JJJJ-MM-TT_seo-check.md`: Zahl der geprüften Seiten,
    Befunde, was repariert wurde (Datei, vorher → nachher, Commit), was offen bleibt.
 
 **Wenn das Plugin fehlt** (kein Befehl `/seo`): nur `npm run seo:pruefen` ausführen, nichts
@@ -71,7 +80,7 @@ oder ausgeben. Kein `--force`, kein Zurücksetzen von `main`, nichts löschen.
 
 ---
 
-## Aufgabe „SEO-Konkurrenz“ – montags 8 Uhr
+## Aufgabe „SEO-Konkurrenz qontex.de“ – montags 9 Uhr (Kennung `qontex-seo-konkurrenz`)
 
 Du verbesserst einmal pro Woche die Seiten von https://qontex.de, bei denen die Konkurrenz bei
 Google vorne liegt. Arbeite ohne Rückfragen. **Textänderungen gehen nicht live: Du bereitest
