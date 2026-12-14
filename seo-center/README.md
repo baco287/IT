@@ -14,7 +14,9 @@ Läuft auf dem QonteX-Server `qx` als Dienst `seo-center` (Benutzer `seo-center`
 `/opt/seo-center/repo`, Port 3710 nur lokal, `SEO_NUR_LESEN=1`), nginx-Schnipsel
 `/etc/nginx/snippets/seo-center.conf` im Eintrag von qontex.de, Passwortdatei
 `/etc/nginx/seo-center.htpasswd`. Neuen Code holt der Dienst bei jedem Start; Neustart jede Nacht
-um 4:30 Uhr (`seo-center-neustart.timer`). Einrichten oder erneuern: `seo-center/server/einrichten.sh`.
+um 4:30 Uhr UTC, also 5:30 Uhr deutscher Zeit (`seo-center-neustart.timer`). Einrichten oder erneuern: `seo-center/server/einrichten.sh`.
+Neues Passwort: auf dem Mac mit `openssl passwd -apr1` einen Hash bilden und das Skript mit
+`SEO_HTPASSWD='qontex:<hash>'` erneut aufrufen, danach `seo-center/.zugang` anpassen.
 
 ## Starten
 
