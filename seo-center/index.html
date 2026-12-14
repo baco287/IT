@@ -77,6 +77,9 @@
   .schritt { counter-increment: schritt; margin: 0.6rem 0; padding-left: 2.2rem; position: relative; }
   .schritt::before { content: counter(schritt); position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--schwarz); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; }
   @media (max-width: 40rem) { .thema { grid-template-columns: 1.6rem minmax(0,1fr); } .thema .symbole { grid-column: 2; } }
+.nur-lesen #knopf-pruefen, .nur-lesen #knopf-schreiben, .nur-lesen #themen-form,
+.nur-lesen .symbole, .nur-lesen #themen-speichern, .nur-lesen .nur-mac { display: none !important; }
+.ansicht-hinweis { background: #fff7e0; border-bottom: 1px solid #f0dca0; padding: .55rem 0; font-size: .95rem; }
 </style>
 </head>
 <body>
@@ -89,6 +92,9 @@
     </div>
   </div>
 </header>
+<div class="ansicht-hinweis" id="ansicht-hinweis" hidden>
+  <div class="rand">Nur Ansicht. Themen ändern und neue Seiten schreiben geht im SEO Center auf dem Mac. Die Live-Seite wird hier alle 6 Stunden automatisch geprüft.</div>
+</div>
 <nav class="reiter" aria-label="Bereiche">
   <div class="rand" role="tablist">
     <button role="tab" aria-selected="true" data-reiter="uebersicht">Übersicht</button>
@@ -126,7 +132,7 @@
   <div data-bereich="themen" hidden>
     <section class="feld">
       <h2>Warteschlange <span class="neben" id="themen-anzahl"></span></h2>
-      <p class="leise">Der Pilot nimmt bei jedem Lauf das oberste Thema. Mit den Pfeilen änderst du die Reihenfolge. Ist die Liste leer, schlägt Claude selbst neue Themen vor.</p>
+      <p class="leise">Der Pilot nimmt bei jedem Lauf das oberste Thema.<span class="nur-mac"> Mit den Pfeilen änderst du die Reihenfolge.</span> Ist die Liste leer, schlägt Claude selbst neue Themen vor.</p>
       <div id="themen-liste"><p class="laden">Lädt …</p></div>
       <form class="neu" id="themen-form">
         <label>Suchbegriff (wonach Leute bei Google suchen)
@@ -171,14 +177,10 @@
   <!-- Google -->
   <div data-bereich="google" hidden>
     <section class="feld">
-      <h2>Google Search Console <span class="marke warn">noch nicht verbunden</span></h2>
-      <p>Mit der Search Console sieht das SEO Center, wie oft die Seiten bei Google erscheinen, wie oft sie angeklickt werden, auf welchem Platz sie stehen und nach welchen Wörtern die Leute wirklich suchen. Daraus kann der Pilot dann die nächsten Themen wählen.</p>
-      <div style="counter-reset: schritt">
-        <p class="schritt">In der Google Search Console die Domain <b>qontex.de</b> anlegen und bestätigen. Dafür wird ein TXT-Eintrag beim Anbieter der Domain gesetzt.</p>
-        <p class="schritt">In Google Cloud einen Dienstzugang mit Lesezugriff auf die Search Console anlegen und ihn in der Search Console als Nutzer eintragen.</p>
-        <p class="schritt">Den Schlüssel als Secret bei GitHub hinterlegen. Danach holt der Pilot die Zahlen bei jedem Lauf mit.</p>
-      </div>
-      <p class="leise">Sag Claude Bescheid, wenn du das angehen möchtest. Die Anmeldungen und Bestätigungen machst du selbst, den Rest richtet Claude ein.</p>
+      <h2>Google Search Console <span class="marke gut">verbunden seit 13.12.2026</span></h2>
+      <p>qontex.de ist in der Search Console bestätigt, die Sitemap ist eingereicht. Die Zahlen (wie oft die Seiten bei Google erscheinen, Klicks, Platz, echte Suchbegriffe) liest der SEO-Autopilot auf dem Mac: täglich beim SEO-Check und montags beim Konkurrenz-Vergleich, Berichte in <code>seo-autopilot/berichte/</code>.</p>
+      <p>Der Pilot bei GitHub, der die Seiten schreibt, nutzt die Zahlen noch nicht. Dafür müsste der Google-Zugang zusätzlich bei GitHub hinterlegt werden.</p>
+      <p class="leise">Die Zahlen selbst siehst du in der <a href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fqontex.de%2F" target="_blank" rel="noopener">Search Console</a> (Anmeldung mit deinem Google-Konto).</p>
     </section>
   </div>
 </main>
@@ -244,10 +246,12 @@ function zeichnePruefung() {
   const p = stand.pruefung;
   if (!p) {
     $("#pruef-zeit").textContent = "";
-    $("#pruef-inhalt").innerHTML = `<p class="leise">Noch keine Prüfung auf diesem Mac. Klick oben auf „Jetzt prüfen“, das dauert etwa eine halbe Minute.</p>`;
+    $("#pruef-inhalt").innerHTML = stand.nurLesen
+      ? `<p class="leise">Die erste Prüfung läuft gerade automatisch. Bitte die Seite in etwa einer Minute neu laden.</p>`
+      : `<p class="leise">Noch keine Prüfung auf diesem Mac. Klick oben auf „Jetzt prüfen“, das dauert etwa eine halbe Minute.</p>`;
     return;
   }
-  $("#pruef-zeit").textContent = `geprüft ${datum(p.zeit)}`;
+  $("#pruef-zeit").textContent = `geprüft ${datum(p.zeit)}${stand.nurLesen ? ", alle 6 Stunden automatisch" : ""}`;
   const liste = (eintraege, leer) => eintraege.length ? `<ul class="punkte">${eintraege.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : `<p class="leise">${leer}</p>`;
   const zeilen = p.seiten.map((s) => `<tr>
       <td><a href="https://qontex.de${esc(s.pfad)}" target="_blank" rel="noopener">${esc(s.pfad)}</a></td>
@@ -358,7 +362,7 @@ $("#themen-speichern-knopf").addEventListener("click", async (e) => {
   knopf.disabled = true;
   knopf.textContent = "Speichert …";
   try {
-    const daten = await api("/api/themen", { method: "POST", body: JSON.stringify({ themen: stand.themen }) });
+    const daten = await api("api/themen", { method: "POST", body: JSON.stringify({ themen: stand.themen }) });
     stand.themen = daten.themen;
     stand.gespeicherteThemen = structuredClone(daten.themen);
     zeichneThemen();
@@ -380,6 +384,7 @@ const ergebnisMarke = (l) => {
 };
 function berichtText(b) {
   if (!b) return '<span class="leise">…</span>';
+  if (b.nurMac) return '<span class="leise">Details im SEO Center auf dem Mac</span>';
   if (!b.vorhanden) return '<span class="leise">kein Bericht</span>';
   const teile = [];
   const s = b.schreiben;
@@ -402,7 +407,7 @@ function zeichneLaeufe() {
       <td><a href="${esc(l.url)}" target="_blank" rel="noopener">GitHub</a></td></tr>`).join("")}</tbody></table>` : '<p class="leise">Noch keine Läufe.</p>';
   /* Fehlende Berichte nachladen (einmalig, danach liegen sie im Ordner daten/) */
   for (const l of stand.laeufe.filter((x) => x.status === "completed" && !x.bericht).slice(0, 10)) {
-    api(`/api/lauf/${l.databaseId}`).then((b) => {
+    api(`api/lauf/${l.databaseId}`).then((b) => {
       l.bericht = b;
       const zelle = $(`#bericht-${l.databaseId}`);
       if (zelle) zelle.innerHTML = berichtText(b);
@@ -417,7 +422,7 @@ $("#knopf-pruefen").addEventListener("click", async (e) => {
   knopf.textContent = "Prüft …";
   zeigeReiter("uebersicht");
   try {
-    stand.pruefung = (await api("/api/pruefen", { method: "POST" })).pruefung;
+    stand.pruefung = (await api("api/pruefen", { method: "POST" })).pruefung;
     zeichnePruefung();
     zeichneZahlen();
     melden(stand.pruefung.kritisch.length ? `${stand.pruefung.kritisch.length} kritische Fehler gefunden.` : "Geprüft: keine kritischen Fehler.", stand.pruefung.kritisch.length > 0);
@@ -435,7 +440,7 @@ $("#knopf-schreiben").addEventListener("click", async (e) => {
   const knopf = e.currentTarget;
   knopf.disabled = true;
   try {
-    await api("/api/schreiben", { method: "POST" });
+    await api("api/schreiben", { method: "POST" });
     melden("Pilot gestartet. Unter „Läufe“ siehst du den Fortschritt.");
     setTimeout(ladeLaeufe, 6000);
   } catch (fehler) {
@@ -448,7 +453,7 @@ $("#knopf-schreiben").addEventListener("click", async (e) => {
 /* ---------- Laden ---------- */
 async function ladeLaeufe() {
   try {
-    const d = await api("/api/laeufe");
+    const d = await api("api/laeufe");
     stand.laeufe = d.laeufe;
     stand.naechsterLauf = d.naechsterLauf;
     zeichneLaeufe();
@@ -461,10 +466,15 @@ async function ladeLaeufe() {
 
 async function laden() {
   zeichneZahlen();
-  api("/api/pruefung").then((d) => { stand.pruefung = d.pruefung; zeichnePruefung(); zeichneZahlen(); });
-  api("/api/seiten").then((d) => { stand.seiten = d.seiten; zeichneSeiten(); zeichneZahlen(); })
+  const info = await api("api/info").catch(() => ({}));
+  stand.nurLesen = Boolean(info.nurLesen);
+  document.body.classList.toggle("nur-lesen", stand.nurLesen);
+  $("#ansicht-hinweis").hidden = !stand.nurLesen;
+  if (stand.nurLesen) zeichnePruefung();
+  api("api/pruefung").then((d) => { stand.pruefung = d.pruefung; zeichnePruefung(); zeichneZahlen(); });
+  api("api/seiten").then((d) => { stand.seiten = d.seiten; zeichneSeiten(); zeichneZahlen(); })
     .catch((f) => ($("#seiten-tabelle").innerHTML = $("#zuletzt").innerHTML = `<p class="zu-lang">${esc(f.message)}</p>`));
-  api("/api/themen").then((d) => {
+  api("api/themen").then((d) => {
     stand.themen = d.themen;
     stand.gespeicherteThemen = structuredClone(d.themen);
     stand.leistungen = d.leistungen;

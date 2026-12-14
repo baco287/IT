@@ -10,6 +10,11 @@
    - „Neue Seite schreiben“ startet den Piloten bei GitHub.
    - Änderungen an der Themenliste speichert es direkt auf main (nur diese eine Datei).
    Zwischenablage für Berichte: seo-center/daten/ (nicht in Git).
+
+   Online-Fassung (seit 14.12.2026 unter https://qontex.de/seo-center/, mit Passwort):
+   SEO_NUR_LESEN=1 schaltet alle Änderungen ab, liest die Läufe ohne „gh“ über die
+   öffentliche GitHub-Schnittstelle und prüft die Live-Seite alle 6 Stunden selbst.
+   Einrichtung auf dem Server: seo-center/server/einrichten.sh
    ================================================================== */
 import http from "node:http";
 import fs from "node:fs";
@@ -28,6 +33,8 @@ const THEMEN_PFAD = "inhalte/themen.json";
 const SEITEN_ORDNER = "inhalte/seiten";
 /* Stand, den das Center anzeigt. Zum Testen eines Zweigs: SEO_STAND=seo-pilot node server.mjs */
 const STAND = process.env.SEO_STAND ?? "origin/main";
+/* Nur ansehen, nichts ändern (Online-Fassung auf dem Server) */
+const NUR_LESEN = process.env.SEO_NUR_LESEN === "1";
 
 fs.mkdirSync(path.join(DATEN, "laeufe"), { recursive: true });
 
@@ -104,7 +111,31 @@ async function leistungen() {
 
 /* ---------- Läufe bei GitHub ---------- */
 
+/* Online-Fassung: Läufe ohne „gh“ über die öffentliche GitHub-Schnittstelle, 5 Minuten zwischengespeichert */
+let laeufeZwischenspeicher = { zeit: 0, liste: [] };
+async function laeufeOeffentlich() {
+  if (Date.now() - laeufeZwischenspeicher.zeit < 5 * 60_000) return laeufeZwischenspeicher.liste;
+  const antwort = await fetch(`https://api.github.com/repos/${GITHUB}/actions/workflows/seo-pilot.yml/runs?per_page=25`, {
+    headers: { Accept: "application/vnd.github+json", "User-Agent": "QonteX-SEO-Center" },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!antwort.ok) throw new Error(`GitHub antwortet mit ${antwort.status}.`);
+  const liste = (await antwort.json()).workflow_runs.map((l) => ({
+    databaseId: l.id,
+    status: l.status,
+    conclusion: l.conclusion,
+    createdAt: l.created_at,
+    updatedAt: l.updated_at,
+    event: l.event,
+    url: l.html_url,
+    bericht: { vorhanden: false, nurMac: true },
+  }));
+  laeufeZwischenspeicher = { zeit: Date.now(), liste };
+  return liste;
+}
+
 async function laeufe() {
+  if (NUR_LESEN) return laeufeOeffentlich();
   const roh = await befehl("gh", [
     "run", "list", "--repo", GITHUB, "--workflow", "seo-pilot.yml", "--limit", "25",
     "--json", "databaseId,status,conclusion,createdAt,updatedAt,event,url",
@@ -122,6 +153,8 @@ async function laeufe() {
 /* Bericht eines Laufs (Artefakt „seo-bericht“) laden und zwischenspeichern */
 async function laufBericht(id) {
   if (!/^\d+$/.test(id)) throw new Error("Ungültige Lauf-Nummer.");
+  /* Berichte liegen als Artefakt bei GitHub, das geht nur mit Anmeldung (am Mac) */
+  if (NUR_LESEN) return { vorhanden: false, nurMac: true };
   const datei = path.join(DATEN, "laeufe", `${id}.json`);
   if (fs.existsSync(datei)) return JSON.parse(fs.readFileSync(datei, "utf8"));
   const ziel = fs.mkdtempSync(path.join(DATEN, "lade-"));
@@ -171,6 +204,13 @@ async function pruefen() {
   }
   await pruefungLaeuft;
   return JSON.parse(fs.readFileSync(PRUEFUNG, "utf8"));
+}
+
+/* Online-Fassung: die Live-Seite kurz nach dem Start und dann alle 6 Stunden selbst prüfen */
+if (NUR_LESEN) {
+  const automatisch = () => pruefen().catch((e) => console.error("Prüfung fehlgeschlagen:", e.message));
+  setTimeout(automatisch, 15_000);
+  setInterval(automatisch, 6 * 60 * 60_000);
 }
 
 async function seiteSchreiben() {
@@ -250,6 +290,7 @@ const koerperLesen = (req) =>
   });
 
 const routen = {
+  "GET /api/info": async () => ({ nurLesen: NUR_LESEN, pruefIntervallStunden: NUR_LESEN ? 6 : null }),
   "GET /api/seiten": async () => ({ seiten: await seiten() }),
   "GET /api/themen": async () => ({ ...(await themen()), leistungen: await leistungen() }),
   "GET /api/laeufe": async () => ({ laeufe: await laeufe(), naechsterLauf: naechsterLauf() }),
@@ -264,6 +305,8 @@ const routen = {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {
+    if (req.method === "POST" && NUR_LESEN)
+      return antworten(res, 403, { fehler: "Nur Ansicht. Ändern geht im SEO Center auf dem Mac." });
     if (req.method === "POST") {
       /* Nur Anfragen von dieser Seite selbst, nicht von fremden Websites im Browser */
       const herkunft = req.headers.origin;
@@ -289,4 +332,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, "127.0.0.1", () => console.log(`SEO Center läuft: http://127.0.0.1:${PORT}`));
+server.listen(PORT, "127.0.0.1", () =>
+  console.log(`SEO Center läuft: http://127.0.0.1:${PORT}${NUR_LESEN ? " (nur Ansicht)" : ""}`)
+);

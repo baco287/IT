@@ -16,6 +16,13 @@
       "hinweis": "Kfz-Werkstätten und Reifenservice: Kunden buchen selbst, der Kalender füllt sich ohne Telefon. Die Referenz Reifencenter Bremen darf genannt werden, aber nur mit dem, was im Faktenblatt steht."
     },
     {
+      "slug": "seo-automatisieren-was-geht",
+      "art": "ratgeber",
+      "suchbegriff": "SEO automatisieren",
+      "angebot": "/leistungen/seo-marketingautomatisierung",
+      "hinweis": "Welche SEO-Aufgaben sich automatisieren lassen (technische Prüfungen, Überwachung von Änderungen, Auswertung der Search Console, Themenvorschläge) und wo ein Mensch entscheiden muss (Fakten, Freigabe von Texten, Ausrichtung). Keine Zusagen zu Google-Platzierungen oder Besucherzahlen, keine Werkzeug- oder Anbieternamen."
+    },
+    {
       "slug": "was-kostet-ein-ki-chatbot",
       "art": "ratgeber",
       "suchbegriff": "Was kostet ein KI-Chatbot",

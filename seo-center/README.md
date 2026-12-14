@@ -1,7 +1,20 @@
 # SEO Center für qontex.de
 
 Übersicht und Steuerung für den SEO-Piloten (Anleitung: `../docs/SEO-PILOT.md`).
-Läuft nur auf dem Mac und ist von außen nicht erreichbar.
+Läuft auf dem Mac (mit allen Knöpfen) und seit 14.12.2026 zusätzlich online als **reine Ansicht**.
+
+## Online (nur Ansicht)
+
+**https://qontex.de/seo-center/**, geschützt mit Benutzername und Passwort. Die Zugangsdaten
+stehen nur auf dem Mac in `seo-center/.zugang` (nicht in Git). Online gibt es keine Knöpfe: Themen
+ändern und „Neue Seite schreiben“ gehen nur am Mac. Die Live-Seite wird online alle 6 Stunden
+automatisch geprüft, Seiten und Themen kommen immer frisch von GitHub, Läufe ohne Berichtsdetails.
+
+Läuft auf dem QonteX-Server `qx` als Dienst `seo-center` (Benutzer `seo-center`, Klon unter
+`/opt/seo-center/repo`, Port 3710 nur lokal, `SEO_NUR_LESEN=1`), nginx-Schnipsel
+`/etc/nginx/snippets/seo-center.conf` im Eintrag von qontex.de, Passwortdatei
+`/etc/nginx/seo-center.htpasswd`. Neuen Code holt der Dienst bei jedem Start; Neustart jede Nacht
+um 4:30 Uhr (`seo-center-neustart.timer`). Einrichten oder erneuern: `seo-center/server/einrichten.sh`.
 
 ## Starten
 
