@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ShopHero from "@/components/home/ShopHero";
+import Startkopf from "@/components/home/Startkopf";
+import Ladenzeile from "@/components/home/Ladenzeile";
 import ServiceGrid from "@/components/home/ServiceGrid";
 import UseCases from "@/components/home/UseCases";
 import Process from "@/components/Process";
@@ -16,12 +17,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/* Browserleiste am Handy im Ton des dunklen Anfangs */
+export const viewport: Viewport = { themeColor: "#060b16" };
+
 export default function Home() {
   return (
     <>
       <Navbar />
       <main id="inhalt" tabIndex={-1} className="outline-none">
-        <ShopHero />
+        <Startkopf />
+        <Ladenzeile />
         <ServiceGrid />
         <UseCases />
         <Process />

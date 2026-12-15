@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PageHeader from "@/components/PageHeader";
+import UeberKopf from "@/components/UeberKopf";
 import Cta from "@/components/Cta";
 import { PROMISES } from "@/components/home/Industries";
-import { SplitSection, btnSolidLg, container, textLink } from "@/components/ui";
-import { COMPANY, CTA_LABEL } from "@/lib/company";
+import { SplitSection, container, h2Class, leadClass, textLink } from "@/components/ui";
+import { COMPANY } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -15,6 +15,8 @@ export const metadata: Metadata = pageMeta({
     "QonteX entwickelt KI-Systeme, Automatisierungen, Websites und Software für Unternehmen aller Branchen. Persönlich betreut, von der Analyse bis zum Betrieb.",
   path: "/ueber/",
 });
+
+export const viewport: Viewport = { themeColor: "#e4e2e5" };
 
 const PRINCIPLES = [
   {
@@ -44,18 +46,20 @@ export default function UeberPage() {
     <>
       <Navbar />
       <main id="inhalt" tabIndex={-1} className="outline-none">
-        <PageHeader
-          title="Wir verbinden Software, KI und Ihre Systeme zu einem Ablauf."
-          intro="QonteX ist ein IT- und KI-Dienstleister für Unternehmen aller Branchen. Wir entwickeln KI-Agenten, automatisieren Geschäftsprozesse und bauen Websites und individuelle Software. Jede Lösung messen wir daran, ob sie Ihrem Team im Alltag Arbeit abnimmt."
-          crumbs={[{ label: "Über QonteX" }]}
-          note={{ hand: "Wer steckt eigentlich dahinter?", row: "IT, KI und Automatisierung", status: "QonteX" }}
-        >
-          <div className="mt-9">
-            <Link href="/kontakt" className={`${btnSolidLg} w-full sm:w-auto`}>
-              {CTA_LABEL}
-            </Link>
+        <UeberKopf />
+
+        <section aria-labelledby="wer-heading" className="bg-white">
+          <div className={`${container} pt-20 lg:pt-28`}>
+            <h2 id="wer-heading" className={`${h2Class} max-w-[56rem]`}>
+              Wir verbinden Software, KI und Ihre Systeme zu einem Ablauf.
+            </h2>
+            <p className={`${leadClass} mt-6 max-w-[46rem] text-muted`}>
+              QonteX ist ein IT- und KI-Dienstleister für Unternehmen aller Branchen. Wir entwickeln
+              KI-Agenten, automatisieren Geschäftsprozesse und bauen Websites und individuelle
+              Software. Jede Lösung messen wir daran, ob sie Ihrem Team im Alltag Arbeit abnimmt.
+            </p>
           </div>
-        </PageHeader>
+        </section>
 
         <SplitSection
           headingId="grundsaetze-heading"

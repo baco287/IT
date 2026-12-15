@@ -17,6 +17,7 @@ function DesktopGroup({
   group,
   open,
   active,
+  aufDunkel,
   onOpen,
   onClose,
 }: {
@@ -24,6 +25,8 @@ function DesktopGroup({
   group: NavGroup;
   open: boolean;
   active: boolean;
+  /** Menü liegt gerade durchsichtig auf dem dunklen Anfang der Startseite */
+  aufDunkel: boolean;
   onOpen: () => void;
   onClose: (focusButton?: boolean) => void;
 }) {
@@ -81,7 +84,7 @@ function DesktopGroup({
           else onOpen();
         }}
         className={`nav-fx relative inline-flex h-11 items-center gap-1 rounded-[6px] px-2 text-[15px] font-medium transition-colors ${
-          active || open ? "text-ink" : "text-muted hover:text-ink"
+          aufDunkel ? (open ? "text-white" : "text-mist hover:text-white") : active || open ? "text-ink" : "text-muted hover:text-ink"
         }`}
       >
         {group.label}
@@ -100,7 +103,7 @@ function DesktopGroup({
         id={panelId}
         className="absolute left-1/2 top-full z-50 w-[27rem] -translate-x-1/2 pt-4"
       >
-        <div className="rounded-[18px] border border-rule bg-white p-2 shadow-[0_24px_60px_-24px_rgba(10,18,32,0.35)]">
+        <div className="rounded-[18px] border border-rule bg-white p-2 [--focus-ring:var(--color-signal-ink)] shadow-[0_24px_60px_-24px_rgba(10,18,32,0.35)]">
           <ul>
             {group.items.map((it) => (
               <li key={it.href}>
@@ -132,17 +135,23 @@ function DesktopGroup({
 export default function Navbar() {
   const pathname = usePathname() || "/";
   const [scrolled, setScrolled] = useState(false);
+  /* Startseite: solange das Menü über dem dunklen Anfang liegt, steht es hell auf Dunkel */
+  const [ueberDunkel, setUeberDunkel] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<GroupKey | null>(null);
   const [mobileGroup, setMobileGroup] = useState<GroupKey | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const kopf = document.querySelector("[data-dunkler-kopf]");
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      setUeberDunkel(Boolean(kopf && kopf.getBoundingClientRect().bottom > 72));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   // Menüs schließen, sobald eine andere Seite geöffnet wird
   useEffect(() => {
@@ -172,16 +181,25 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   const closeMobile = () => setMobileOpen(false);
+  const dunkel = pathname === "/" && ueberDunkel && !mobileOpen;
+  /* „Über QonteX“: durchsichtig über dem Studiobild, bis gescrollt wird */
+  const klar = pathname.startsWith("/ueber") && !scrolled && !mobileOpen;
 
   return (
     <header
       className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-200 ${
-        scrolled || mobileOpen ? "border-rule bg-white/95" : "border-transparent bg-white"
+        dunkel
+          ? `nav-dunkel on-dark ${scrolled ? "border-white/10 bg-night-deep/85" : "border-transparent bg-transparent backdrop-blur-none"}`
+          : klar
+            ? "border-transparent bg-transparent backdrop-blur-none"
+            : scrolled || mobileOpen
+              ? "border-rule bg-white/95"
+              : "border-transparent bg-white"
       }`}
     >
       <div className="mx-auto flex h-[72px] w-full max-w-[78rem] items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" aria-label="QonteX – zur Startseite" className="flex min-h-11 flex-none items-center">
-          <Wordmark onDark={false} />
+          <Wordmark onDark={dunkel} />
         </Link>
 
         <nav aria-label="Hauptnavigation" className="hidden lg:block">
@@ -196,6 +214,7 @@ export default function Navbar() {
                     group={group}
                     open={openGroup === item.key}
                     active={isActive(pathname, group.href)}
+                    aufDunkel={dunkel}
                     onOpen={() => setOpenGroup(item.key)}
                     onClose={() => setOpenGroup((g) => (g === item.key ? null : g))}
                   />
@@ -208,7 +227,7 @@ export default function Navbar() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={`nav-fx relative inline-flex h-11 items-center rounded-[6px] px-2 text-[15px] font-medium transition-colors ${
-                      active ? "text-ink" : "text-muted hover:text-ink"
+                      dunkel ? "text-mist hover:text-white" : active ? "text-ink" : "text-muted hover:text-ink"
                     }`}
                   >
                     {item.label}
@@ -223,21 +242,27 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/kontakt"
-            className="btn-fx fx-solid hidden min-h-11 items-center justify-center rounded-[10px] bg-night px-5 text-[15px] font-semibold text-white transition-colors duration-300 hover:text-night sm:inline-flex"
+            className={`btn-fx fx-solid hidden min-h-11 items-center justify-center rounded-[10px] px-5 text-[15px] font-semibold transition-colors duration-300 hover:text-night sm:inline-flex ${
+              dunkel ? "bg-white text-night" : "bg-night text-white"
+            }`}
           >
             {CTA_LABEL}
           </Link>
           <a
             href={PHONE_HREF}
             aria-label={`QonteX anrufen: ${PHONE_DISPLAY}`}
-            className="grid h-11 w-11 place-items-center rounded-[10px] border border-rule text-ink sm:hidden"
+            className={`grid h-11 w-11 place-items-center rounded-[10px] border sm:hidden ${
+              dunkel ? "border-white/30 text-white" : klar ? "border-ink/30 text-ink" : "border-rule text-ink"
+            }`}
           >
             <Phone size={18} strokeWidth={2} aria-hidden />
           </a>
           <button
             ref={menuButtonRef}
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-[10px] border border-rule text-ink transition-colors hover:border-ink lg:hidden"
+            className={`grid h-11 w-11 place-items-center rounded-[10px] border transition-colors lg:hidden ${
+              dunkel ? "border-white/30 text-white hover:border-white" : klar ? "border-ink/30 text-ink hover:border-ink" : "border-rule text-ink hover:border-ink"
+            }`}
             aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"

@@ -3,8 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { btnSolidLg, textLink } from "../ui";
-import { CTA_LABEL } from "@/lib/company";
+import { btnGhostLight } from "../ui";
 /* Handy-Ansichten der Kundenseiten: passen ins hohe Schaufenster, Logo und Kopf bleiben erkennbar
    (aufgenommen am 06.12.2026, Cookie-Hinweise abgelehnt, schwebende Chat-Knöpfe ausgeblendet) */
 import reifencenter from "@/public/images/referenzen/fenster-reifencenter.webp";
@@ -13,8 +12,8 @@ import greenfix from "@/public/images/referenzen/fenster-greenfix.webp";
 import kfz from "@/public/images/referenzen/fenster-kfz-zulassungsprofis.webp";
 
 /**
- * Seitenkopf der Startseite, Konzept „Von Zettel / Excel zum System“ (DESIGN.md, Motto seit 07.12.2026):
- * eine Ladenzeile. Das erste Fenster ist „Ihr Betrieb heute“ voller Notizzettel, daneben die
+ * Zweiter Abschnitt der Startseite (bis 15.12.2026 ihr Seitenkopf), Konzept „Von Zettel / Excel
+ * zum System“ (DESIGN.md, Motto seit 07.12.2026): eine Ladenzeile. Das erste Fenster ist „Ihr Betrieb heute“ voller Notizzettel, daneben die
  * echten Websites von Kunden. Beim Scrollen wird ein Zettel nach dem anderen abgetippt und als
  * erledigte Zeile einsortiert, bis das Fenster hell wird. Eine Treiber-Variable (Scroll-
  * Fortschritt) steuert alles. Ohne JavaScript oder mit „Bewegung reduzieren“ stehen Zettel und
@@ -53,7 +52,7 @@ const frame = "relative rounded-b-[4px] bg-night-3 p-[9px]";
 const glass = "shop-glass relative h-[clamp(13rem,30vh,17rem)] overflow-hidden rounded-[2px] bg-white";
 const sill = "-mx-1.5 h-2.5 rounded-[2px] bg-[#2b3d58]";
 
-export default function ShopHero() {
+export default function Ladenzeile() {
   const root = useRef<HTMLElement>(null);
   const today = useRef<HTMLLIElement>(null);
 
@@ -122,34 +121,30 @@ export default function ShopHero() {
   return (
     <section
       ref={root}
-      aria-labelledby="hero-heading"
+      id="projekte"
+      aria-labelledby="ladenzeile-heading"
       className="relative isolate flex flex-col overflow-hidden bg-white lg:[@media(min-height:640px)]:min-h-[calc(100svh-72px)]"
     >
       {/* Bürgersteig */}
       <div className="absolute inset-x-0 bottom-0 -z-10 h-[42%] bg-fog" aria-hidden />
 
-      <div className="mx-auto flex w-full max-w-[78rem] flex-1 flex-col justify-between px-5 pt-7 sm:px-8 sm:pt-10 lg:pt-12">
+      <div className="mx-auto flex w-full max-w-[78rem] flex-1 flex-col justify-between px-5 pt-16 sm:px-8 sm:pt-20 lg:pt-14">
         <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-          <h1
-            id="hero-heading"
-            className="text-[clamp(3.1rem,min(7.4vw,10.5vh),7rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink [font-variation-settings:'wdth'_108]"
+          <h2
+            id="ladenzeile-heading"
+            className="text-[clamp(2.5rem,min(5.4vw,8.6vh),4.8rem)] font-extrabold leading-[0.94] tracking-[-0.042em] text-ink"
           >
             Von Zettel / Excel zum System.
-          </h1>
+          </h2>
           <div className="lg:pb-2">
             <p className="max-w-[30rem] text-[1.05rem] leading-[1.55] text-muted sm:text-[1.15rem] sm:leading-[1.6]">
               Rückrufe auf Zetteln, Angebote in Excel, Anfragen in drei Postfächern. Wir machen
               daraus Websites, Online-Shops und Abläufe, die von selbst laufen. Vier Betriebe haben
               den Schritt schon gemacht.
             </p>
-            <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
-              <Link href="/kontakt" className={`${btnSolidLg} w-full sm:w-auto`}>
-                {CTA_LABEL}
-              </Link>
-              <Link href="/referenzen" className={`hidden min-h-11 items-center text-[16.5px] sm:inline-flex ${textLink}`}>
-                Referenzen ansehen
-              </Link>
-            </div>
+            <Link href="/referenzen" className={`${btnGhostLight} mt-6 w-full sm:w-auto`}>
+              Referenzen ansehen
+            </Link>
           </div>
         </div>
 

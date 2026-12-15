@@ -113,10 +113,27 @@ und echte Ladenfassaden. Geändert gegenüber dem ersten Bild-Entwurf: Navigatio
 dunkel, Seitenköpfe aller Unterseiten hell mit je einem eigenen Zettel, damit das Konzept bis zur
 404 trägt.
 
+### Neuer Anfang (15.12.2026)
+
+Richtung „edel und ruhig“, dazu sofort sichtbar: was es gibt und wer dahintersteht.
+
+- **Startseite** (`components/home/Startkopf.tsx`): `night-deep` #060b16, ein einziges Objekt, das X der
+  Wortmarke aus poliertem Metall. Es dreht sich langsam und folgt leicht der Maus. `XObjekt.tsx` zeigt
+  zuerst das Standbild `public/images/qontex-x.webp` und lädt three.js (`x-szene.ts`) nach dem Seitenaufbau
+  nach, nicht bei „Bewegung reduzieren“, Datensparmodus oder ohne WebGL. Standbild und 3D beginnen im
+  selben Winkel (`START`); wer Form, Licht oder Winkel ändert, muss das Standbild neu aufnehmen.
+- **Über QonteX** (`components/UeberKopf.tsx`): Studiohintergrund (Klasse `.studio`), Schriftzug über die
+  ganze Breite, davor das freigestellte Foto `public/images/sezer-karakus.webp`.
+- **Menü** (`Navbar.tsx`): liegt auf beiden Köpfen durchsichtig; auf der Startseite hell auf Dunkel, bis der
+  Abschnitt mit `data-dunkler-kopf` durchgescrollt ist.
+- Die Ladenzeile mit „Von Zettel / Excel zum System.“ ist seitdem der zweite Abschnitt
+  (`components/home/Ladenzeile.tsx`, früher `ShopHero.tsx`). Zettel bleiben das Motiv der übrigen Seiten.
+
 ### Aufbau Startseite
 
 ```
-[Kopf hell]  H1 „Von Zettel / Excel zum System.“ | Text + Knöpfe
+[Dunkel]     H1 „Klare Systeme für Ihren Betrieb.“ | X aus Metall | Sezer | sechs Leistungen
+[Weiß]       „Von Zettel / Excel zum System.“ | Text + Knopf
 [Ladenzeile] [Ihr Betrieb heute: Zettel] [Reifencenter] [Hairvenly] [Greenfix] [KFZ-Profis]
              └ gepinnt: Zettel werden zu Zeilen, Fenster wird hell
 [Navy]       Was wir entwickeln (System)
