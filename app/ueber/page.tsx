@@ -10,7 +10,7 @@ import { COMPANY, CTA_LABEL } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Über uns: IT, KI und Automatisierung aus Berlin",
+  title: "IT, KI und Automatisierung für Bremen und Umgebung",
   description:
     "QonteX entwickelt KI-Systeme, Automatisierungen, Websites und Software für Unternehmen aller Branchen. Persönlich betreut, von der Analyse bis zum Betrieb.",
   path: "/ueber/",
@@ -95,7 +95,11 @@ export default function UeberPage() {
             </h2>
             <p className="max-w-[40rem] text-[17px] leading-relaxed text-text">
               QonteX ist ein Angebot der {COMPANY.legalName} mit Sitz in {COMPANY.street},{" "}
-              {COMPANY.zip} {COMPANY.city}. Alle Angaben zum Unternehmen finden Sie im{" "}
+              {COMPANY.zip} {COMPANY.city}. Unser Schwerpunkt ist{" "}
+              <Link href="/bremen" className={textLink}>
+                Bremen mit einem Umkreis von 150 km
+              </Link>
+              . Alle Angaben zum Unternehmen finden Sie im{" "}
               <Link href="/impressum" className={textLink}>
                 Impressum
               </Link>

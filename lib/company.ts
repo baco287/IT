@@ -25,7 +25,19 @@ export const CTA_LABEL = "Projekt besprechen";
 
 /** Kurzbeschreibung für Suchmaschinen und Vorschauen */
 export const SITE_DESCRIPTION =
-  "QonteX entwickelt KI-Agenten, automatisiert Geschäftsprozesse und baut Websites und individuelle Software für Unternehmen aller Branchen. Aus Berlin.";
+  "QonteX entwickelt KI-Agenten, automatisiert Geschäftsprozesse und baut Websites und individuelle Software für Unternehmen in Bremen und im Umkreis von 150 km.";
+
+/** Einsatzgebiet für die strukturierten Daten: Schwerpunkt Bremen mit 150 km Umkreis (Sezer, 15.12.2026).
+    Firmensitz bleibt Berlin (COMPANY oben), ein Büro in Bremen nirgends behaupten. */
+export const AREA_SERVED = [
+  { "@type": "City", name: "Bremen" },
+  {
+    "@type": "GeoCircle",
+    geoMidpoint: { "@type": "GeoCoordinates", latitude: 53.0758, longitude: 8.8072 },
+    /* Meter */
+    geoRadius: 150000,
+  },
+];
 
 /** Basis-Pfad der Testfassung (GitHub Pages unter /IT), auf qontex.de leer */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

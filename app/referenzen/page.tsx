@@ -7,18 +7,14 @@ import PageHeader from "@/components/PageHeader";
 import BrowserFrame from "@/components/BrowserFrame";
 import Cta from "@/components/Cta";
 import { btnGhostLightLg, btnSolidLg, container, textLink } from "@/components/ui";
+import { REFERENZEN } from "@/lib/referenzen";
 import { pageMeta } from "@/lib/seo";
-import hairvenly from "@/public/images/referenzen/hairvenly-desktop.webp";
-import reifencenter from "@/public/images/referenz-reifencenter.webp";
 import finanzCockpit from "@/public/images/projekte/finanz-cockpit/finanzen-desktop.webp";
 import kiChatbot from "@/public/images/projekte/ki-chatbot/posteingang-desktop.webp";
 import kiFarbberatung from "@/public/images/projekte/ki-farbberatung/ergebnis-desktop.webp";
 import packplatz from "@/public/images/projekte/packplatz/packen-desktop.webp";
-import greenfix from "@/public/images/referenzen/greenfix-desktop.webp";
-import kfz from "@/public/images/referenzen/kfz-zulassungsprofis-desktop.webp";
 
-/* Übersicht der echten Referenzen. Websites: nur Seiten, die von QonteX stammen und online sind
-   (`id` ist das Sprungziel der Schaufenster auf der Startseite, /referenzen/#id).
+/* Übersicht der echten Referenzen. Websites: lib/referenzen.ts (auch von /bremen/ benutzt).
    Software-Projekte: echte Projekte, gezeigt mit Beispieldaten (Hinweis auf der Projektseite). */
 
 export const metadata: Metadata = pageMeta({
@@ -27,58 +23,6 @@ export const metadata: Metadata = pageMeta({
     "Software und Websites von QonteX: KI-Chatbot, Farbberatung, Packplatz und Finanz-Cockpit für Hairvenly, dazu vier Websites, alle online.",
   path: "/referenzen/",
 });
-
-type Ref = {
-  id: string;
-  name: string;
-  what: string;
-  text: string;
-  image: StaticImageData;
-  address: string;
-  url: string;
-  /** eigene Landingpage auf qontex.de */
-  page?: string;
-};
-
-const REFERENZEN: Ref[] = [
-  {
-    id: "hairvenly",
-    name: "Hairvenly",
-    what: "Website mit Online-Shop · Echthaar Extensions, Bremen",
-    text: "Shop mit Farbauswahl aus echten Fotos, Methoden-Finder, Aktionen mit Countdown und Beratung per WhatsApp.",
-    image: hairvenly,
-    address: "hairvenly.de",
-    url: "https://hairvenly.de/",
-    page: "/referenzen/hairvenly/",
-  },
-  {
-    id: "reifencenter",
-    name: "Reifencenter Bremen",
-    what: "Website und automatisiertes Kalendersystem · Reifenservice, Bremen",
-    text: "Leistungen, Preisliste mit Preisrechner, beide Standorte mit Zeiten und Terminanfrage per WhatsApp.",
-    image: reifencenter,
-    address: "reifencenterbremen.de",
-    url: "https://www.reifencenterbremen.de/",
-  },
-  {
-    id: "greenfix",
-    name: "Greenfix Service",
-    what: "Website · iPhone-, MacBook- und iPad-Reparatur, Bremen",
-    text: "Reparatur auswählen, Gerät einschicken oder vorbeikommen, dazu der Verkauf von Geräten und Telefon mit einem Tipp.",
-    image: greenfix,
-    address: "greenfix-service.de",
-    url: "https://greenfix-service.de/",
-  },
-  {
-    id: "kfz-zulassungsprofis",
-    name: "KFZ-Zulassungsprofis",
-    what: "Website und Automatisierung · Zulassungsdienst online",
-    text: "Leistung auswählen, Festpreis sehen und den Auftrag direkt online starten. Betreuung per WhatsApp, E-Mail und Telefon.",
-    image: kfz,
-    address: "kfz-zulassungsprofis.de",
-    url: "https://kfz-zulassungsprofis.de/",
-  },
-];
 
 type Projekt = { name: string; what: string; text: string; image: StaticImageData; address: string; page: string; demo?: string };
 

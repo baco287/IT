@@ -63,12 +63,12 @@ export const IT_SERVICES: ItService[] = [
     slug: "it-support",
     name: "IT-Support",
     teaser:
-      "Schnelle, verständliche Hilfe bei IT-Fragen, per Fernwartung oder vor Ort.",
+      "Schnelle, verständliche Hilfe bei IT-Fragen, per Fernwartung oder vor Ort in Bremen und im Umkreis von 150 km.",
     title: "IT-Support und Helpdesk",
     metaDescription:
-      "IT-Support von QonteX: Schnelle, verständliche Hilfe bei allen IT-Fragen, per Fernwartung oder vor Ort, mit festen Ansprechpartnern.",
+      "IT-Support von QonteX: verständliche Hilfe per Fernwartung oder vor Ort in Bremen und im Umkreis von 150 km, mit festen Ansprechpartnern.",
     intro:
-      "Wenn etwas klemmt, brauchen Sie keine Warteschleife, sondern Hilfe. Unser Support erklärt verständlich, löst strukturiert und dokumentiert sauber, per Fernwartung oder direkt bei Ihnen vor Ort.",
+      "Wenn etwas klemmt, brauchen Sie keine Warteschleife, sondern Hilfe. Unser Support erklärt verständlich, löst strukturiert und dokumentiert sauber, per Fernwartung oder direkt bei Ihnen vor Ort in Bremen und im Umkreis von 150 km.",
     audience:
       "Für kleine und mittelständische Unternehmen, deren Mitarbeiter bei IT-Problemen im Arbeitsalltag schnell einen festen Ansprechpartner brauchen.",
     problem:
@@ -76,7 +76,7 @@ export const IT_SERVICES: ItService[] = [
     scopeTitle: "So unterstützen wir Sie",
     scope: [
       "Direkter Support per Telefon, E-Mail und Fernwartung",
-      "Vor-Ort-Einsätze, wenn es die Situation erfordert",
+      "Vor-Ort-Einsätze in Bremen und im Umkreis von 150 km, wenn es die Situation erfordert",
       "Unterstützung für Arbeitsplätze, Drucker, Software und Zubehör",
       "Einrichtung neuer Geräte und Arbeitsplätze",
       "Hilfe bei Microsoft 365, E-Mail und Standardanwendungen",

@@ -2,7 +2,8 @@
   "_hinweis": "Faktenblatt für den SEO-Piloten. Zusammen mit lib/company.ts, lib/offers.ts und lib/faqs.ts ist das alles, was Claude über QonteX behaupten darf. Neue Referenz auf der Website? Dann auch hier eintragen. Was hier nicht steht, erfindet der Pilot nicht.",
   "ueber": [
     "QonteX ist eine IT-Agentur für KI-Agenten, Automatisierung, Websites und individuelle Software.",
-    "QonteX arbeitet für kleine und mittelständische Unternehmen aller Branchen in ganz Deutschland. Gespräche finden telefonisch oder per Video statt.",
+    "QonteX arbeitet für kleine und mittelständische Unternehmen aller Branchen. Einsatzgebiet mit Schwerpunkt: Bremen und 150 km Umkreis (zum Beispiel Oldenburg, Bremerhaven, Hamburg, Hannover, Osnabrück). Gespräche finden telefonisch oder per Video statt, Vor-Ort-Einsätze gibt es im IT-Support.",
+    "Firmensitz ist Berlin. Die Regionalseite für Bremen und Umgebung ist /bremen/.",
     "Jeder Kunde hat einen festen Ansprechpartner, der seine Abläufe und Systeme kennt.",
     "Ablauf eines Projekts: unverbindliches Erstgespräch, kurze Analyse, Angebot mit festem Leistungsumfang, erst dann die Umsetzung.",
     "QonteX sagt offen, wenn sich eine Automatisierung nicht lohnt.",
@@ -56,7 +57,7 @@
     "Keine Zusagen zu Einsparungen, Umsatz, Antwortzeiten oder Google-Platzierungen.",
     "Keine Kundenzahlen, Projektzahlen, Erfahrungsjahre, Teamgröße, Auszeichnungen oder Zertifikate.",
     "Keine weiteren Kunden, Branchenprojekte oder Ergebnisse von Projekten als die Referenzen oben.",
-    "Keine Aussagen zum Standort außer dem, was auf der Website steht. Keine Seiten für einzelne Städte.",
+    "Bremen und Umgebung darf als Einsatzgebiet genannt werden, wo es dem Leser hilft. Kein Büro, keine Filiale und kein Team in Bremen oder anderswo behaupten. Keine Seiten für einzelne Städte oder Regionen: Für Bremen und Umgebung gibt es /bremen/ schon.",
     "Keine Rechtsauskünfte, auch nicht zu Datenschutz oder KI-Verordnung. Bei rechtlichen Fragen nur allgemein darauf hinweisen, dass das vor dem Start geklärt wird."
   ]
 }

@@ -6,7 +6,7 @@ import PageHeader, { type Crumb } from "./PageHeader";
 import Faq from "./Faq";
 import Cta from "./Cta";
 import { btnGhostLightLg, btnSolidLg, container, rowLink, textLink, textLinkDark } from "./ui";
-import { COMPANY, CTA_LABEL } from "@/lib/company";
+import { AREA_SERVED, COMPANY, CTA_LABEL } from "@/lib/company";
 import { OG_IMAGE } from "@/lib/seo";
 import { firstSentence, offerByPath, offerHref, type Offer } from "@/lib/offers";
 import { alleSeiten, seitenPfad, type Seite } from "@/lib/seiten";
@@ -111,7 +111,7 @@ function strukturierteDaten(s: Seite, krumen: Crumb[]) {
             description: s.beschreibung,
             url,
             provider: org,
-            areaServed: { "@type": "Country", name: "Deutschland" },
+            areaServed: AREA_SERVED,
           },
     ],
   };

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Nanum_Pen_Script } from "next/font/google";
 import "./globals.css";
 import PageTransition from "@/components/PageTransition";
-import { COMPANY, SITE_DESCRIPTION } from "@/lib/company";
+import { AREA_SERVED, COMPANY, SITE_DESCRIPTION } from "@/lib/company";
 import { OG_IMAGE } from "@/lib/seo";
 
 /* Eine Schriftfamilie mit verstellbarer Breite: Fließtext normal, Überschriften und
@@ -65,7 +65,7 @@ const organizationJsonLd = {
     addressLocality: COMPANY.city,
     addressCountry: COMPANY.country,
   },
-  areaServed: { "@type": "Country", name: "Deutschland" },
+  areaServed: AREA_SERVED,
   knowsAbout: [
     "Künstliche Intelligenz",
     "KI-Agenten",

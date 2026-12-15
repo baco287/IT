@@ -8,7 +8,7 @@ import FlowDiagram from "./viz/FlowDiagram";
 import { CheckList, Note, SplitSection, btnGhostLightLg, btnSolidLg, container, rowLink, textLinkDark } from "./ui";
 import { EXAMPLES } from "@/lib/examples";
 import { firstSentence, offerByPath, offerHref, type Offer } from "@/lib/offers";
-import { COMPANY, CTA_LABEL } from "@/lib/company";
+import { AREA_SERVED, COMPANY, CTA_LABEL } from "@/lib/company";
 import { seitenPfad, seitenZuAngebot } from "@/lib/seiten";
 
 const KIND: Record<Offer["kind"], { label: string; href: string }> = {
@@ -70,7 +70,7 @@ export default function OfferPage({ offer }: { offer: Offer }) {
         description: offer.metaDescription,
         url,
         provider: { "@id": `${COMPANY.url}/#organization` },
-        areaServed: { "@type": "Country", name: "Deutschland" },
+        areaServed: AREA_SERVED,
       },
       {
         "@type": "BreadcrumbList",

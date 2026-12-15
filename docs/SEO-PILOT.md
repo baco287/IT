@@ -88,6 +88,8 @@ Details in `seo-center/README.md`.
 
 - **Google Search Console** (Klicks, Platzierungen, echte Suchbegriffe wie bei Volt-Gas):
   Schritte stehen im SEO Center unter „Google“. Die Anmeldung bei Google macht Sezer selbst.
-- **Seiten für einzelne Städte** (z. B. „Website erstellen lassen Bremen“): bewusst gesperrt,
-  weil die Website als Sitz Berlin nennt. Wenn QonteX sich auch als Bremer Agentur zeigen will,
-  die Angabe in `inhalte/fakten.json` ergänzen und die Sperre dort lockern.
+- **Seiten für einzelne Städte** (z. B. „Website erstellen lassen Hamburg“): bewusst gesperrt, weil
+  Google fast gleiche Ortsseiten als Spam wertet. Seit 15.12.2026 gibt es genau eine Regionalseite,
+  `/bremen/` (`app/bremen/page.tsx`), für den Schwerpunkt Bremen mit 150 km Umkreis. Der Pilot darf
+  das Einsatzgebiet in seinen Texten nennen (`inhalte/fakten.json`), aber kein Büro in Bremen
+  behaupten: Firmensitz ist Berlin.

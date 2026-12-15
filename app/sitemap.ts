@@ -10,19 +10,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   /* Stand der Inhalte der festen Seiten – bei größeren Textänderungen anpassen, nicht bei jedem
      Build. Zuletzt: Umbau „Von Zettel zu System“ (06.12.) und neues Motto (07.12.2026). */
   const now = new Date("2026-12-07");
-  const entry = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
+  /* Auf Bremen und 150 km Umkreis umgestellt */
+  const region = new Date("2026-12-15");
+  const entry = (path: string, priority: number, stand = now): MetadataRoute.Sitemap[number] => ({
     url: `${COMPANY.url}${path}/`.replace(/\/\/$/, "/"),
-    lastModified: now,
+    lastModified: stand,
     changeFrequency: "monthly",
     priority,
   });
   return [
-    entry("", 1),
+    entry("", 1, region),
+    entry("/bremen", 0.8, region),
     entry("/leistungen", 0.9),
     entry("/loesungen", 0.9),
     ...LEISTUNGEN.map((o) => entry(offerHref(o), 0.8)),
     ...LOESUNGEN.map((o) => entry(offerHref(o), 0.8)),
-    entry("/ueber", 0.6),
+    entry("/ueber", 0.6, region),
     entry("/referenzen", 0.6),
     entry("/referenzen/hairvenly", 0.6),
     entry("/referenzen/finanz-cockpit", 0.7),
@@ -30,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/referenzen/ki-farbberatung", 0.7),
     entry("/referenzen/packplatz", 0.7),
     entry("/kontakt", 0.7),
-    ...IT_OFFERS.map((o) => entry(offerHref(o), 0.4)),
+    ...IT_OFFERS.map((o) => entry(offerHref(o), 0.4, o.slug === "it-support" ? region : now)),
     /* Ratgeber und Landingpages des SEO-Piloten (inhalte/seiten/), mit ihrem eigenen Datum */
     entry("/ratgeber", 0.6),
     ...alleSeiten().map((s) => ({
