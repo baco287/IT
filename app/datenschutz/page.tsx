@@ -22,7 +22,7 @@ export default function Datenschutz() {
         <h1 className="text-[2.2rem] font-bold tracking-tight">
           Datenschutzerklärung
         </h1>
-        <p className={`${p} mt-4`}>Stand: November 2026</p>
+        <p className={`${p} mt-4`}>Stand: Dezember 2026</p>
 
         <h2 className={h2}>1. Verantwortlicher</h2>
         <p className={p}>
@@ -82,7 +82,14 @@ export default function Datenschutz() {
           (berechtigtes Interesse an der Beantwortung von Anfragen).
         </p>
         <p className={p}>
-          Für die technische Übermittlung des Formulars nutzen wir den Dienst
+          Dasselbe gilt für den Projektkonfigurator auf der Seite
+          „Shopify & E-Commerce“. Dort verarbeiten wir zusätzlich Ihre Auswahl
+          (Bedarf, Branche, Anzahl der Produkte, gewünschte Zusatzleistungen,
+          geplantes Budget) sowie, falls angegeben, die Adresse Ihrer
+          bestehenden Webseite und Ihre Projektbeschreibung.
+        </p>
+        <p className={p}>
+          Für die technische Übermittlung der Formulare nutzen wir den Dienst
           FormSubmit (formsubmit.co). Ihre Angaben werden dabei an FormSubmit
           übertragen und von dort per E-Mail an uns weitergeleitet. Wir löschen
           Anfragedaten, sobald sie für die Bearbeitung nicht mehr erforderlich

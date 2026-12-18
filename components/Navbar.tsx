@@ -25,7 +25,7 @@ function DesktopGroup({
   group: NavGroup;
   open: boolean;
   active: boolean;
-  /** Menü liegt gerade durchsichtig auf dem dunklen Anfang der Startseite */
+  /** Menü liegt gerade auf einem dunklen Abschnitt (Startseite, Shopify-Seite) */
   aufDunkel: boolean;
   onOpen: () => void;
   onClose: (focusButton?: boolean) => void;
@@ -186,7 +186,9 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   const closeMobile = () => setMobileOpen(false);
-  const dunkel = pathname === "/" && ueberDunkel && !mobileOpen;
+  /* Seiten mit dunklem Grund: Startseite und Shopify-Seite */
+  const dunkleSeite = pathname === "/" || pathname.startsWith("/shopify-agentur");
+  const dunkel = dunkleSeite && ueberDunkel && !mobileOpen;
   /* „Über QonteX“: durchsichtig über dem Studiobild, bis gescrollt wird */
   const klar = pathname.startsWith("/ueber") && !scrolled && !mobileOpen;
 
@@ -198,7 +200,7 @@ export default function Navbar() {
           : klar
             ? "border-transparent bg-transparent backdrop-blur-none"
             : scrolled || mobileOpen
-              ? pathname === "/" && !mobileOpen
+              ? dunkleSeite && !mobileOpen
                 ? "border-ink/10 bg-white/60 backdrop-blur-xl"
                 : "border-rule bg-white/95"
               : "border-transparent bg-white"

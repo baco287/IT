@@ -9,6 +9,7 @@ import { btnGhostLightLg, btnSolidLg, container, textLink } from "@/components/u
 import { IT_OFFERS, LEISTUNGEN, LOESUNGEN, offerHref } from "@/lib/offers";
 import { CTA_LABEL } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
+import { SHOPIFY_NAV } from "@/lib/navigation";
 
 export const metadata: Metadata = pageMeta({
   title: "Leistungen: KI, Automatisierung, Web und Software",
@@ -41,6 +42,14 @@ export default function LeistungenPage() {
         <section aria-label="Unsere fünf Schwerpunkte" className="bg-white">
           <div className={`${container} py-16 lg:py-24`}>
             <OfferRows offers={LEISTUNGEN} linkLabel="Zur Leistung" />
+            <p className="mt-8 max-w-[44rem] text-[17px] leading-relaxed text-muted">
+              Für Onlinehändler bündeln wir Webentwicklung, KI und Automatisierung auf einer eigenen
+              Seite:{" "}
+              <Link href={SHOPIFY_NAV.href} className={textLink}>
+                Shopify-Shops entwickeln, optimieren und automatisieren
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

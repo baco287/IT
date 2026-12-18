@@ -38,7 +38,19 @@ export const lesen = (datei) => JSON.parse(fs.readFileSync(datei, "utf8"));
 export const schreiben = (datei, daten) => fs.writeFileSync(datei, `${JSON.stringify(daten, null, 2)}\n`);
 
 /* Leistungen und Lösungen der Website, mit Pfad */
-export const angebote = [...LEISTUNGEN, ...LOESUNGEN, ...IT_OFFERS].map((o) => ({ ...o, pfad: offerHref(o) }));
+const shopify = await lib("shopify.ts");
+export const angebote = [
+  ...[...LEISTUNGEN, ...LOESUNGEN, ...IT_OFFERS].map((o) => ({ ...o, pfad: offerHref(o) })),
+  /* Eigene Seite /shopify-agentur/ (nicht in lib/offers.ts): Der Pilot kennt sie als festes Angebot,
+     kann Ratgeber an sie hängen und besetzt ihren Suchbegriff nicht doppelt (wie lib/seiten.ts). */
+  {
+    name: "Shopify Agentur",
+    metaTitle: shopify.SHOPIFY_META.titel,
+    short: shopify.SHOPIFY_META.beschreibung,
+    scope: shopify.SHOP_LEISTUNGEN.map((l) => l.titel),
+    pfad: shopify.SHOPIFY_PFAD,
+  },
+];
 
 /* Faktenblatt: Referenzen und alles, was nicht in lib/ steht */
 export const fakten = lesen(path.join(WURZEL, "inhalte", "fakten.json"));

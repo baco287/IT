@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { IT_OFFERS, LEISTUNGEN, LOESUNGEN, offerHref } from "@/lib/offers";
 import { COMPANY } from "@/lib/company";
 import { alleSeiten, seitenPfad } from "@/lib/seiten";
+import { SHOPIFY_PFAD } from "@/lib/shopify";
 
 export const dynamic = "force-static";
 
@@ -27,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/loesungen", 0.9),
     ...LEISTUNGEN.map((o) => entry(offerHref(o), 0.8)),
     ...LOESUNGEN.map((o) => entry(offerHref(o), 0.8)),
+    /* Shopify-Landingpage, neu am 18.12.2026 */
+    entry(SHOPIFY_PFAD, 0.9, startseite),
     entry("/ueber", 0.6, startseite),
     entry("/referenzen", 0.6),
     entry("/referenzen/hairvenly", 0.6),

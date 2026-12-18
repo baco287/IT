@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { IT_OFFERS, LEISTUNGEN, LOESUNGEN, offerHref } from "@/lib/offers";
+import { SHOPIFY_META, SHOPIFY_PFAD } from "@/lib/shopify";
 import { pruefeBestand, pruefeSeite, seitenPfad, type Angebot, type Seite } from "@/lib/seiten-regeln";
 
 export { seitenPfad, type Seite };
@@ -11,11 +12,16 @@ export { seitenPfad, type Seite };
 const ORDNER = path.join(process.cwd(), "inhalte", "seiten");
 
 /* Leistungen und Lösungen, auf die eine Seite verweisen darf */
-export const angebote: Angebot[] = [...LEISTUNGEN, ...LOESUNGEN, ...IT_OFFERS].map((o) => ({
-  pfad: offerHref(o),
-  name: o.name,
-  titel: o.metaTitle,
-}));
+export const angebote: Angebot[] = [
+  ...[...LEISTUNGEN, ...LOESUNGEN, ...IT_OFFERS].map((o) => ({
+    pfad: offerHref(o),
+    name: o.name,
+    titel: o.metaTitle,
+  })),
+  /* Eigene Seite außerhalb von lib/offers.ts; so können Ratgeber auf sie verweisen und kein
+     Thema des Piloten darf ihren Suchbegriff doppelt besetzen. */
+  { pfad: SHOPIFY_PFAD, name: "Shopify Agentur", titel: SHOPIFY_META.titel },
+];
 
 /* Erste Ebene der Website: Ordner in app/ (ohne die Platzhalter-Ordner in eckigen Klammern) */
 function belegteAdressen() {

@@ -154,3 +154,23 @@ erreicht, wird hell. Dazu offen zeigen, was es gibt, was es kostet und wer dahin
   `entwuerfe/beispiel-shop/`) und `buchung.mp4` (Mitschnitt der eigenen Demo `/demo/`).
 - **„Wer dahintersteht“:** 3 Unternehmer, 100+ Projekte, deutschlandweit und in Österreich. Nicht wieder „1 Ansprechpartner“:
   Sezer will nicht, dass es wirkt, als mache einer alles. Auf der ganzen Website in der Mehrzahl schreiben.
+
+## Shopify-Seite `/shopify-agentur/` (18.12.2026)
+
+Eigene Landingpage in der Welt der Startseite (dunkel, Glas, das wandernde Licht), mit einer
+zusätzlichen Farbe: **Grün `#95bf47` steht für den Shop** (Bestellungen, Umsatz, Shopify),
+**Cyan bleibt für das, was QonteX dazubaut** (KI, Automatisierung). Die Regel gilt in jedem
+Bild der Seite, vom Kopf bis zum Konfigurator.
+
+- Kopf: Bühne mit dem Beispiel-Shop „Nordlicht“ (Browser, Handy, drei Glastafeln für
+  Bestellungen, Auswertung, Automatisierung), beschriftet als Beispiel.
+- Leistungen als Raster aus ungleich großen Kacheln, jede mit eigenem kleinen Bild statt Icon.
+- Automatisierung: Shop in der Mitte, zehn Bereiche darum, sieben Schritte laufen durch
+  (anhaltbar, bei „Bewegung reduzieren“ steht es still).
+- Konfigurator wie eine Kasse: links der Schritt, rechts „Ihre Anfrage“.
+- Ein einziger heller Abschnitt (Betreuung) als Atempause.
+- Ohne Shopify-Logo und ohne „Partner“; Marken der Anbindungen nur als Text.
+
+Bewusste Ausnahme von den Hausregeln (stand so im Auftrag): Kennzeile über der H1 und zwei
+grüne Wörter in der Überschrift. Einzelheiten, Inhaltsregeln und der Plan für weitere
+Shopify-Seiten: `docs/SHOPIFY-SEITE.md`.
