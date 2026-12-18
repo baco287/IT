@@ -193,32 +193,6 @@
 /* ------------------------------------------------------------------ */
 /* Systemkarte (Seitenkopf) und Ablauf-Grafiken                        */
 /* ------------------------------------------------------------------ */
-/* Aktive Verbindung: Linie füllt sich von der Quelle zum Ziel */
-.edge-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: edge-draw 760ms var(--ease-out-quart) forwards;
-}
-@keyframes edge-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-/* Knoten, der gerade arbeitet */
-.node-pulse {
-  animation: node-pulse 1.6s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes node-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.15;
-  }
-}
 /* Einblenden einer neuen Protokollzeile bzw. eines Ablaufschritts */
 .row-in {
   animation: row-in 420ms var(--ease-out-quart) both;
@@ -231,25 +205,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* Fortschrittslinie „So arbeiten wir": füllt sich einmal, wenn sie sichtbar wird */
-.progress-line {
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 1.6s var(--ease-out-quart);
-}
-.progress-line.is-visible {
-  transform: scaleX(1);
-}
-@media (max-width: 63.99rem) {
-  .progress-line {
-    transform: scaleY(0);
-    transform-origin: center top;
-  }
-  .progress-line.is-visible {
-    transform: scaleY(1);
   }
 }
 
@@ -298,19 +253,10 @@
 
 /* Bewegung reduzieren: alle Schleifen und Übergänge der Visualisierungen aus */
 @media (prefers-reduced-motion: reduce) {
-  .edge-draw {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-  .node-pulse,
   .row-in,
   .demo-in,
   .status-pulse {
     animation: none;
-  }
-  .progress-line {
-    transition: none;
-    transform: none;
   }
 }
 
@@ -401,7 +347,7 @@ a:hover .mark-x {
     0 12px 18px -12px rgb(10 18 32 / 0.55),
     0 1px 0 rgb(0 0 0 / 0.05);
 }
-/* Excel-Liste in der Ladenzeile: dasselbe Durcheinander wie die Zettel, nur am Bildschirm */
+/* Excel-Liste auf der Startseite: dasselbe Durcheinander wie die Zettel, nur am Bildschirm */
 .sheet {
   background: #fff;
   color: #262626;
@@ -470,16 +416,6 @@ a:hover .mark-x {
   background: rgb(255 255 255 / 0.6);
 }
 
-/* Schaufenster: Blick fällt beim Überfahren tiefer in die Seite */
-.shop-glass img {
-  object-position: top left;
-  transition: object-position 900ms var(--ease-out-quart);
-}
-a:hover .shop-glass img,
-.shop-glass img:hover {
-  object-position: 0 22%;
-}
-
 /* Seitenwechsel: ein Blatt in Navy zieht von unten über die Seite (2 × 0,32 s) */
 .page-curtain {
   position: fixed;
@@ -495,8 +431,7 @@ a:hover .shop-glass img,
   .btn-fx::before,
   .nav-fx::after,
   .lift-fx,
-  .mark-x,
-  .shop-glass img {
+  .mark-x {
     transition: none;
   }
   .lift-fx:hover {
@@ -504,54 +439,6 @@ a:hover .shop-glass img,
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Anfang der Startseite (Startkopf.tsx): das X aus Metall             */
-/* ------------------------------------------------------------------ */
-.startkopf {
-  --x-mitte: 50%;
-}
-.startkopf::before {
-  /* weiches Licht hinter dem X */
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: var(--x-mitte);
-  top: 47%;
-  width: 92rem;
-  height: 70rem;
-  translate: -50% -50%;
-  background: radial-gradient(closest-side, #112a48 0%, #0d2139 30%, #0a172a 58%, rgb(6 11 22 / 0) 100%);
-}
-.x-feld {
-  position: relative;
-  z-index: 1;
-  flex: none;
-  align-self: center;
-  width: min(107vw, 34rem);
-  aspect-ratio: 1.15;
-  margin: 56px -4vw 6px;
-  pointer-events: none;
-}
-@media (max-width: 63.99rem) {
-  .startkopf::before {
-    top: 15rem;
-    width: 60rem;
-    height: 40rem;
-  }
-}
-@media (min-width: 64rem) {
-  .startkopf {
-    --x-mitte: calc(50% + min(22.6vw, 21.5rem));
-  }
-  .x-feld {
-    position: absolute;
-    left: var(--x-mitte);
-    top: calc(50% - 34px);
-    width: min(62vw, 112svh, 60rem);
-    margin: 0;
-    translate: -50% -50%;
-  }
-}
 /* Text tritt beim Öffnen nacheinander ein; ohne JS oder Bewegung steht er sofort da */
 .motion .kopf-ein > * {
   animation: kopf-ein 900ms var(--ease-out-quart) both;
@@ -602,18 +489,6 @@ a:hover .shop-glass img,
   }
 }
 
-/* Ladenzeile der Startseite: verborgene Zustände nur, wenn JS läuft und Bewegung erlaubt ist
-   (Klasse `motion` setzt ein kleines Skript im <head> vor dem ersten Bild) */
-.hero-later {
-  opacity: 0;
-  visibility: hidden;
-}
-.motion .hero-row {
-  clip-path: inset(0 100% 0 0);
-}
-.motion .hero-badge {
-  opacity: 0;
-}
 /* Ruhezustand: der oberste Zettel bewegt sich leicht im Luftzug */
 .motion .note-sway {
   animation: note-sway 4.5s ease-in-out infinite alternate;
@@ -626,10 +501,6 @@ a:hover .shop-glass img,
     rotate: calc(var(--tilt) + 1.6deg);
   }
 }
-.motion .hero-card {
-  opacity: 0;
-}
-
 /* Zettel → Zeile in den Seitenköpfen: einmaliges Abtippen beim Laden */
 .motion .note-row {
   animation: note-row-in 600ms var(--ease-out-quart) 350ms both;
@@ -670,26 +541,6 @@ a:hover .shop-glass img,
   background-position: right 14px center;
   background-size: 16px;
 }
-/* Ohne Bewegung (oder ohne JS) zeigt der Seitenkopf gleich den fertigen Zustand „Ihr Betrieb
-   morgen · 4 von 4 erledigt“: ein sauberes Bild statt halb verdeckter Zettel */
-html:not(.motion) .hero-later {
-  opacity: 1;
-  visibility: visible;
-}
-html:not(.motion) .hero-now,
-html:not(.motion) .hero-note,
-html:not(.motion) .hero-dark {
-  display: none;
-}
-html:not(.motion) .hero-card {
-  top: 4.6rem;
-  bottom: auto;
-}
-.motion .hero-rowbox {
-  opacity: 0;
-}
-
-
 /* Ohne JavaScript kann das Menü beim Scrollen nicht umschalten: dann bleibt es dunkel hinterlegt */
 html:not(.js) .nav-dunkel {
   background: var(--color-night-deep);

@@ -73,7 +73,7 @@ export default function UeberKopf() {
           </ul>
           <p className="order-first text-[15px] leading-snug text-[#3a4557] lg:order-none">
             <span className="block text-[17px] font-bold text-ink">Sezer Karakus</span>
-            Ihr Ansprechpartner, vom ersten Gespräch bis zum laufenden System
+            QonteX
           </p>
         </div>
       </div>

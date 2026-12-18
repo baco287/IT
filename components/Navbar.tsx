@@ -143,10 +143,15 @@ export default function Navbar() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const kopf = document.querySelector("[data-dunkler-kopf]");
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
-      setUeberDunkel(Boolean(kopf && kopf.getBoundingClientRect().bottom > 72));
+      // Liegt das Menü gerade auf einem dunklen Abschnitt?
+      setUeberDunkel(
+        [...document.querySelectorAll("[data-dunkel]")].some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top <= 36 && r.bottom > 36;
+        }),
+      );
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -189,11 +194,13 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-200 ${
         dunkel
-          ? `nav-dunkel on-dark ${scrolled ? "border-white/10 bg-night-deep/85" : "border-transparent bg-transparent backdrop-blur-none"}`
+          ? `nav-dunkel on-dark ${scrolled ? "border-white/10 bg-night-deep/70 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent backdrop-blur-none"}`
           : klar
             ? "border-transparent bg-transparent backdrop-blur-none"
             : scrolled || mobileOpen
-              ? "border-rule bg-white/95"
+              ? pathname === "/" && !mobileOpen
+                ? "border-ink/10 bg-white/60 backdrop-blur-xl"
+                : "border-rule bg-white/95"
               : "border-transparent bg-white"
       }`}
     >

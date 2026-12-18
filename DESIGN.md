@@ -124,25 +124,33 @@ Richtung „edel und ruhig“, dazu sofort sichtbar: was es gibt und wer dahinte
   selben Winkel (`START`); wer Form, Licht oder Winkel ändert, muss das Standbild neu aufnehmen.
 - **Über QonteX** (`components/UeberKopf.tsx`): Studiohintergrund (Klasse `.studio`), Schriftzug über die
   ganze Breite, davor das freigestellte Foto `public/images/sezer-karakus.webp`.
-- **Menü** (`Navbar.tsx`): liegt auf beiden Köpfen durchsichtig; auf der Startseite hell auf Dunkel, bis der
-  Abschnitt mit `data-dunkler-kopf` durchgescrollt ist.
-- Die Ladenzeile mit „Von Zettel / Excel zum System.“ ist seitdem der zweite Abschnitt
-  (`components/home/Ladenzeile.tsx`, früher `ShopHero.tsx`). Zettel bleiben das Motiv der übrigen Seiten.
+- **Menü** (`Navbar.tsx`): liegt auf beiden Köpfen durchsichtig; dunkle Fassung, solange ein Abschnitt mit
+  `data-dunkel` unter dem Menü liegt. Auf der Startseite ist es Glas.
 
-### Aufbau Startseite
+### Startseite unter dem Kopf (17.12.2026)
+
+Idee: **Ein Licht wandert durch die Seite.** Es läuft beim Scrollen an einer Linie nach unten, und was es
+erreicht, wird hell. Dazu offen zeigen, was es gibt, was es kostet und wer dahintersteht.
 
 ```
-[Dunkel]     H1 „Klare Systeme für Ihren Betrieb.“ | X aus Metall | Sezer | sechs Leistungen
-[Weiß]       „Von Zettel / Excel zum System.“ | Text + Knopf
-[Ladenzeile] [Ihr Betrieb heute: Zettel] [Reifencenter] [Hairvenly] [Greenfix] [KFZ-Profis]
-             └ gepinnt: Zettel werden zu Zeilen, Fenster wird hell
-[Navy]       Was wir entwickeln (System)
-[Fog]        Anwendungsbeispiele
-[Weiß]       So arbeiten wir
-[Fog]        Technik
-[Weiß]       Für wen wir arbeiten
-[Fog]        Häufige Fragen
-[Navy]       Kontakt · Footer
+[Kopf]        „Klare Systeme für Ihren Betrieb.“ mit dem X aus Metall
+[Wandel]      „Von Zettel / Excel zum System.“: links Zettel, Linie in der Mitte, rechts der fertige Vorgang
+[Leistungen]  „Sehen Sie selbst, was wir bauen.“: stehende Scheibe mit Aufnahmen, Texte laufen vorbei
+[Ablauf]      „Sie wissen vorher, was es kostet.“ (Vorbild für den Stil der ganzen Seite)
+[Person]      „Wer dahintersteht“: einziger heller Abschnitt
+[Für wen]     drei große Sätze, Wörter werden hell   [Fragen]   [Schluss] X hinter einer Glastafel
 ```
-Der bisherige Reifencenter-Abschnitt entfällt auf der Startseite (steckt in der Ladenzeile),
-bleibt aber auf `/leistungen/webentwicklung/`.
+
+- **Sezers Wahl (17.12.2026):** Ablauf und „Wer dahintersteht“ gefallen ihm, so soll alles aussehen. Abgelehnt:
+  das X, das sich beim Scrollen öffnet und dahinter die Referenzen zeigt. Seit 18.12.2026 gar keine Referenzen
+  mehr auf der Startseite, sie stehen nur unter `/referenzen/`. Beides nicht wieder einbauen.
+- **Bausteine** (`app/start.css`, „Das Licht“): `.licht` mit `data-licht` (Lichtfleck, liegt bewusst auch über der
+  Überschrift davor), `.licht-linie`, `.licht-zeile` mit `data-zeile`, `.gross-titel`, `.zeilen-titel`. Den Antrieb
+  macht allein `Lauf.tsx`. Neue dunkle Abschnitte: kein eigener Hintergrund, `data-dunkel` setzen.
+- **Glas:** `.scheibe` (Rahmen mit Metallkante), `.glas-knopf`, `.glas-link`, `.glas-tafel`. Nur auf Dunkel.
+- **Bewegung reduzieren / kein JavaScript:** alles ist sofort hell, die Linie steht still.
+- **Aufnahmen im Abschnitt Leistungen:** nur erfundene Beispielfirmen, keine Kunden (Sezer, 18.12.2026).
+  `public/videos/start/shop.mp4` (Beispiel-Shop „Nordlicht“, Produkte selbst gerendert, Quelle in
+  `entwuerfe/beispiel-shop/`) und `buchung.mp4` (Mitschnitt der eigenen Demo `/demo/`).
+- **„Wer dahintersteht“:** 3 Unternehmer, 100+ Projekte, deutschlandweit und in Österreich. Nicht wieder „1 Ansprechpartner“:
+  Sezer will nicht, dass es wirkt, als mache einer alles. Auf der ganzen Website in der Mehrzahl schreiben.

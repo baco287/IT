@@ -4,10 +4,28 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import UeberKopf from "@/components/UeberKopf";
 import Cta from "@/components/Cta";
-import { PROMISES } from "@/components/home/Industries";
-import { SplitSection, container, h2Class, leadClass, textLink } from "@/components/ui";
+import { SplitSection, container, h2Class, textLink } from "@/components/ui";
 import { COMPANY } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
+
+const PROMISES = [
+  {
+    title: "Feste Ansprechpartner",
+    text: "Sie sprechen mit Menschen, die Ihre Abläufe und Systeme kennen.",
+  },
+  {
+    title: "Transparente Angebote",
+    text: "Sie wissen vor dem Start, was umgesetzt wird und was es kostet.",
+  },
+  {
+    title: "Datenschutz von Anfang an",
+    text: "Datensparsam geplant, mit klaren Absprachen zu Anbietern und Speicherorten.",
+  },
+  {
+    title: "Ehrliche Einschätzung",
+    text: "Nicht alles lohnt sich zu automatisieren. Das sagen wir Ihnen offen.",
+  },
+];
 
 export const metadata: Metadata = pageMeta({
   title: "IT, KI und Automatisierung für Bremen und Umgebung",
@@ -48,16 +66,30 @@ export default function UeberPage() {
       <main id="inhalt" tabIndex={-1} className="outline-none">
         <UeberKopf />
 
-        <section aria-labelledby="wer-heading" className="bg-white">
-          <div className={`${container} pt-20 lg:pt-28`}>
-            <h2 id="wer-heading" className={`${h2Class} max-w-[56rem]`}>
-              Wir verbinden Software, KI und Ihre Systeme zu einem Ablauf.
+        {/* Erfahrung: „3 Unternehmer, über 100 Projekte“ ist Sezers Angabe (Markenfilm, 13.12.2026) */}
+        <section aria-labelledby="erfahrung-heading" className="bg-white">
+          <div
+            className={`${container} grid gap-x-16 gap-y-7 pt-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:pt-28`}
+          >
+            <h2 id="erfahrung-heading" className={h2Class}>
+              Wir sind selbst Unternehmer.
             </h2>
-            <p className={`${leadClass} mt-6 max-w-[46rem] text-muted`}>
-              QonteX ist ein IT- und KI-Dienstleister für Unternehmen aller Branchen. Wir entwickeln
-              KI-Agenten, automatisieren Geschäftsprozesse und bauen Websites und individuelle
-              Software. Jede Lösung messen wir daran, ob sie Ihrem Team im Alltag Arbeit abnimmt.
-            </p>
+            <div className="max-w-[40rem]">
+              <p className="text-[1.3rem] font-medium leading-[1.45] text-ink sm:text-[1.5rem]">
+                In QonteX steckt die praktische Erfahrung von drei Unternehmern und über 100 Projekten.
+              </p>
+              <p className="mt-5 text-[17px] leading-relaxed text-muted">
+                Wir wissen aus dem eigenen Alltag, wie viel Zeit Anfragen, Angebote und Rechnungen
+                kosten. Deshalb fragen wir zuerst, was Sie im Betrieb aufhält, und sprechen erst danach
+                über Technik.
+              </p>
+              <p className="mt-4 text-[17px] leading-relaxed text-muted">
+                Für Unternehmen aller Branchen entwickeln wir KI-Agenten, automatisieren
+                Geschäftsprozesse und bauen Websites und individuelle Software. Software, KI und Ihre
+                bestehenden Systeme verbinden wir zu einem Ablauf. Jede Lösung messen wir daran, ob sie
+                Ihrem Team im Alltag Arbeit abnimmt.
+              </p>
+            </div>
           </div>
         </section>
 

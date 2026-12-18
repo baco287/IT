@@ -5,7 +5,8 @@ import greenfix from "@/public/images/referenzen/greenfix-desktop.webp";
 import kfz from "@/public/images/referenzen/kfz-zulassungsprofis-desktop.webp";
 
 /* Websites, die von QonteX stammen und online sind. Einzige Quelle für /referenzen/ und /bremen/.
-   `id` ist das Sprungziel der Schaufenster auf der Startseite (/referenzen/#id).
+   `id` ist das Sprungziel auf der Seite (/referenzen/#id). Die Startseite zeigt auf
+   Sezers Wunsch (18.12.2026) keine Referenzen.
    Neue Referenz? Auch in inhalte/fakten.json eintragen. */
 export type Ref = {
   id: string;
@@ -34,7 +35,7 @@ export const REFERENZEN: Ref[] = [
     id: "reifencenter",
     name: "Reifencenter Bremen",
     what: "Website und automatisiertes Kalendersystem · Reifenservice, Bremen",
-    text: "Leistungen, Preisliste mit Preisrechner, beide Standorte mit Zeiten und Terminanfrage per WhatsApp.",
+    text: "Leistungen, Preisliste mit Preisrechner, beide Standorte mit Zeiten. Termine buchen die Kunden online selbst.",
     image: reifencenter,
     address: "reifencenterbremen.de",
     url: "https://www.reifencenterbremen.de/",

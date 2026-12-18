@@ -7,12 +7,12 @@ import kopf from "@/public/images/sezer-karakus-kopf.webp";
 
 /**
  * Anfang der Startseite (Sezers Wahl „Fassung D“, 15.12.2026): ein einziges Objekt, das X der
- * Wortmarke aus Metall. Daneben, was QonteX macht, und wer der Ansprechpartner ist; unten alle
- * Leistungen. Die Navigation liegt durchsichtig darüber (`data-dunkler-kopf`, Navbar.tsx).
+ * Wortmarke aus Metall. Daneben, was QonteX macht, und wer dahintersteht; unten alle
+ * Leistungen. Die Navigation liegt durchsichtig darüber (`data-dunkel`, Navbar.tsx).
  */
 const LEISTUNGEN = [
   { label: "Websites", href: "/leistungen/webentwicklung" },
-  { label: "Online-Shops", href: "/referenzen/hairvenly" },
+  { label: "Online-Shops", href: "/leistungen/webentwicklung" },
   { label: "Online-Termine", href: "/loesungen/termin-buchungssysteme" },
   { label: "KI für WhatsApp und Telefon", href: "/leistungen/ki-entwicklung" },
   { label: "Automatisierung", href: "/leistungen/prozessautomatisierung" },
@@ -22,13 +22,13 @@ const LEISTUNGEN = [
 export default function Startkopf() {
   return (
     <section
-      data-dunkler-kopf
+      data-dunkel
       aria-labelledby="hero-heading"
-      className="startkopf on-dark relative isolate -mt-[73px] flex flex-col overflow-clip bg-night-deep text-white lg:min-h-[min(100svh,64rem)]"
+      className="startkopf on-dark relative isolate -mt-[73px] flex flex-col text-white lg:min-h-[min(100svh,64rem)]"
     >
       <XObjekt />
 
-      <div className={`${container} relative z-[2] flex flex-1 items-center pb-10 lg:pb-12 lg:pt-[84px]`}>
+      <div className={`${container} relative z-[4] flex flex-1 items-center pb-10 lg:pb-12 lg:pt-[84px]`}>
         <div className="kopf-ein w-full lg:w-[min(35rem,46vw)]">
           <h1
             id="hero-heading"
@@ -36,29 +36,35 @@ export default function Startkopf() {
           >
             Klare Systeme für Ihren Betrieb.
           </h1>
-          <p className="mt-5 max-w-[27rem] text-[1.08rem] leading-[1.55] text-mist lg:mt-6 lg:text-[1.18rem]">
-            Wir bauen Websites, KI-Assistenten und Software für Betriebe in Bremen und Umgebung. Der
-            Preis steht fest, bevor es losgeht.
+          <p className="mt-5 max-w-[27rem] text-[1.08rem] leading-[1.55] text-mist lg:mt-6 lg:max-w-[31rem] lg:text-[1.18rem]">
+            Wir bauen Websites, KI-Assistenten und Software für Betriebe in Bremen, ganz
+            Deutschland und Österreich. Mit der Erfahrung von drei Unternehmern und über 100 Projekten.
           </p>
-          <Link
-            href="/kontakt"
-            className="btn-fx fx-solid mt-7 inline-flex min-h-14 w-full items-center justify-center rounded-[10px] bg-white px-7 py-3.5 text-[16.5px] font-semibold text-night sm:w-auto lg:mt-8"
-          >
-            {CTA_LABEL}
-          </Link>
+          <div className="mt-7 flex flex-col gap-x-5 gap-y-3 sm:flex-row sm:items-center lg:mt-8">
+            <Link
+              href="/kontakt"
+              className="btn-fx fx-solid inline-flex min-h-14 w-full flex-none items-center justify-center rounded-[10px] bg-white px-7 py-3.5 text-[16.5px] font-semibold text-night sm:w-auto"
+            >
+              {CTA_LABEL}
+            </Link>
+            <p className="text-[15px] leading-snug text-haze">
+              Das erste Gespräch ist kostenlos, <br className="hidden sm:block" />
+              der Preis steht vor dem Start fest.
+            </p>
+          </div>
           <Link href="/ueber" className="group mt-7 flex w-fit items-center gap-4 rounded-[10px] text-[15px] leading-snug text-haze lg:mt-8">
             <Image src={kopf} alt="" sizes="60px" className="h-[60px] w-[60px] flex-none rounded-full object-cover" />
             <span>
               <span className="block text-[17px] font-semibold text-white underline decoration-transparent decoration-2 underline-offset-4 transition-[text-decoration-color] duration-300 group-hover:decoration-signal">
                 Sezer Karakus
               </span>
-              Ihr Ansprechpartner bei QonteX
+              Wer hinter QonteX steht
             </span>
           </Link>
         </div>
       </div>
 
-      <nav aria-label="Leistungen im Überblick" className="relative z-[2] border-t border-white/15">
+      <nav aria-label="Leistungen im Überblick" className="glas-leiste relative z-[4] border-t border-white/15">
         <ul
           className={`${container} grid grid-cols-2 gap-x-5 py-4 text-[16px] font-medium leading-snug lg:flex lg:h-[90px] lg:items-center lg:justify-between lg:py-0`}
         >

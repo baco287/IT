@@ -45,6 +45,7 @@ export default function XObjekt() {
       let zuletzt = performance.now();
       let winkel = START;
       let zielX = 0, zielY = 0, mausX = 0, mausY = 0;
+      let dreh = 0; // geglätteter Scrollweg: das X dreht sich beim Verlassen weg
 
       const tick = (jetzt: number) => {
         // Nach einer Pause nicht springen
@@ -54,7 +55,8 @@ export default function XObjekt() {
           winkel += dt * 0.00021;
           mausX += (zielX - mausX) * 0.04;
           mausY += (zielY - mausY) * 0.04;
-          szene.zeichne(winkel, mausX, mausY);
+          dreh += (window.scrollY / window.innerHeight - dreh) * 0.12;
+          szene.zeichne(winkel, mausX - dreh * 1.1, mausY);
         }
         frame = sichtbar ? requestAnimationFrame(tick) : 0;
       };

@@ -151,13 +151,3 @@ export const EXAMPLES = {
 } satisfies Record<string, Example>;
 
 export type ExampleId = keyof typeof EXAMPLES;
-
-/** Reihenfolge der Anwendungsbeispiele auf der Startseite */
-export const HOME_EXAMPLES: ExampleId[] = [
-  "kundenservice",
-  "geschaeftsprozesse",
-  "terminplanung",
-  "leadmanagement",
-  "verwaltung",
-  "dokumente",
-];

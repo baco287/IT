@@ -29,7 +29,7 @@ export const IT_SERVICES: ItService[] = [
     metaDescription:
       "Managed IT Services von QonteX: Wir betreiben, überwachen und pflegen Ihre komplette IT-Umgebung, planbar, dokumentiert und persönlich betreut.",
     intro:
-      "Mit Managed IT Services übernimmt QonteX die kontinuierliche Verantwortung für Ihre IT-Umgebung, von Updates über Monitoring bis zur Weiterentwicklung. Sie erhalten planbare Kosten, dokumentierte Systeme und einen Ansprechpartner, der Ihre Umgebung wirklich kennt.",
+      "Mit Managed IT Services übernimmt QonteX die kontinuierliche Verantwortung für Ihre IT-Umgebung, von Updates über Monitoring bis zur Weiterentwicklung. Sie erhalten planbare Kosten, dokumentierte Systeme und feste Ansprechpartner, die Ihre Umgebung wirklich kennen.",
     audience:
       "Für Unternehmen mit 5 bis 100 Arbeitsplätzen, die keine eigene IT-Abteilung haben oder ihre IT entlasten möchten.",
     problem:

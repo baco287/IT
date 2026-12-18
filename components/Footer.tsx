@@ -24,7 +24,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="on-dark border-t border-edge bg-night text-haze">
+    <footer data-dunkel className="on-dark border-t border-edge bg-night text-haze">
       <div className={`${container} pb-10 pt-16 lg:pt-20`}>
         <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
           <div className="max-w-sm">
