@@ -50,7 +50,20 @@ export default function Kopf() {
               id="sf-kopf-titel"
               className="mt-5 text-[clamp(2.25rem,10.2vw,3.1rem)] font-[650] leading-[1.02] tracking-[-0.038em] text-white lg:text-[clamp(2.7rem,min(4.5vw,7.6svh),4.3rem)]"
             >
-              Wir bauen <span className="sf-gruen">Shopify-Shops</span>, die mit Ihrem Unternehmen{" "}
+              {/* Feste Zeilen am Handy und am Computer (shopify.css, „sf-br“): Solange die Schrift lädt,
+                  läuft die Ersatzschrift etwas anders und würde sonst anders umbrechen. Mit festen
+                  Zeilen springt der Kopf beim Schriftwechsel nicht. Dazwischen bricht der Text frei um. */}
+              Wir bauen <br className="sf-br-gross" />
+              <span className="sf-gruen">
+                Shopify-
+                <br className="sf-br-handy" />
+                Shops
+              </span>
+              , <br className="sf-br-gross" />
+              die mit <br className="sf-br-handy" />
+              Ihrem <br className="sf-br-gross" />
+              Unternehmen <br className="sf-br-handy" />
+              <br className="sf-br-gross" />
               <span className="sf-gruen">wachsen</span>.
             </h1>
             <p className="mt-6 max-w-[34rem] text-[1.08rem] leading-[1.6] text-mist lg:text-[1.16rem]">

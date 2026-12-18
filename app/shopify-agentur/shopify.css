@@ -15,6 +15,43 @@
   color: var(--gruen);
 }
 
+/* Ersatzschrift für Überschriften, solange Archivo lädt. Die allgemeine Ersatzschrift von
+   next/font (Arial normal) ist für die breiten, fetten Überschriften rund 14 % zu schmal: Der
+   Text bricht dann anders um und springt beim Schriftwechsel. Arial Bold, um 4,8 % vergrößert,
+   läuft fast so breit wie Archivo (am 18.12.2026 über 23 Bildschirmbreiten ausgemessen).
+   „Archivo“ ist der Name, den next/font der Schrift gibt (app/layout.tsx). */
+@font-face {
+  font-family: "Archivo Titel Ersatz";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 100 900;
+  size-adjust: 104.8%;
+  ascent-override: 83.78%;
+  descent-override: 20.04%;
+  line-gap-override: 0%;
+}
+.sf :is(h1, h2, h3, h4) {
+  font-family: "Archivo", "Archivo Titel Ersatz", "Archivo Fallback", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+/* Feste Zeilen der Hauptüberschrift. Am Handy nur dort, wo die Schriftgröße mit der Breite
+   mitwächst (353 bis 486 px): Dann passen dieselben vier Zeilen bei jeder Breite. */
+.sf-br-handy,
+.sf-br-gross {
+  display: none;
+}
+@media (min-width: 353px) and (max-width: 486px) {
+  .sf-br-handy {
+    display: inline;
+  }
+  .sf-kopf h1 {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 64rem) {
+  .sf-br-gross {
+    display: inline;
+  }
+}
+
 /* ------------------------------------------------ Kopf */
 .sf-kopf::before {
   /* weiches Licht hinter der Bühne, im Ton des Beispiel-Shops */
