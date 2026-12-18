@@ -25,11 +25,18 @@ export const CTA_LABEL = "Projekt besprechen";
 
 /** Kurzbeschreibung für Suchmaschinen und Vorschauen */
 export const SITE_DESCRIPTION =
-  "QonteX entwickelt KI-Agenten, automatisiert Geschäftsprozesse und baut Websites und individuelle Software für Unternehmen in Bremen und im Umkreis von 150 km.";
+  "QonteX entwickelt KI-Agenten, automatisiert Abläufe und baut Websites und Software für kleine und mittlere Unternehmen in Deutschland und Österreich.";
 
-/** Einsatzgebiet für die strukturierten Daten: Schwerpunkt Bremen mit 150 km Umkreis (Sezer, 15.12.2026).
-    Firmensitz bleibt Berlin (COMPANY oben), ein Büro in Bremen nirgends behaupten. */
+/** Einsatzgebiet für die strukturierten Daten: Deutschland und Österreich (Sezer, 18.12.2026).
+    Die Seite /bremen/ hat ihr eigenes Gebiet (AREA_BREMEN). Firmensitz bleibt Berlin (COMPANY
+    oben), ein Büro in Bremen, Österreich oder anderswo nirgends behaupten. */
 export const AREA_SERVED = [
+  { "@type": "Country", name: "Deutschland" },
+  { "@type": "Country", name: "Österreich" },
+];
+
+/** Bremen mit 150 km Umkreis: dort gibt es auch IT-Support vor Ort (Sezer, 15.12.2026) */
+export const AREA_BREMEN = [
   { "@type": "City", name: "Bremen" },
   {
     "@type": "GeoCircle",
@@ -38,6 +45,9 @@ export const AREA_SERVED = [
     geoRadius: 150000,
   },
 ];
+
+/** Eigene Profile von QonteX, für die strukturierten Daten (sameAs) */
+export const PROFILE = ["https://www.instagram.com/qontex.de/"];
 
 /** Basis-Pfad der Testfassung (GitHub Pages unter /IT), auf qontex.de leer */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

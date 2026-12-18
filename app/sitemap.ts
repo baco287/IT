@@ -1,19 +1,21 @@
 import type { MetadataRoute } from "next";
 import { IT_OFFERS, LEISTUNGEN, LOESUNGEN, offerHref } from "@/lib/offers";
 import { COMPANY } from "@/lib/company";
-import { alleSeiten, seitenPfad } from "@/lib/seiten";
+import { BRANCHEN } from "@/lib/branchen";
+import { alleSeiten, beitraegeIn, bereiche, hatBereichsseite, seitenPfad, type Seite } from "@/lib/seiten";
 
 export const dynamic = "force-static";
 
 /* Nur indexierbare Seiten: keine Weiterleitungen, keine Demo, kein Impressum/Datenschutz (noindex) */
 export default function sitemap(): MetadataRoute.Sitemap {
   /* Stand der Inhalte der festen Seiten – bei größeren Textänderungen anpassen, nicht bei jedem
-     Build. Zuletzt: Umbau „Von Zettel zu System“ (06.12.) und neues Motto (07.12.2026). */
-  const now = new Date("2026-12-07");
-  /* Auf Bremen und 150 km Umkreis umgestellt */
-  const region = new Date("2026-12-15");
-  /* Startseite ab dem zweiten Abschnitt neu, neuer Abschnitt auf /ueber/ */
-  const startseite = new Date("2026-12-18");
+     Build. Seit dem 07.12.2026 unverändert: die Seiten zur IT-Betreuung und die Projektseiten. */
+  const alt = new Date("2026-12-07");
+  const itSupport = new Date("2026-12-15");
+  /* Deutschland und Österreich, neue Leistungs- und Lösungsseiten, Branchen, Werkzeuge */
+  const now = new Date("2026-12-18");
+  const standVon = (seiten: Seite[]) =>
+    new Date(seiten.map((s) => s.aktualisiert ?? s.veroeffentlicht).sort().at(-1) ?? now);
   const entry = (path: string, priority: number, stand = now): MetadataRoute.Sitemap[number] => ({
     url: `${COMPANY.url}${path}/`.replace(/\/\/$/, "/"),
     lastModified: stand,
@@ -21,23 +23,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   });
   return [
-    entry("", 1, startseite),
-    entry("/bremen", 0.8, region),
+    entry("", 1),
+    entry("/bremen", 0.8),
+    entry("/oesterreich", 0.8),
     entry("/leistungen", 0.9),
     entry("/loesungen", 0.9),
     ...LEISTUNGEN.map((o) => entry(offerHref(o), 0.8)),
     ...LOESUNGEN.map((o) => entry(offerHref(o), 0.8)),
-    entry("/ueber", 0.6, startseite),
+    entry("/branchen", 0.7),
+    ...BRANCHEN.map((b) => entry(`/branchen/${b.slug}`, 0.7)),
+    entry("/ueber", 0.6),
     entry("/referenzen", 0.6),
-    entry("/referenzen/hairvenly", 0.6),
-    entry("/referenzen/finanz-cockpit", 0.7),
-    entry("/referenzen/ki-chatbot", 0.7),
-    entry("/referenzen/ki-farbberatung", 0.7),
-    entry("/referenzen/packplatz", 0.7),
+    entry("/referenzen/hairvenly", 0.6, alt),
+    entry("/referenzen/finanz-cockpit", 0.7, alt),
+    entry("/referenzen/ki-chatbot", 0.7, alt),
+    entry("/referenzen/ki-farbberatung", 0.7, alt),
+    entry("/referenzen/packplatz", 0.7, alt),
+    entry("/tools/automatisierungsrechner", 0.6),
+    entry("/tools/digitalisierungscheck", 0.6),
     entry("/kontakt", 0.7),
-    ...IT_OFFERS.map((o) => entry(offerHref(o), 0.4, o.slug === "it-support" ? region : now)),
+    ...IT_OFFERS.map((o) => entry(offerHref(o), 0.4, o.slug === "it-support" ? itSupport : alt)),
     /* Ratgeber und Landingpages des SEO-Piloten (inhalte/seiten/), mit ihrem eigenen Datum */
-    entry("/ratgeber", 0.6),
+    entry("/ratgeber", 0.6, standVon(alleSeiten())),
+    ...bereiche().filter(hatBereichsseite).map((k) => entry(`/ratgeber/${k}`, 0.5, standVon(beitraegeIn(k)))),
     ...alleSeiten().map((s) => ({
       ...entry(seitenPfad(s).replace(/\/$/, ""), s.art === "ratgeber" ? 0.5 : 0.7),
       lastModified: new Date(s.aktualisiert ?? s.veroeffentlicht),

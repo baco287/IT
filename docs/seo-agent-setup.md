@@ -1,0 +1,100 @@
+# QonteX SEO Intelligence: Einrichtung und Betrieb
+
+Der Agent sammelt Daten, bewertet Suchbegriffe, bereitet Texte vor und prüft sie. Veröffentlicht wird nur, was ein Mensch im SEO Center freigegeben hat (`AUTO_PUBLISH=false`).
+
+## Aufbau
+
+| Teil | Ort |
+|---|---|
+| Ablaufsteuerung und Befehle | `seo-intelligence/orchester.mjs`, `seo-intelligence/lauf.mjs` |
+| Fachmodule: Strategie, Suchbegriffe, Wettbewerb, Briefing, Text, Technik, Qualität, Auswertung | `seo-intelligence/module/` |
+| Datenbank, Kostenlimit, Statuswege, Abruf fremder Seiten, Zeitplan | `seo-intelligence/kern/` |
+| Search Console, PageSpeed, DataForSEO, Veröffentlichung | `seo-intelligence/anbindungen/` |
+| Einstellungen ohne Schlüssel | `seo-intelligence/einstellungen.json` |
+| Daten (SQLite, nicht im Git) | `seo-intelligence/daten/` oder `SEO_DATEN` |
+| Dashboard | `seo-center/` |
+
+## Der Weg eines Inhalts
+
+Idee → Recherche → Briefing → In Bearbeitung → Qualitätsprüfung → Bereit zur Freigabe → **Freigegeben (nur Mensch)** → Geplant → Veröffentlicht → Aktualisierung erforderlich. Dazu Abgelehnt.
+
+Eine Freigabe gilt für genau eine Textfassung. Wird der Text danach geändert, ist sie hinfällig. Die Regeln aus `lib/seiten-regeln.ts` gelten im Agenten und noch einmal im Build der Website.
+
+## Befehle
+
+```bash
+npm run seo:center
+```
+
+```bash
+npm run seo:agent -- stand
+```
+
+```bash
+npm run seo:agent -- taeglich
+```
+
+Weitere Läufe: `woechentlich`, `monatlich`. Mit `--erzwingen` ein zweites Mal am selben Tag. Tests: `npm run seo:test`. Am Mac genügt der Doppelklick auf `seo-center/SEO-Center-starten.command`.
+
+## Zeitplan
+
+In `einstellungen.json` unter `zeitplan`, Zeitzone Europe/Berlin:
+
+| Lauf | Wann | Was |
+|---|---|---|
+| täglich | 06:15 | Google-Zahlen, technische Prüfung, fällige geplante Seiten, Empfehlungen |
+| wöchentlich | Montag 06:40 | Suchbegriffe, Wettbewerb, Bewertung, Ideen, Briefings, Entwürfe, Bericht |
+| monatlich | am 2. um 07:10 | Ladezeiten, Aktualität, Themenfelder, Bericht |
+
+Auf dem Server laufen sie als systemd-Timer, unabhängig vom Mac und von Claude Code. Ein zweiter Lauf zur selben Zeit wird abgewiesen, ein erledigter nicht wiederholt.
+
+## Umgebungsvariablen
+
+Nie ins Repo schreiben. Am Mac in der Umgebung, auf dem Server in `/etc/seo-intelligence/env`.
+
+| Name | Wofür | Ohne den Wert |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Briefings, Texte, Faktenprüfung | keine Texte, alles andere läuft |
+| `SEO_GOOGLE_DIENSTKONTO` | Datei des Google-Dienstkontos (am Mac automatisch gefunden) | keine Klicks und Platzierungen |
+| `PAGESPEED_SCHLUESSEL` | Ladezeiten echter Besucher | Anzeige „nicht verbunden“ |
+| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORT` | Suchvolumen, kostenpflichtig. Zusätzlich `bezahlteAnbindungen.dataforseo` auf `true` | Nachfrage bleibt „unbekannt“ |
+| `SEO_VEROEFFENTLICHUNG` | `aus` oder `github` | `aus`: Freigegebenes wartet |
+| `GH_TOKEN` | Schreibrecht nur auf Inhalte im Repo | keine Veröffentlichung |
+| `AUTO_PUBLISH` | bleibt `false` | `false` |
+| `SEO_ROLLEN` | `name=ansicht`, `name=redaktion`, `name=freigabe` | niemand darf etwas ändern |
+| `SEO_PROXY_SCHLUESSEL` | gemeinsames Geheimnis von nginx und Dashboard | Anmeldung wird abgewiesen |
+| `SEO_DATEN`, `SEO_MODELL`, `SEO_MODUS`, `SEO_NUR_LESEN`, `SEO_ZEITPLAN` | Ordner, Modell, Betriebsart | Standardwerte |
+
+## Kosten
+
+Grenzen in `einstellungen.json` unter `kostenlimitDollar`: je Lauf, Tag und Monat. Vor jedem Aufruf wird mit dem ungünstigsten Fall gerechnet. Ist die Grenze erreicht, hält der Agent an und schreibt es ins Protokoll. Preise je Million Tokens stehen in derselben Datei und müssen bei einem Modellwechsel angepasst werden.
+
+## Auf dem Server einschalten
+
+1. Stand auf `main` bringen und warten, bis der Server ihn geholt hat.
+2. Vorbereiten, es läuft noch nichts von selbst:
+
+```bash
+ssh qx 'bash -s' < seo-intelligence/server/einrichten.sh
+```
+
+3. Schlüssel und Rollen in `/etc/seo-intelligence/env` eintragen. Den Schlüssel trägt der Betreiber selbst ein.
+4. Zeitplan und Freigaben einschalten:
+
+```bash
+ssh qx 'AKTIVIEREN=1 bash -s' < seo-intelligence/server/einrichten.sh
+```
+
+Die Datenbank wird jede Nacht gesichert, je Wochentag eine Datei.
+
+## Schutz
+
+- Dashboard nur hinter Anmeldung (nginx) oder lokal auf `127.0.0.1`. Schreibende Anfragen brauchen Rolle, Herkunftsprüfung und ein Geheimnis je Sitzung.
+- Fremde Seiten werden nur über HTTPS gelesen, mit Grenzen für Zeit und Größe. Interne Adressen sind gesperrt. robots.txt wird beachtet.
+- Text von fremden Seiten gilt als Daten und nie als Anweisung.
+
+## Bekannte Grenzen
+
+- Kritische Fehler stehen im Dashboard und im Protokoll. Eine E-Mail schickt nur die GitHub-Prüfung.
+- Ohne bezahlte Datenquelle gibt es kein Suchvolumen. Der Agent schreibt dann „unbekannt“ und schätzt nicht.
+- Die Indexing API von Google wird nicht benutzt. Sie ist für Stellenanzeigen und Live-Übertragungen gedacht.

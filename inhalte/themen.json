@@ -1,96 +1,217 @@
 {
-  "_hinweis": "Warteschlange des SEO-Piloten. Er nimmt bei jedem Lauf das oberste Thema, schreibt die Seite und streicht es hier. Ist die Liste leer, schlägt er selbst neue Themen vor. Eigene Wünsche einfach oben einfügen. art: „ratgeber“ (Adresse /ratgeber/…/) oder „landingpage“ (Adresse /…/). angebot: Pfad einer Leistung oder Lösung, zu der die Seite gehört.",
+  "_hinweis": "Startvorrat an Themen für den SEO-Agenten. Er liest die Liste beim Wochenlauf ein, bewertet jedes Thema mit Punkten und legt nur einen Teil davon als Idee an. Nichts davon geht ohne Freigabe online. absicht: kauf, vergleich oder information. Reihenfolge und Begründung stehen im Themenplan (docs/content-roadmap.md, nur auf dem Mac).",
   "themen": [
-    {
-      "slug": "ki-telefonassistent-wie-funktioniert-das",
-      "art": "ratgeber",
-      "suchbegriff": "KI Telefonassistent",
-      "angebot": "/loesungen/telefon-ki",
-      "hinweis": "Wie ein KI-Telefonassistent einen Anruf annimmt, das Anliegen aufnimmt und an das Team übergibt. Für wen er sich eignet, wo die Grenzen liegen, was vor dem Start zu klären ist. Keine Anbieter- oder Produktnamen."
-    },
-    {
-      "slug": "online-terminbuchung-fuer-werkstaetten",
-      "art": "landingpage",
-      "suchbegriff": "Online Terminbuchung Werkstatt",
-      "angebot": "/loesungen/termin-buchungssysteme",
-      "hinweis": "Kfz-Werkstätten und Reifenservice: Kunden buchen selbst, der Kalender füllt sich ohne Telefon. Die Referenz Reifencenter Bremen darf genannt werden, aber nur mit dem, was im Faktenblatt steht."
-    },
     {
       "slug": "seo-automatisieren-was-geht",
       "art": "ratgeber",
       "suchbegriff": "SEO automatisieren",
       "angebot": "/leistungen/seo-marketingautomatisierung",
-      "hinweis": "Welche SEO-Aufgaben sich automatisieren lassen (technische Prüfungen, Überwachung von Änderungen, Auswertung der Search Console, Themenvorschläge) und wo ein Mensch entscheiden muss (Fakten, Freigabe von Texten, Ausrichtung). Keine Zusagen zu Google-Platzierungen oder Besucherzahlen, keine Werkzeug- oder Anbieternamen."
-    },
-    {
-      "slug": "was-kostet-ein-ki-chatbot",
-      "art": "ratgeber",
-      "suchbegriff": "Was kostet ein KI-Chatbot",
-      "angebot": "/loesungen/ki-chatbots",
-      "hinweis": "Wovon der Aufwand abhängt: Kanäle, Wissensbasis, Anbindung an bestehende Systeme, Übergaben, laufender Betrieb. Ehrlich sagen, dass es ohne Kenntnis des Betriebs keine Zahl gibt. Keine Beträge, keine Preisspannen."
-    },
-    {
-      "slug": "excel-durch-eigene-software-ersetzen",
-      "art": "landingpage",
-      "suchbegriff": "Excel durch Software ersetzen",
-      "angebot": "/loesungen/business-tools",
-      "hinweis": "Woran man merkt, dass eine Excel-Liste an ihre Grenze kommt (mehrere Bearbeiter, Versionen, Fehler beim Abtippen) und wie daraus eine eigene Anwendung wird. Passt zum Motto der Website „Von Zettel / Excel zum System“."
-    },
-    {
-      "slug": "prozesse-automatisieren-wo-anfangen",
-      "art": "ratgeber",
-      "suchbegriff": "Prozesse automatisieren kleine Unternehmen",
-      "angebot": "/leistungen/prozessautomatisierung",
-      "hinweis": "Wie ein kleiner Betrieb die erste Aufgabe für eine Automatisierung auswählt: häufig, regelgebunden, wenig Ausnahmen. Typische erste Kandidaten. Auch sagen, was sich nicht lohnt."
-    },
-    {
-      "slug": "website-fuer-handwerker",
-      "art": "landingpage",
-      "suchbegriff": "Website für Handwerker erstellen lassen",
-      "angebot": "/leistungen/webentwicklung",
-      "hinweis": "Was eine Website für einen Handwerksbetrieb leisten muss: Leistungen klar, Einsatzgebiet, Anfrage in wenigen Schritten, am Handy gut bedienbar, schnell. Keine Preise, keine Aussagen zu Google-Platzierungen."
+      "kategorie": "seo",
+      "absicht": "information",
+      "hinweis": "Die Suche kommt schon bei qontex.de an (Search Console, Dezember 2026). Welche SEO-Aufgaben sich automatisieren lassen (technische Prüfungen, Überwachung, Auswertung, Themenvorschläge) und wo ein Mensch entscheiden muss. Eigene Arbeitsweise zeigen: Vorbereitung durch Programme, Freigabe durch Menschen. Keine Zusagen zu Platzierungen."
     },
     {
       "slug": "verpasste-anrufe-im-betrieb",
       "art": "ratgeber",
       "suchbegriff": "Verpasste Anrufe Betrieb",
       "angebot": "/loesungen/telefon-ki",
-      "hinweis": "Warum Anrufe in kleinen Betrieben liegen bleiben und welche Wege es gibt: Rückrufliste, Anrufbeantworter, Büroservice, Telefon-KI, Online-Buchung. Sachlich vergleichen, jede Möglichkeit mit Stärke und Schwäche."
+      "kategorie": "automatisierung",
+      "absicht": "information",
+      "hinweis": "Warum Anrufe liegen bleiben und welche Wege es gibt: Rückrufliste, Anrufbeantworter, Büroservice, Telefonassistent, Online-Buchung. Sachlich vergleichen, jede Möglichkeit mit Stärke und Schwäche."
     },
     {
-      "slug": "ki-chatbot-fuer-online-shops",
-      "art": "landingpage",
-      "suchbegriff": "KI Chatbot Online-Shop",
-      "angebot": "/loesungen/ki-chatbots",
-      "hinweis": "Fragen zu Produkten, Bestellungen und Lieferung im Shop beantworten, heikle Fälle ans Team geben. Das Projekt KI-Chatbot für Hairvenly darf genannt werden, aber nur mit dem, was im Faktenblatt steht."
-    },
-    {
-      "slug": "chatbot-oder-ki-agent",
+      "slug": "website-bringt-keine-anfragen",
       "art": "ratgeber",
-      "suchbegriff": "Unterschied Chatbot KI-Agent",
-      "angebot": "/loesungen/ki-chatbots",
-      "hinweis": "Entscheidungshilfe: Wann reicht ein Chatbot mit festen Antworten, wann braucht es einen Agenten mit Zugriff auf Kalender oder Kundendaten. Nicht wiederholen, was schon im Beitrag „Was ist ein KI-Agent“ steht."
+      "suchbegriff": "Website bringt keine Anfragen",
+      "angebot": "/leistungen/webentwicklung",
+      "kategorie": "webentwicklung",
+      "absicht": "information",
+      "hinweis": "Typische Ursachen der Reihe nach prüfen: kommt niemand auf die Seite, versteht niemand das Angebot, oder klappt die Anfrage am Handy nicht? Mit kleiner Selbstprüfung."
+    },
+    {
+      "slug": "was-kostet-prozessautomatisierung",
+      "art": "ratgeber",
+      "suchbegriff": "Prozessautomatisierung Kosten",
+      "angebot": "/leistungen/prozessautomatisierung",
+      "kategorie": "automatisierung",
+      "absicht": "vergleich",
+      "hinweis": "Wovon der Aufwand abhängt, laufende Kosten, wie man den Nutzen ehrlich rechnet. Auf den Automatisierungsrechner kann der Text Bezug nehmen. Keine Beträge."
+    },
+    {
+      "slug": "was-kostet-eine-unternehmenswebsite",
+      "art": "ratgeber",
+      "suchbegriff": "Unternehmenswebsite Kosten",
+      "angebot": "/leistungen/webentwicklung",
+      "kategorie": "webentwicklung",
+      "absicht": "vergleich",
+      "hinweis": "Was den Aufwand einer Website bestimmt: Seitenzahl, Texte, Bilder, Sonderfunktionen, Pflege. Angebote vergleichbar machen. Keine Beträge, keine Spannen."
     },
     {
       "slug": "crm-fuer-kleine-unternehmen",
       "art": "ratgeber",
       "suchbegriff": "CRM für kleine Unternehmen",
       "angebot": "/loesungen/crm-automatisierung",
-      "hinweis": "Ab wann sich eine Kundenverwaltung lohnt, was sie im Alltag ändert (Anfragen nachverfolgen, Erinnerungen, ein gemeinsamer Stand) und woran Einführungen scheitern. Keine Produktempfehlungen, keine Preise."
+      "kategorie": "marketing",
+      "absicht": "vergleich",
+      "hinweis": "Ab wann sich eine Kundenverwaltung lohnt, was sie im Alltag ändert und woran Einführungen scheitern. Keine Produktempfehlungen, keine Preise."
+    },
+    {
+      "slug": "ki-in-bestehende-software-integrieren",
+      "art": "ratgeber",
+      "suchbegriff": "KI in bestehende Software integrieren",
+      "angebot": "/leistungen/ki-entwicklung",
+      "kategorie": "kuenstliche-intelligenz",
+      "absicht": "information",
+      "hinweis": "Wege der Anbindung: Schnittstelle, Datenbank, Dateien, E-Mail. Was vorher geklärt sein muss: Rechte, Daten, Protokoll, Rückweg."
+    },
+    {
+      "slug": "digitalisierung-mittelstand-wo-anfangen",
+      "art": "ratgeber",
+      "suchbegriff": "Digitalisierung Mittelstand Schritte",
+      "angebot": "/leistungen/digitalisierung",
+      "kategorie": "digitalisierung",
+      "absicht": "information",
+      "hinweis": "Reihenfolge statt Großprojekt: sichern, Eingang ordnen, doppelte Eingaben abschaffen, dann ausbauen. Auf den Digitalisierungscheck Bezug nehmen."
+    },
+    {
+      "slug": "excel-durch-eigene-software-ersetzen",
+      "art": "landingpage",
+      "suchbegriff": "Excel durch Software ersetzen",
+      "angebot": "/loesungen/business-tools",
+      "absicht": "kauf",
+      "hinweis": "Woran man merkt, dass eine Excel-Liste an ihre Grenze kommt (mehrere Bearbeiter, Versionen, Fehler beim Abtippen) und wie daraus eine eigene Anwendung wird."
+    },
+    {
+      "slug": "website-fuer-handwerker",
+      "art": "landingpage",
+      "suchbegriff": "Website für Handwerker erstellen lassen",
+      "angebot": "/leistungen/webentwicklung",
+      "absicht": "kauf",
+      "hinweis": "Was eine Website für einen Handwerksbetrieb leisten muss: Leistungen klar, Einsatzgebiet, Anfrage in wenigen Schritten mit Foto, am Handy gut bedienbar, schnell. Keine Aussagen zu Platzierungen. Nicht wiederholen, was auf der Branchenseite Handwerk steht."
+    },
+    {
+      "slug": "kundenportal-entwickeln-lassen",
+      "art": "landingpage",
+      "suchbegriff": "Kundenportal entwickeln lassen",
+      "angebot": "/leistungen/softwareentwicklung",
+      "absicht": "kauf",
+      "hinweis": "Wann ein Kundenportal hilft (Dokumente, Status, wiederkehrende Bestellungen), was es mindestens können muss, Anmeldung und Rechte, Anbindung an vorhandene Programme."
+    },
+    {
+      "slug": "terminbuchung-automatisieren",
+      "art": "ratgeber",
+      "suchbegriff": "Terminbuchung automatisieren",
+      "angebot": "/loesungen/termin-buchungssysteme",
+      "kategorie": "automatisierung",
+      "absicht": "information",
+      "hinweis": "Vom Telefon zum Buchungssystem: Leistungen mit Dauer, Puffer, Erinnerungen, Absagen, Laufkundschaft. Die Referenz Reifencenter Bremen nur mit den Angaben aus dem Faktenblatt."
+    },
+    {
+      "slug": "kundenservice-automatisieren",
+      "art": "ratgeber",
+      "suchbegriff": "Kundenservice automatisieren",
+      "angebot": "/loesungen/ki-chatbots",
+      "kategorie": "automatisierung",
+      "absicht": "information",
+      "hinweis": "Welche Anfragen sich gut automatisch beantworten lassen, welche nie, und wie die Übergabe an Menschen gelingt."
+    },
+    {
+      "slug": "wordpress-oder-individuelle-website",
+      "art": "ratgeber",
+      "suchbegriff": "WordPress oder individuelle Website",
+      "angebot": "/leistungen/webentwicklung",
+      "kategorie": "webentwicklung",
+      "absicht": "vergleich",
+      "hinweis": "Sachlicher Vergleich nach Pflege, Sicherheit, Freiheit im Aufbau und Abhängigkeit. Beide Seiten fair, keine Aussagen zu Preisen fremder Produkte."
+    },
+    {
+      "slug": "kosten-individuelle-software",
+      "art": "ratgeber",
+      "suchbegriff": "Individuelle Software Kosten",
+      "angebot": "/leistungen/softwareentwicklung",
+      "kategorie": "softwareentwicklung",
+      "absicht": "vergleich",
+      "hinweis": "Was den Aufwand bestimmt: Rechte, Schnittstellen, Datenübernahme, Betrieb. Warum eine kleine erste Fassung das Risiko senkt. Keine Beträge."
+    },
+    {
+      "slug": "software-ueber-schnittstellen-verbinden",
+      "art": "ratgeber",
+      "suchbegriff": "Software Schnittstellen verbinden",
+      "angebot": "/leistungen/softwareentwicklung",
+      "kategorie": "softwareentwicklung",
+      "absicht": "information",
+      "hinweis": "Was eine Schnittstelle ist, woran man erkennt, ob ein Programm eine hat, und welche Ersatzwege es gibt (Dateien, E-Mail, Datenbank)."
+    },
+    {
+      "slug": "seo-oder-google-ads",
+      "art": "ratgeber",
+      "suchbegriff": "SEO oder Google Ads",
+      "angebot": "/leistungen/seo-marketingautomatisierung",
+      "kategorie": "seo",
+      "absicht": "vergleich",
+      "hinweis": "Wann Anzeigen schneller helfen, wann organische Treffer länger tragen, und wie sich beides ergänzt. Keine Klickpreise."
+    },
+    {
+      "slug": "ki-im-buero-einsetzen",
+      "art": "ratgeber",
+      "suchbegriff": "KI im Büro einsetzen",
+      "angebot": "/leistungen/ki-entwicklung",
+      "kategorie": "kuenstliche-intelligenz",
+      "absicht": "information",
+      "hinweis": "Kleine, ungefährliche Anfänge: zusammenfassen, vorsortieren, Entwürfe schreiben. Was nicht in ein fremdes KI-Werkzeug gehört. Keine Produktempfehlung."
+    },
+    {
+      "slug": "anfragen-ueber-die-website-gewinnen",
+      "art": "ratgeber",
+      "suchbegriff": "Mehr Anfragen über die Website",
+      "angebot": "/leistungen/webentwicklung",
+      "kategorie": "marketing",
+      "absicht": "information",
+      "hinweis": "Vom Besucher zur Anfrage: klares Angebot, Beleg, einfacher Weg, schnelle Antwort, Nachfassen. Mit Checkliste."
     },
     {
       "slug": "whatsapp-terminbuchung-fuer-friseure",
       "art": "landingpage",
       "suchbegriff": "Terminbuchung WhatsApp Friseur",
       "angebot": "/loesungen/termin-buchungssysteme",
-      "hinweis": "Salons: Kundinnen und Kunden buchen, verschieben und sagen ab per WhatsApp, während im Salon gearbeitet wird. Erinnerungen vor dem Termin. Keine erfundenen Zahlen zu Ausfällen."
+      "absicht": "kauf",
+      "hinweis": "Salons: buchen, verschieben und absagen per WhatsApp, während im Salon gearbeitet wird. Erinnerungen vor dem Termin. Keine erfundenen Zahlen zu Ausfällen."
     },
     {
-      "slug": "website-relaunch-wann-sinnvoll",
+      "slug": "webagentur-auswaehlen",
       "art": "ratgeber",
-      "suchbegriff": "Website Relaunch wann sinnvoll",
+      "suchbegriff": "Webagentur auswählen",
       "angebot": "/leistungen/webentwicklung",
-      "hinweis": "Anzeichen, dass eine Website erneuert werden sollte (am Handy schlecht bedienbar, langsam, Inhalte veraltet, keine Anfragen) und wann eine Überarbeitung reicht. Ablauf eines Relaunchs in groben Schritten."
+      "kategorie": "webentwicklung",
+      "absicht": "vergleich",
+      "hinweis": "Fragen an jede Agentur, auch an QonteX: Wem gehört die Seite, wer pflegt sie, was passiert beim Wechsel, welche Arbeiten sind echt?"
+    },
+    {
+      "slug": "e-rechnung-an-den-bund-oesterreich",
+      "art": "ratgeber",
+      "suchbegriff": "E-Rechnung Bund Österreich",
+      "angebot": "/leistungen/prozessautomatisierung",
+      "kategorie": "digitalisierung",
+      "absicht": "information",
+      "hinweis": "Nur für Österreich. Nur mit amtlichen Quellen (erechnung.gv.at, WKO): wer muss, welche Formate, wie sie sich aus vorhandenen Daten erzeugen lassen. Keine Steuerberatung."
+    },
+    {
+      "slug": "n8n-make-zapier-vergleich",
+      "art": "ratgeber",
+      "suchbegriff": "n8n Make Zapier Vergleich",
+      "angebot": "/leistungen/prozessautomatisierung",
+      "kategorie": "automatisierung",
+      "absicht": "vergleich",
+      "hinweis": "Nur aus eigener Erfahrung und mit Quellen der Hersteller. Unterschied nach Betrieb (eigener Server oder Dienst), Datenweg, Pflege. Keine Preise, keine Rangliste."
+    },
+    {
+      "slug": "digitalisierung-ohne-it-abteilung",
+      "art": "ratgeber",
+      "suchbegriff": "Digitalisierung ohne IT-Abteilung",
+      "angebot": "/leistungen/digitalisierung",
+      "kategorie": "digitalisierung",
+      "absicht": "information",
+      "hinweis": "Welche Rollen ein kleiner Betrieb trotzdem braucht: jemand entscheidet, jemand kennt den Ablauf, jemand ist erreichbar, wenn es klemmt."
     }
   ]
 }

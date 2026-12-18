@@ -4,10 +4,12 @@ import Footer from "./Footer";
 import PageHeader from "./PageHeader";
 import Cta from "./Cta";
 import Referenz from "./Referenz";
+import OfferDemo, { hatDemo } from "./OfferDemo";
+import Faq from "./Faq";
 import FlowDiagram from "./viz/FlowDiagram";
-import { CheckList, Note, SplitSection, btnGhostLightLg, btnSolidLg, container, rowLink, textLinkDark } from "./ui";
+import { CheckList, DefRows, Note, NumberedColumns, SplitSection, btnGhostLightLg, btnSolidLg, container, rowLink, textLinkDark } from "./ui";
 import { EXAMPLES } from "@/lib/examples";
-import { firstSentence, offerByPath, offerHref, type Offer } from "@/lib/offers";
+import { firstSentence, offerByPath, offerDetails, offerHref, type Offer } from "@/lib/offers";
 import { AREA_SERVED, COMPANY, CTA_LABEL } from "@/lib/company";
 import { seitenPfad, seitenZuAngebot } from "@/lib/seiten";
 
@@ -56,6 +58,7 @@ export default function OfferPage({ offer }: { offer: Offer }) {
   const href = offerHref(offer);
   const url = `${COMPANY.url}${href}/`;
   const kind = KIND[offer.kind];
+  const d = offerDetails(offer);
   const related = offer.related.map((p) => offerByPath(p)).filter((o): o is Offer => Boolean(o));
   /* Ratgeber und Landingpages des SEO-Piloten, die zu dieser Seite gehören (docs/SEO-PILOT.md) */
   const beitraege = seitenZuAngebot(href).slice(0, 3); // die drei neuesten, der Rest steht im Ratgeber
@@ -80,6 +83,18 @@ export default function OfferPage({ offer }: { offer: Offer }) {
           { "@type": "ListItem", position: 3, name: offer.name, item: url },
         ],
       },
+      ...(d
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: d.faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
@@ -132,26 +147,64 @@ export default function OfferPage({ offer }: { offer: Offer }) {
           {offer.note && <Note title={offer.note.title}>{offer.note.text}</Note>}
         </SplitSection>
 
+        {/* Einsatzbeispiele: typische Aufgaben, ausdrücklich keine Kundenprojekte */}
+        {d && (
+          <SplitSection
+            tone="fog"
+            headingId="einsatz-heading"
+            title="Wo das im Betrieb hilft"
+            text="Beispiele für typische Aufgaben. Womit Sie anfangen, hängt von Ihrem Alltag ab."
+          >
+            <DefRows items={d.uses} />
+          </SplitSection>
+        )}
+
+        {/* Ausprobieren: laufende Demo mit Beispieldaten, sonst die echte Referenz */}
+        <OfferDemo pfad={href} />
+        {offer.reference && <Referenz />}
+
         {/* Nutzen */}
-        <section aria-labelledby="nutzen-heading" className="bg-fog">
-          <div className={`${container} py-20 lg:py-24`}>
-            <h2 id="nutzen-heading" className="text-[clamp(1.7rem,5.6vw,2rem)] sm:text-[2.15rem]">
-              Was Sie davon haben
-            </h2>
-            <ul className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-3">
-              {offer.benefits.map((b) => (
-                <li key={b.title} className="border-t-2 border-signal-ink pt-5">
-                  <h3 className="text-[1.25rem]">{b.title}</h3>
-                  <p className="mt-2 text-[16.5px] leading-relaxed text-muted">{b.text}</p>
-                </li>
-              ))}
-            </ul>
+        <section aria-labelledby="nutzen-heading" className={d ? "bg-white" : "bg-fog"}>
+          <div className={container}>
+            <div className={`py-20 lg:py-24 ${d && !hatDemo(href) && offer.reference ? "border-t border-rule" : ""}`}>
+              <h2 id="nutzen-heading" className="text-[clamp(1.7rem,5.6vw,2rem)] sm:text-[2.15rem]">
+                Was Sie davon haben
+              </h2>
+              <ul className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-3">
+                {offer.benefits.map((b) => (
+                  <li key={b.title} className="border-t-2 border-signal-ink pt-5">
+                    <h3 className="text-[1.25rem]">{b.title}</h3>
+                    <p className="mt-2 text-[16.5px] leading-relaxed text-muted">{b.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
-        {/* Echte Referenz nach dem Nutzen (hellgrau). „So arbeiten wir“ steht nur auf der
-            Startseite und auf „Über uns“, damit sich Abschnitte nicht wiederholen. */}
-        {offer.reference && <Referenz />}
+        {d && (
+          <>
+            <SplitSection tone="fog" headingId="technik-heading" title="Wie das technisch aussieht">
+              <DefRows items={d.tech} />
+            </SplitSection>
+
+            <section aria-labelledby="ablauf-heading" className="bg-white">
+              <div className={`${container} py-20 lg:py-24`}>
+                <h2 id="ablauf-heading" className="max-w-[40rem] text-[clamp(1.85rem,6vw,2.2rem)] sm:text-[2.5rem] lg:text-[2.8rem]">
+                  So läuft das Projekt ab
+                </h2>
+                <p className="mb-12 mt-4 max-w-[40rem] text-[17px] leading-relaxed text-muted">
+                  Davor steht ein kostenloses Erstgespräch. Danach bekommen Sie ein Angebot mit festem Leistungsumfang, und
+                  erst mit Ihrem Ja fangen wir an. Besprochen wird alles am Telefon oder per Video, in Deutschland und
+                  Österreich.
+                </p>
+                <NumberedColumns items={d.process} />
+              </div>
+            </section>
+
+            <Faq items={d.faqs} title="Was Betriebe dazu fragen" />
+          </>
+        )}
 
         {/* Verwandte Seiten */}
         {related.length + beitraege.length > 0 && (

@@ -7,12 +7,14 @@
   "seitentitel": "Was ist ein KI-Agent? Einfach erklärt",
   "beschreibung": "Was ein KI-Agent ist, worin er sich von einem Chatbot unterscheidet und welche Aufgaben er im Betrieb übernehmen kann. Mit Beispielen aus dem Alltag.",
   "einleitung": "Ein KI-Agent beantwortet nicht nur Fragen, er erledigt Aufgaben. Was das im Betrieb bedeutet und wo die Grenzen liegen, lesen Sie hier.",
+  "kategorie": "kuenstliche-intelligenz",
+  "antwort": "Ein KI-Agent ist ein Programm, das frei formulierte Anfragen versteht und daraufhin selbst handelt: Er schaut in den Kalender, trägt den Termin ein oder legt die Anfrage im System an. Ein Chatbot antwortet, ein Agent erledigt. Was er darf und wann ein Mensch übernimmt, legen Sie fest.",
   "zettel": {
     "hand": "Frau Meier zurückrufen wg. Termin!",
     "zeile": "Termin Frau Meier, Di 10:00",
     "stand": "gebucht"
   },
-  "angebot": "/leistungen/ki-entwicklung",
+  "angebot": "/loesungen/ki-agenten",
   "abschnitte": [
     {
       "ueberschrift": "Ein KI-Agent erledigt Aufgaben, statt nur zu antworten",
@@ -75,7 +77,11 @@
       "antwort": "Ja, und das soll auch so sein. Ein Assistent von QonteX gibt sich als KI zu erkennen und übergibt an einen Mitarbeiter, sobald er etwas nicht sicher beantworten kann."
     }
   ],
-  "verwandt": ["whatsapp-ki-fuer-handwerker"],
+  "verwandt": [
+    "chatbot-oder-ki-agent",
+    "was-kostet-ein-ki-agent",
+    "whatsapp-ki-fuer-handwerker"
+  ],
   "veroeffentlicht": "2026-12-09",
   "quelle": "redaktion"
 }

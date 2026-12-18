@@ -4,9 +4,19 @@
 import fs from "node:fs";
 import path from "node:path";
 import { IT_OFFERS, LEISTUNGEN, LOESUNGEN, offerHref } from "@/lib/offers";
-import { pruefeBestand, pruefeSeite, seitenPfad, type Angebot, type Seite } from "@/lib/seiten-regeln";
+import { brancheBySlug } from "@/lib/branchen";
+import {
+  KATEGORIEN,
+  istKategorie,
+  pruefeBestand,
+  pruefeSeite,
+  seitenPfad,
+  type Angebot,
+  type Kategorie,
+  type Seite,
+} from "@/lib/seiten-regeln";
 
-export { seitenPfad, type Seite };
+export { KATEGORIEN, istKategorie, seitenPfad, type Kategorie, type Seite };
 
 const ORDNER = path.join(process.cwd(), "inhalte", "seiten");
 
@@ -39,6 +49,7 @@ export function alleSeiten(): Seite[] {
     ...seiten.flatMap((s) =>
       pruefeSeite(s, { andere: seiten.filter((a) => a !== s), angebote, belegt }).map((x) => `${s.slug}: ${x}`)
     ),
+    ...seiten.filter((s) => s.branche && !brancheBySlug(s.branche)).map((s) => `${s.slug}: Branche „${s.branche}“ gibt es nicht.`),
     ...pruefeBestand(seiten),
   ];
   if (fehler.length) throw new Error(`Seiten des SEO-Piloten mit Fehlern:\n${fehler.join("\n")}`);
@@ -53,7 +64,22 @@ export function seite(art: Seite["art"], slug: string) {
   return alleSeiten().find((s) => s.art === art && s.slug === slug);
 }
 
+/* Seiten, die zu einer Branche gehören (slug aus lib/branchen.ts) */
+export function seitenZuBranche(slug: string) {
+  return alleSeiten().filter((s) => s.branche === slug);
+}
+
 /* Seiten, die zu einer Leistung oder Lösung gehören (Pfad ohne Schrägstrich am Ende) */
 export function seitenZuAngebot(pfad: string) {
   return alleSeiten().filter((s) => s.angebot === pfad);
 }
+
+/* Beiträge eines Bereichs, neueste zuerst */
+export const beitraegeIn = (k: Kategorie) => alleSeiten().filter((s) => s.art === "ratgeber" && s.kategorie === k);
+
+/* Bereiche mit mindestens einem Beitrag, in der Reihenfolge aus KATEGORIEN */
+export const bereiche = () => (Object.keys(KATEGORIEN) as Kategorie[]).filter((k) => beitraegeIn(k).length > 0);
+
+/* Eine eigene Seite bekommt ein Bereich erst ab drei Beiträgen. Vorher wäre sie nur eine
+   dünne Wiederholung der Übersicht, dort steht der Bereich als Abschnitt. */
+export const hatBereichsseite = (k: Kategorie) => beitraegeIn(k).length >= 3;

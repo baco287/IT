@@ -9,7 +9,7 @@ import { btnGhostLightLg, btnSolidLg, container, rowLink, textLink, textLinkDark
 import { AREA_SERVED, COMPANY, CTA_LABEL } from "@/lib/company";
 import { OG_IMAGE } from "@/lib/seo";
 import { firstSentence, offerByPath, offerHref, type Offer } from "@/lib/offers";
-import { alleSeiten, seitenPfad, type Seite } from "@/lib/seiten";
+import { KATEGORIEN, alleSeiten, hatBereichsseite, seitenPfad, type Kategorie, type Seite } from "@/lib/seiten";
 
 /* Vorlage für alle Seiten des SEO-Piloten (inhalte/seiten/*.json): Ratgeber unter
    /ratgeber/<slug>/ und Landingpages unter /<slug>/. Der Text kommt aus der Datei,
@@ -42,7 +42,14 @@ const BEREICH: Record<Offer["kind"], { label: string; href: string }> = {
 
 /* Pfadnavigation: Ratgeber hängen unter /ratgeber, Landingpages unter ihrer Leistung oder Lösung */
 function pfadnavigation(s: Seite, angebot?: Offer): Crumb[] {
-  if (s.art === "ratgeber") return [{ href: "/ratgeber", label: "Ratgeber" }, { label: s.kurz }];
+  if (s.art === "ratgeber")
+    return [
+      { href: "/ratgeber", label: "Ratgeber" },
+      ...(s.kategorie && hatBereichsseite(s.kategorie)
+        ? [{ href: `/ratgeber/${s.kategorie}`, label: KATEGORIEN[s.kategorie] }]
+        : []),
+      { label: s.kurz },
+    ];
   if (!angebot) return [{ href: "/loesungen", label: "Lösungen" }, { label: s.kurz }];
   return [BEREICH[angebot.kind], { href: offerHref(angebot), label: angebot.name }, { label: s.kurz }];
 }
@@ -101,6 +108,8 @@ function strukturierteDaten(s: Seite, krumen: Crumb[]) {
             mainEntityOfPage: url,
             image: `${COMPANY.url}${OG_IMAGE.url}`,
             inLanguage: "de",
+            ...(s.kategorie ? { articleSection: KATEGORIEN[s.kategorie] } : {}),
+            ...(s.quellen?.length ? { citation: s.quellen.map((q) => q.url) } : {}),
             author: org,
             publisher: org,
           }
@@ -115,6 +124,25 @@ function strukturierteDaten(s: Seite, krumen: Crumb[]) {
           },
     ],
   };
+}
+
+/* Werkzeug zum Ausprobieren, passend zum Bereich */
+const RECHNER = { href: "/tools/automatisierungsrechner", name: "Automatisierungsrechner", text: "Stunden, Personalkosten und laufende Kosten eintragen und sehen, ob sich der Aufwand trägt." };
+const CHECK = { href: "/tools/digitalisierungscheck", name: "Digitalisierungscheck", text: "Zwölf Fragen zum Betrieb, danach wissen Sie, welche Baustelle zuerst dran ist." };
+const WERKZEUG: Partial<Record<Kategorie, typeof RECHNER>> = {
+  "kuenstliche-intelligenz": RECHNER,
+  automatisierung: RECHNER,
+  digitalisierung: CHECK,
+  softwareentwicklung: CHECK,
+};
+
+/* Was unten unter „Passt dazu“ steht: erst die von Hand gewählten Seiten, dann Beiträge aus
+   demselben Bereich oder zur selben Leistung. So wird ein neuer Beitrag von allein verlinkt. */
+function passendeSeiten(s: Seite) {
+  const alle = alleSeiten().filter((x) => x.slug !== s.slug);
+  const vonHand = s.verwandt.map((slug) => alle.find((x) => x.slug === slug)).filter((x): x is Seite => Boolean(x));
+  const nah = alle.filter((x) => (s.kategorie && x.kategorie === s.kategorie) || (s.angebot && x.angebot === s.angebot));
+  return [...new Set([...vonHand, ...nah])].slice(0, 4);
 }
 
 /* Verweis auf die Leistung, die hinter dem Thema steht */
@@ -135,24 +163,28 @@ function AngebotHinweis({ angebot, className = "" }: { angebot: Offer; className
 export function Landingpage({ s }: { s: Seite }) {
   const angebot = s.angebot ? offerByPath(ohneSchraegstrich(s.angebot)) : undefined;
   const krumen = pfadnavigation(s, angebot);
-  const verwandt = s.verwandt
-    .map((slug) => alleSeiten().find((x) => x.slug === slug))
-    .filter((x): x is Seite => Boolean(x));
+  const werkzeug = s.kategorie && WERKZEUG[s.kategorie];
+  const weiter = [
+    ...passendeSeiten(s).map((v) => ({ href: ohneSchraegstrich(seitenPfad(v)), name: v.kurz, text: firstSentence(v.einleitung) })),
+    ...(werkzeug ? [werkzeug] : []),
+  ];
   const erster = anker(s.abschnitte[0].ueberschrift);
   /* Verzeichnis: am Handy zugeklappt über dem Text, am Bildschirm links stehend */
   const verzeichnis = (
     <ol className="border-t border-ink/80">
-      {[...s.abschnitte.map((a) => ({ href: `#${anker(a.ueberschrift)}`, text: a.ueberschrift })), { href: "#faq", text: "Häufige Fragen" }].map(
-        (eintrag) => (
-          <li key={eintrag.href} className="border-b border-rule">
-            <a href={eintrag.href} className={verzeichnisLink}>
-              <span className="transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
-                {eintrag.text}
-              </span>
-            </a>
-          </li>
-        )
-      )}
+      {[
+        ...s.abschnitte.map((a) => ({ href: `#${anker(a.ueberschrift)}`, text: a.ueberschrift })),
+        ...(s.checkliste ? [{ href: "#checkliste", text: s.checkliste.titel }] : []),
+        { href: "#faq", text: "Häufige Fragen" },
+      ].map((eintrag) => (
+        <li key={eintrag.href} className="border-b border-rule">
+          <a href={eintrag.href} className={verzeichnisLink}>
+            <span className="transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
+              {eintrag.text}
+            </span>
+          </a>
+        </li>
+      ))}
     </ol>
   );
 
@@ -180,7 +212,7 @@ export function Landingpage({ s }: { s: Seite }) {
         <section aria-label={s.kurz} className="bg-white">
           <div className={container}>
             <div className="grid gap-x-16 gap-y-12 py-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:py-24">
-              <div className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto">
+              <div className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto lg:[scrollbar-width:thin]">
                 <details className="group/vz lg:hidden">
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 border-y border-ink/80 py-2.5 text-[1.1rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">
                     Auf dieser Seite
@@ -200,6 +232,12 @@ export function Landingpage({ s }: { s: Seite }) {
               </div>
 
               <article className="min-w-0 max-w-[37rem]">
+                {/* Die Antwort zuerst: Wer nur sie braucht, ist hier fertig */}
+                {s.antwort && (
+                  <p className="mb-14 border-y border-ink/80 py-7 text-[1.2rem] font-medium leading-[1.55] text-ink sm:text-[1.3rem]">
+                    {s.antwort}
+                  </p>
+                )}
                 {s.abschnitte.map((a, i) => (
                   <section key={a.ueberschrift} aria-labelledby={anker(a.ueberschrift)} className={i > 0 ? "mt-14" : undefined}>
                     <h2
@@ -226,8 +264,51 @@ export function Landingpage({ s }: { s: Seite }) {
                     )}
                   </section>
                 ))}
-                <p className="mt-12 border-t border-rule pt-5 text-[15px] text-muted">
-                  Stand: {datum(s.aktualisiert ?? s.veroeffentlicht)}
+                {s.checkliste && (
+                  <section aria-labelledby="checkliste" className="mt-14 rounded-[18px] bg-fog px-6 py-7 sm:px-8 sm:py-9">
+                    <h2 id="checkliste" className="scroll-mt-6 text-[clamp(1.4rem,5vw,1.65rem)] leading-[1.15]">
+                      {s.checkliste.titel}
+                    </h2>
+                    <ul className="mt-5 grid gap-y-3 text-[17px] leading-[1.5] text-text">
+                      {s.checkliste.punkte.map((punkt) => (
+                        <li key={punkt} className="flex gap-3.5">
+                          <span aria-hidden className="mt-[0.2em] h-[18px] w-[18px] flex-none rounded-[4px] border-2 border-ink/70 bg-white" />
+                          {punkt}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {s.quellen && s.quellen.length > 0 && (
+                  <section aria-labelledby="quellen" className="mt-14">
+                    <h2 id="quellen" className="text-[1.25rem] leading-snug">
+                      Quellen
+                    </h2>
+                    <ul className="mt-3 grid gap-y-3 text-[15.5px] leading-relaxed text-muted">
+                      {s.quellen.map((q) => (
+                        <li key={q.url}>
+                          <a href={q.url} target="_blank" rel="noopener" className={textLink}>
+                            {q.titel}
+                            <span className="sr-only"> (öffnet in neuem Tab)</span>
+                          </a>
+                          <br />
+                          {q.herausgeber}, gelesen am {datum(q.abgerufen)}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                <p className="mt-12 border-t border-rule pt-5 text-[15px] leading-relaxed text-muted">
+                  {s.art === "ratgeber" && (
+                    <>
+                      <Link href="/ueber" className={textLink}>
+                        Redaktion QonteX
+                      </Link>
+                      , veröffentlicht am {datum(s.veroeffentlicht)}
+                      {s.aktualisiert && s.aktualisiert !== s.veroeffentlicht ? `, überarbeitet am ${datum(s.aktualisiert)}` : ""}
+                    </>
+                  )}
+                  {s.art !== "ratgeber" && <>Stand: {datum(s.aktualisiert ?? s.veroeffentlicht)}</>}
                 </p>
                 {angebot && <AngebotHinweis angebot={angebot} className="mt-8 lg:hidden" />}
               </article>
@@ -238,26 +319,26 @@ export function Landingpage({ s }: { s: Seite }) {
         <Faq items={s.fragen.map((f) => ({ q: f.frage, a: f.antwort }))} title="Häufige Fragen" />
 
         {/* Weiterlesen: verwandte Seiten des Piloten, als Zeilen wie auf den Leistungsseiten */}
-        {verwandt.length > 0 && (
+        {weiter.length > 0 && (
           <section aria-labelledby="verwandt-heading" className="on-dark border-t border-edge bg-night">
             <div className={`${container} py-16 lg:py-20`}>
               <h2 id="verwandt-heading" className="text-[1.6rem] text-white sm:text-[1.8rem]">
                 Passt dazu
               </h2>
               <ul className="mt-8 border-t border-edge">
-                {verwandt.map((v) => (
+                {weiter.map((v) => (
                   <li
-                    key={v.slug}
+                    key={v.href}
                     className="group relative grid gap-x-10 gap-y-1 border-b border-edge py-5 transition-colors duration-300 hover:bg-night-2 md:grid-cols-[17rem_minmax(0,1fr)] md:items-baseline md:px-3"
                   >
                     <h3 className="text-[1.25rem] text-white">
-                      <Link href={ohneSchraegstrich(seitenPfad(v))} className={`group/link py-1 ${rowLink}`}>
+                      <Link href={v.href} className={`group/link py-1 ${rowLink}`}>
                         <span className="inline-block transition-[transform,color] duration-300 group-hover/link:translate-x-1.5 group-hover/link:text-signal motion-reduce:transition-none">
-                          {v.kurz}
+                          {v.name}
                         </span>
                       </Link>
                     </h3>
-                    <p className="text-[15.5px] leading-relaxed text-haze">{firstSentence(v.einleitung)}</p>
+                    <p className="text-[15.5px] leading-relaxed text-haze">{v.text}</p>
                   </li>
                 ))}
               </ul>

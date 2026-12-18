@@ -28,7 +28,7 @@ const PROMISES = [
 ];
 
 export const metadata: Metadata = pageMeta({
-  title: "IT, KI und Automatisierung für Bremen und Umgebung",
+  title: "Über QonteX: wer hinter der KI-Agentur steht",
   description:
     "QonteX entwickelt KI-Systeme, Automatisierungen, Websites und Software für Unternehmen aller Branchen. Persönlich betreut, von der Analyse bis zum Betrieb.",
   path: "/ueber/",
@@ -131,7 +131,11 @@ export default function UeberPage() {
             </h2>
             <p className="max-w-[40rem] text-[17px] leading-relaxed text-text">
               QonteX ist ein Angebot der {COMPANY.legalName} mit Sitz in {COMPANY.street},{" "}
-              {COMPANY.zip} {COMPANY.city}. Unser Schwerpunkt ist{" "}
+              {COMPANY.zip} {COMPANY.city}. Wir arbeiten für Unternehmen in ganz Deutschland und in{" "}
+              <Link href="/oesterreich" className={textLink}>
+                Österreich
+              </Link>
+              . Regionaler Schwerpunkt ist{" "}
               <Link href="/bremen" className={textLink}>
                 Bremen mit einem Umkreis von 150 km
               </Link>

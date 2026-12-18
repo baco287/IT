@@ -49,7 +49,7 @@ export default function UeberKopf() {
       >
         <div className="kopf-ein">
           <h1 id="ueber-heading" className="text-[clamp(1.8rem,7.6vw,2.1rem)] font-[650] leading-[1.1] tracking-[-0.025em] text-ink lg:text-[clamp(1.55rem,2.2vw,1.95rem)]">
-            Websites, KI und Software für Betriebe in Bremen und Umgebung.
+            Websites, KI und Software für Betriebe in Deutschland und Österreich.
           </h1>
           <p className="mt-4 max-w-[21.5rem] text-[17px] leading-relaxed text-[#3a4557]">
             Das erste Gespräch ist kostenlos. Der Preis steht fest, bevor es losgeht.

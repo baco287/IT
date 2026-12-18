@@ -13,7 +13,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Leistungen: KI, Automatisierung, Web und Software",
   description:
-    "Leistungen von QonteX: KI-Entwicklung und KI-Agenten, Prozessautomatisierung, Webentwicklung, individuelle Software sowie SEO und Marketingautomatisierung.",
+    "KI-Entwicklung, Prozessautomatisierung, Webentwicklung, individuelle Software, SEO und Digitalisierung für kleine und mittlere Unternehmen.",
   path: "/leistungen/",
 });
 
@@ -26,7 +26,7 @@ export default function LeistungenPage() {
           title="Leistungen für digitale Abläufe, die funktionieren"
           intro="Wir entwickeln KI-Systeme, automatisieren Prozesse und bauen Websites und Software. Jede Leistung lässt sich einzeln beauftragen. Oft greifen mehrere ineinander, etwa eine Website, deren Anfragen automatisch im CRM landen."
           crumbs={[{ label: "Leistungen" }]}
-          note={{ hand: "Wer macht das alles??", row: "Fünf Leistungen aus einer Hand", status: "QonteX" }}
+          note={{ hand: "Wer macht das alles??", row: "Sechs Leistungen aus einer Hand", status: "QonteX" }}
         >
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/kontakt" className={btnSolidLg}>
@@ -38,7 +38,7 @@ export default function LeistungenPage() {
           </div>
         </PageHeader>
 
-        <section aria-label="Unsere fünf Schwerpunkte" className="bg-white">
+        <section aria-label="Unsere sechs Schwerpunkte" className="bg-white">
           <div className={`${container} py-16 lg:py-24`}>
             <OfferRows offers={LEISTUNGEN} linkLabel="Zur Leistung" />
           </div>

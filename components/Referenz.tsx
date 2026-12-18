@@ -5,7 +5,7 @@ import { btnSolid, container, h2Class, leadClass, textLink } from "./ui";
 
 /* Echte Referenz: Website für die Reifencenter Bremen GmbH, seit 27.11.2026 online.
    Dort steht im Footer umgekehrt „Website von QonteX“. Nur Tatsachen nennen, die auf
-   der Live-Seite zu sehen sind (Online-Terminbuchung ist dort noch abgeschaltet). */
+   der Live-Seite zu sehen sind (Online-Terminbuchung seit 08.12.2026 auf /termin). */
 
 const URL = "https://www.reifencenterbremen.de/";
 
@@ -20,7 +20,7 @@ const PUNKTE = [
   },
   {
     title: "Zwei Standorte, ein Weg zum Termin",
-    text: "Überseestadt und Gröpelingen mit Zeiten und Kontakt. Terminanfragen gehen per WhatsApp direkt an den passenden Standort.",
+    text: "Überseestadt und Gröpelingen mit Zeiten und Kontakt. Kunden buchen ihren Termin online selbst, er steht sofort im Kalender der Werkstatt.",
   },
   {
     title: "Fürs Handy gebaut",

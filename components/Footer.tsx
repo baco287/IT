@@ -1,16 +1,26 @@
 import Link from "next/link";
 import Wordmark from "./Wordmark";
 import { container } from "./ui";
+import { BRANCHEN } from "@/lib/branchen";
 import { NAV_GROUPS } from "@/lib/navigation";
 import { ADDRESS_LINE, COMPANY, EMAIL, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "@/lib/company";
 
 const COMPANY_LINKS = [
   { label: "Über QonteX", href: "/ueber" },
   { label: "Referenzen", href: "/referenzen" },
-  { label: "Bremen und Umgebung", href: "/bremen" },
   { label: "Ratgeber", href: "/ratgeber" },
   { label: "Kontakt", href: "/kontakt" },
   { label: "IT-Betreuung", href: "/leistungen#it-betreuung" },
+];
+
+/* Branchen, Regionen und Werkzeuge zum Selbermachen: nicht im Hauptmenü, deshalb hier */
+const MORE_LINKS = [
+  { label: "Branchen", href: "/branchen" },
+  ...BRANCHEN.map((b) => ({ label: b.name, href: `/branchen/${b.slug}` })),
+  { label: "Österreich", href: "/oesterreich" },
+  { label: "Bremen und Umgebung", href: "/bremen" },
+  { label: "Automatisierungsrechner", href: "/tools/automatisierungsrechner" },
+  { label: "Digitalisierungscheck", href: "/tools/digitalisierungscheck" },
   { label: "Buchungs-Demo", href: "/demo" },
 ];
 
@@ -21,6 +31,7 @@ export default function Footer() {
     { title: "Leistungen", links: NAV_GROUPS.leistungen.items },
     { title: "Lösungen", links: NAV_GROUPS.loesungen.items },
     { title: "Unternehmen", links: COMPANY_LINKS },
+    { title: "Für Sie", links: MORE_LINKS },
   ];
 
   return (
@@ -32,8 +43,8 @@ export default function Footer() {
               <Wordmark />
             </Link>
             <p className="mt-4 text-[15px] leading-relaxed">
-              IT, KI und Automatisierung für Unternehmen aller Branchen. Wir entwickeln Software,
-              verbinden Systeme und automatisieren wiederkehrende Abläufe.
+              KI, Automatisierung, Websites und Software für kleine und mittlere Unternehmen in
+              Deutschland und Österreich.
             </p>
             <ul className="mt-6 text-[15px]">
               <li>
@@ -60,7 +71,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-6 gap-y-10 min-[420px]:grid-cols-2 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-10 min-[420px]:grid-cols-2 xl:grid-cols-4">
             {groups.map((g) => (
               <nav key={g.title} aria-label={g.title}>
                 <p className="text-[15px] font-semibold text-white">{g.title}</p>

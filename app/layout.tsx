@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Nanum_Pen_Script } from "next/font/google";
 import "./globals.css";
 import PageTransition from "@/components/PageTransition";
-import { AREA_SERVED, COMPANY, SITE_DESCRIPTION } from "@/lib/company";
-import { OG_IMAGE } from "@/lib/seo";
+import { AREA_SERVED, COMPANY, PROFILE, SITE_DESCRIPTION } from "@/lib/company";
+import { OG_IMAGE, SITE_TITLE } from "@/lib/seo";
 
 /* Eine Schriftfamilie mit verstellbarer Breite: Fließtext normal, Überschriften und
    Wortmarke breiter. Wird beim Build lokal eingebunden, keine Verbindung zu Google. */
@@ -29,14 +29,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY.url),
   title: {
-    default: "QonteX – IT-Lösungen und KI-Automatisierung für Unternehmen",
+    default: SITE_TITLE,
     template: "%s | QonteX",
   },
   description: SITE_DESCRIPTION,
   applicationName: "QonteX",
   formatDetection: { telephone: false },
   openGraph: {
-    title: "QonteX – IT-Lösungen und KI-Automatisierung für Unternehmen",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     type: "website",
     locale: "de_DE",
@@ -47,10 +47,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-/* Strukturierte Daten – ausschließlich echte Unternehmensangaben */
+/* Strukturierte Daten – ausschließlich echte Unternehmensangaben. Bewusst „Organization“ und
+   nicht „LocalBusiness/ProfessionalService“: Es gibt kein Ladengeschäft mit Kundenverkehr. */
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Organization",
   "@id": `${COMPANY.url}/#organization`,
   name: COMPANY.brand,
   url: `${COMPANY.url}/`,
@@ -66,12 +67,22 @@ const organizationJsonLd = {
     addressCountry: COMPANY.country,
   },
   areaServed: AREA_SERVED,
+  sameAs: PROFILE,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: COMPANY.phoneE164,
+    email: COMPANY.email,
+    availableLanguage: "de",
+  },
   knowsAbout: [
     "Künstliche Intelligenz",
     "KI-Agenten",
     "Prozessautomatisierung",
+    "Digitalisierung",
     "Webentwicklung",
     "Softwareentwicklung",
+    "Suchmaschinenoptimierung",
     "Marketingautomatisierung",
   ],
   parentOrganization: { "@type": "Organization", name: COMPANY.legalName },

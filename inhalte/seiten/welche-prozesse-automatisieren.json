@@ -1,0 +1,100 @@
+{
+  "slug": "welche-prozesse-automatisieren",
+  "art": "ratgeber",
+  "suchbegriff": "Welche Prozesse automatisieren",
+  "kurz": "Was sich automatisieren lässt",
+  "titel": "Welche Prozesse lassen sich im Betrieb automatisieren?",
+  "seitentitel": "Welche Prozesse lassen sich automatisieren?",
+  "beschreibung": "Vier Fragen, mit denen Sie die richtige erste Aufgabe finden, typische Kandidaten aus Büro, Vertrieb und Service und Fälle, in denen es sich nicht lohnt.",
+  "einleitung": "Fast jeder Betrieb hat zehn Dinge, die nerven. Automatisieren sollten Sie zuerst nur eines davon. Mit vier Fragen finden Sie heraus, welches.",
+  "kategorie": "automatisierung",
+  "antwort": "Gut automatisieren lassen sich Aufgaben, die oft vorkommen, festen Regeln folgen, mit digitalen Daten arbeiten und wenige Ausnahmen haben. Typisch sind das Übertragen von Anfragen, Terminbestätigungen, Rechnungsentwürfe und Erinnerungen. Seltene, heikle oder jedes Mal andere Aufgaben bleiben besser bei Menschen.",
+  "zettel": {
+    "hand": "Anfragen abtippen, jeden Morgen!!",
+    "zeile": "Anfragen von heute",
+    "stand": "übertragen"
+  },
+  "angebot": "/leistungen/prozessautomatisierung",
+  "abschnitte": [
+    {
+      "ueberschrift": "Vier Fragen an jede Aufgabe",
+      "absaetze": [
+        "Gehen Sie Ihre Liste durch und beantworten Sie für jede Aufgabe diese Fragen. Viermal Ja heißt: guter Kandidat."
+      ],
+      "punkte": [
+        "Kommt sie mindestens mehrmals pro Woche vor?",
+        "Könnten Sie die Regeln einer neuen Kollegin an einem Vormittag erklären?",
+        "Liegen die Angaben schon digital vor, etwa als E-Mail, Formular oder Tabelle?",
+        "Läuft es in den allermeisten Fällen gleich ab?"
+      ]
+    },
+    {
+      "ueberschrift": "Kandidaten, die fast überall passen",
+      "absaetze": [
+        "Aus unserer Arbeit kennen wir Aufgaben, die in sehr unterschiedlichen Betrieben auftauchen:"
+      ],
+      "punkte": [
+        "Anfragen aus Formular oder Postfach in die Kundenverwaltung übertragen",
+        "Termine bestätigen, daran erinnern und Absagen eintragen",
+        "Aus einem abgeschlossenen Auftrag einen Rechnungsentwurf machen",
+        "Belege auslesen und an die Buchhaltung weitergeben",
+        "Offene Angebote nach einer Frist zur Wiedervorlage legen",
+        "Bestellungen und Lagerbestand zwischen zwei Systemen abgleichen"
+      ]
+    },
+    {
+      "ueberschrift": "Regel, Automatik oder KI?",
+      "absaetze": [
+        "Nicht jede Automatisierung braucht KI. Steht in jedem Formular an derselben Stelle der Name, reicht eine feste Regel. Sie ist schneller, billiger im Betrieb und leichter zu prüfen.",
+        "KI wird interessant, wenn Menschen frei schreiben oder Unterlagen jedes Mal anders aussehen. Dann liest sie heraus, worum es geht, und danach übernimmt wieder eine feste Regel. Diese Mischung ist in der Praxis meist die stabilste."
+      ]
+    },
+    {
+      "ueberschrift": "Was Sie besser nicht automatisieren",
+      "absaetze": [
+        "Lassen Sie die Finger von Aufgaben, die einmal im Quartal anfallen. Der Aufbau dauert länger als die Arbeit selbst. Auch Reklamationen, Kündigungen oder Verhandlungen gehören zu einem Menschen, höchstens mit vorbereiteten Unterlagen.",
+        "Der häufigste Fehler ist ein anderer: einen chaotischen Ablauf eins zu eins zu automatisieren. Dann passiert das Durcheinander nur schneller. Räumen Sie erst auf, oft fällt dabei die halbe Aufgabe weg."
+      ]
+    },
+    {
+      "ueberschrift": "Der erste Schritt in einer Woche",
+      "absaetze": [
+        "Legen Sie einen Block neben das Telefon und notieren Sie fünf Tage lang jeden Handgriff, den Sie schon einmal gemacht haben. Am Freitag zählen Sie Striche. Die Aufgabe mit den meisten Strichen und den wenigsten Ausnahmen nehmen Sie zuerst.",
+        "Schätzen Sie dazu die Zeit pro Vorgang. Aus Häufigkeit und Dauer sehen Sie schnell, ob es um Minuten oder um Tage im Monat geht."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Bereit für die erste Automatisierung?",
+    "punkte": [
+      "Die Aufgabe kommt mehrmals pro Woche vor",
+      "Alle Beteiligten beschreiben den Ablauf gleich",
+      "Die Ausnahmen sind bekannt und aufgeschrieben",
+      "Es ist klar, wer Fehlermeldungen bekommt",
+      "Der Weg von Hand funktioniert weiterhin"
+    ]
+  },
+  "fragen": [
+    {
+      "frage": "Brauchen wir dafür eine eigene IT-Abteilung?",
+      "antwort": "Nein. Sie brauchen eine Person, die den Ablauf kennt und entscheiden darf. Technik und Betrieb kann ein Dienstleister übernehmen."
+    },
+    {
+      "frage": "Müssen wir unsere Programme wechseln?",
+      "antwort": "Meist nicht. Entscheidend ist, ob sie eine Schnittstelle haben oder wenigstens Dateien ein- und ausgeben. Das lässt sich vorab prüfen."
+    },
+    {
+      "frage": "Was ist, wenn die Automatik einen Fehler macht?",
+      "antwort": "Dann muss es auffallen. Zu jeder Automatisierung gehören ein Protokoll, eine Meldung bei Fehlern und ein Weg, die Aufgabe wieder von Hand zu erledigen."
+    },
+    {
+      "frage": "Wie viele Abläufe sollte man gleichzeitig angehen?",
+      "antwort": "Einen. Läuft er einige Wochen ohne Nacharbeit, kommt der nächste dran."
+    }
+  ],
+  "verwandt": [
+    "was-kostet-ein-ki-agent"
+  ],
+  "veroeffentlicht": "2026-12-18",
+  "quelle": "redaktion"
+}
