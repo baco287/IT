@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-12-07");
   /* Auf Bremen und 150 km Umkreis umgestellt */
   const region = new Date("2026-12-15");
+  /* Startseite ab dem zweiten Abschnitt neu, neuer Abschnitt auf /ueber/ */
+  const startseite = new Date("2026-12-18");
   const entry = (path: string, priority: number, stand = now): MetadataRoute.Sitemap[number] => ({
     url: `${COMPANY.url}${path}/`.replace(/\/\/$/, "/"),
     lastModified: stand,
@@ -19,13 +21,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   });
   return [
-    entry("", 1, region),
+    entry("", 1, startseite),
     entry("/bremen", 0.8, region),
     entry("/leistungen", 0.9),
     entry("/loesungen", 0.9),
     ...LEISTUNGEN.map((o) => entry(offerHref(o), 0.8)),
     ...LOESUNGEN.map((o) => entry(offerHref(o), 0.8)),
-    entry("/ueber", 0.6, region),
+    entry("/ueber", 0.6, startseite),
     entry("/referenzen", 0.6),
     entry("/referenzen/hairvenly", 0.6),
     entry("/referenzen/finanz-cockpit", 0.7),
