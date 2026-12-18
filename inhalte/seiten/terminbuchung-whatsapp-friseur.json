@@ -1,0 +1,121 @@
+{
+  "slug": "terminbuchung-whatsapp-friseur",
+  "art": "landingpage",
+  "suchbegriff": "Terminbuchung WhatsApp Friseur",
+  "kurz": "Friseur-Termine per WhatsApp",
+  "titel": "Terminbuchung per WhatsApp für Friseure: Ablauf und Grenzen",
+  "seitentitel": "WhatsApp-Terminbuchung für Friseursalons",
+  "beschreibung": "Terminbuchung per WhatsApp für Ihren Friseursalon: Kundinnen buchen, verschieben und sagen ab, der Assistent prüft Ihren Kalender. Wir richten es ein.",
+  "einleitung": "Sie haben die Schere in der Hand, das Handy vibriert. Ein WhatsApp-Assistent liest die Nachricht, schaut in Ihren Salonkalender und bucht, verschiebt oder sagt ab. Was er nicht sicher klären kann, liegt danach mit allen Angaben bei Ihrem Team.",
+  "antwort": "Eine Terminbuchung per WhatsApp für Friseure richten wir von QonteX ein: Ein KI-Assistent versteht frei formulierte Nachrichten, schaut in Ihren echten Kalender und bucht, verschiebt oder storniert Termine passend zu Leistungsdauer und Mitarbeiterin, soweit Ihr Kalender das abbildet. Kundinnen mit Einwilligung bekommen vor dem Termin eine Erinnerung, und aufwendige Fälle wie eine Farbkorrektur übergibt er mit allen Angaben an Ihr Team.",
+  "zettel": {
+    "hand": "Fr 15h Lisa Schnitt+Strähnen, Anna",
+    "zeile": "Lisa M. · Schnitt + Strähnen",
+    "stand": "gebucht"
+  },
+  "angebot": "/loesungen/termin-buchungssysteme",
+  "abschnitte": [
+    {
+      "ueberschrift": "Terminbuchung per WhatsApp im Friseursalon: so läuft es ab",
+      "absaetze": [
+        "Bei der Terminbuchung per WhatsApp schreibt Ihre Kundin so, wie sie einer Freundin schreiben würde. Ein KI-Assistent auf der WhatsApp-Nummer Ihres Salons liest die Nachricht, versteht den Wunsch und schaut in Ihren Kalender.",
+        "Beispiel: Am Donnerstagabend kommt „Kann ich Freitag nachmittag zu Anna, Schnitt und Strähnen?“. Führt Ihr Kalender oder Ihre Salonsoftware Leistungsdauer und Mitarbeiterinnen, weiß der Assistent, wie lange beides zusammen dauert, sieht, wann Anna frei ist, und schlägt zwei Zeiten vor. Die Kundin wählt eine, der Termin steht im Kalender, die Bestätigung kommt direkt im Chat.",
+        "Währenddessen stehen Sie am Stuhl. Bei gewöhnlichen Buchungen muss niemand im Salon das Handy in die Hand nehmen. Zu Beginn des Chats sagt der Assistent, dass er eine KI ist, und er arbeitet nur mit den Informationen, die Sie freigegeben haben."
+      ]
+    },
+    {
+      "ueberschrift": "Buchen, verschieben, absagen: direkt im Chat",
+      "absaetze": [
+        "Bei Terminen geht es um drei Anliegen: neu buchen, verschieben und absagen. Der Assistent erledigt alle drei direkt im Kalender.",
+        "Am Vortag schickt er eine Erinnerung, auf die Kundinnen direkt antworten können. Beispiel: Eine Kundin schreibt „schaffe es nicht“, der Assistent sagt ab und bietet gleich einen neuen Termin an. Weil eine Absage nur eine kurze Antwort kostet, fällt es leichter, rechtzeitig Bescheid zu geben."
+      ],
+      "punkte": [
+        "Neu buchen: Leistung, Wunsch-Mitarbeiterin und Tag erfragen, freie Zeiten vorschlagen, eintragen und bestätigen. Die Wunsch-Mitarbeiterin muss dafür in Ihrem Kalender oder Ihrer Salonsoftware hinterlegt sein",
+        "Verschieben: zum Beispiel „Kann ich meinen Termin Samstag auf nächste Woche schieben?“. Führt Ihr Kalender die Mitarbeiterinnen einzeln, nennt der Assistent zwei freie Zeiten bei derselben Mitarbeiterin, der alte Termin wird frei",
+        "Absagen: Die Zeit steht sofort wieder im Kalender und kann neu vergeben werden"
+      ]
+    },
+    {
+      "ueberschrift": "Was ein Salon-Kalender können muss",
+      "absaetze": [
+        "Ein Friseurtermin ist kein fester Block von einer Stunde. Damit der Assistent richtig bucht, legen wir mit Ihnen fest, wie Ihr Salon arbeitet. Ihr Kalender oder Ihre Salonsoftware muss diese Punkte abbilden können, sonst kann der Assistent sie nicht beachten.",
+        "Ebenso wichtig ist, was er nicht selbst bucht: Farbkorrekturen, Brautstyling oder Beschwerden gehören zu Ihrem Team. Beispiel: Bei einer Anfrage nach Farbkorrektur nach Fremdfärbung bittet der Assistent um ein Foto und übergibt alles an die Inhaberin.",
+        "Ob über WhatsApp, Website oder Telefon gebucht wird: Alles landet in demselben Kalender. Niemand pflegt zwei Terminbücher nebeneinander."
+      ],
+      "punkte": [
+        "Leistungen mit eigener Dauer, vom Herrenschnitt bis zur Balayage",
+        "Einwirkzeiten bei Farbe, in denen die Mitarbeiterin eine andere Kundin bedienen kann, sofern Ihr Kalender oder Ihre Salonsoftware solche Pausen abbildet",
+        "Kombinationen wie Schnitt plus Farbe",
+        "Wunsch-Mitarbeiterin und wer welche Leistung anbietet, hinterlegt in Ihrem Kalender oder Ihrer Salonsoftware",
+        "Arbeitszeiten, Urlaub und Pufferzeiten",
+        "Neukundin oder Stammkundin, zum Beispiel mit mehr Zeit für die erste Beratung"
+      ]
+    },
+    {
+      "ueberschrift": "Wann die WhatsApp-Business-App reicht und wann nicht",
+      "absaetze": [
+        "Nicht jeder Salon braucht eine eigene Lösung. Wenn Sie nur Öffnungszeiten und Adresse automatisch beantworten und Termine weiter selbst vergeben, reicht die WhatsApp-Business-App oder ein Baukasten.",
+        "Nutzen Sie schon eine Salonsoftware mit Online-Buchung, prüfen wir zuerst, was diese bereits kann. Individuell wird es sinnvoll, wenn der Assistent frei formulierte Nachrichten verstehen, in Ihren Kalender schauen und selbst buchen soll. Lohnt sich das für Ihren Salon nicht, sagen wir es offen."
+      ]
+    },
+    {
+      "ueberschrift": "Anbindung an Ihren Kalender und Ihr Team",
+      "absaetze": [
+        "Der Assistent arbeitet mit dem Kalender oder der Salonsoftware, die Sie heute nutzen, sofern eine Schnittstelle vorhanden ist. Das prüfen wir vor dem Angebot.",
+        "Alle Chats laufen in einen gemeinsamen Posteingang. Ihr Team sieht, was der Assistent geschrieben hat, und kann jederzeit übernehmen. Auf Wunsch buchen Kundinnen denselben Kalender auch über Ihre Website oder einen KI-Telefonassistenten.",
+        "Erinnerungen gehen nur an Kundinnen mit Einwilligung, Abmeldung ist nach den Regeln von WhatsApp möglich. Vor dem Start legen wir gemeinsam fest, welche Daten verarbeitet werden, welcher Anbieter eingesetzt wird und wo die Verarbeitung stattfindet. Rechtliche Fragen klärt Ihr Anwalt."
+      ]
+    },
+    {
+      "ueberschrift": "So arbeiten wir mit Ihrem Salon",
+      "absaetze": [
+        "Am Anfang steht ein unverbindliches Erstgespräch per Telefon oder Video. In einer kurzen Analyse sehen wir uns Leistungsliste, Kalender und typische Nachrichten an. Sie erhalten ein Angebot mit festem Leistungsumfang, erst dann setzen wir um, mit einer Testphase, in der Ihr Team die Antworten prüft. Sie haben feste Ansprechpartner. Projekte setzen wir in ganz Deutschland und in Österreich um.",
+        "In QonteX steckt die praktische Erfahrung von drei Unternehmern und über 100 Projekten. Für das Reifencenter Bremen haben wir ein automatisiertes Kalendersystem gebaut, in dem Kunden ihre Termine selbst buchen. Für Hairvenly, einen Online-Shop für Echthaar-Extensions, entstand ein KI-Chatbot für Instagram und WhatsApp, den wir auf unserer Website mit Beispieldaten zeigen: Er bucht unter anderem Termine und gibt heikle Fälle mit fertigem Entwurf an das Team."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Vor dem Erstgespräch zusammenstellen",
+    "punkte": [
+      "Leistungsliste mit der Dauer jeder Leistung",
+      "Einwirkzeiten und übliche Kombinationen, und ob Ihr Kalender sie abbilden kann",
+      "Mitarbeiterinnen mit Leistungen und Arbeitszeiten, und ob Ihr Kalender sie einzeln führt",
+      "Genutzter Kalender oder Salonsoftware",
+      "Einige typische WhatsApp-Nachrichten Ihrer Kundinnen",
+      "Fälle, die immer ein Mensch klären soll"
+    ]
+  },
+  "fragen": [
+    {
+      "frage": "Kann der WhatsApp-Assistent mit meiner Salonsoftware oder meinem Kalender arbeiten?",
+      "antwort": "In vielen Fällen ja. Viele Kalender und Salonprogramme bieten Schnittstellen, über die freie Zeiten gelesen und Termine eingetragen werden. Ob das bei Ihrem Programm geht, prüfen wir vor dem Angebot."
+    },
+    {
+      "frage": "Was passiert, wenn der Assistent eine Frage nicht sicher beantworten kann?",
+      "antwort": "Dann rät er nicht. Er sagt der Kundin, dass sich jemand aus dem Salon meldet, und übergibt das Anliegen mit allen Angaben an Ihr Team."
+    },
+    {
+      "frage": "Können Kundinnen ihre Wunsch-Mitarbeiterin und mehrere Leistungen auf einmal buchen?",
+      "antwort": "Ja, wenn Ihr Kalender oder Ihre Salonsoftware Mitarbeiterinnen und Einwirkzeiten abbildet. Dann rechnet der Assistent die Dauer zusammen, beachtet Einwirkzeiten und sucht Zeiten, in denen die gewünschte Mitarbeiterin frei ist. Passt nichts, schlägt er eine Kollegin oder einen anderen Tag vor."
+    },
+    {
+      "frage": "Merken Kundinnen, dass sie mit einer KI schreiben?",
+      "antwort": "Ja. Der Assistent gibt sich zu Beginn als KI zu erkennen. Wer lieber mit einem Menschen schreibt, wird an Ihr Team übergeben."
+    },
+    {
+      "frage": "Reicht für meinen Salon nicht die normale WhatsApp-Business-App?",
+      "antwort": "Für feste Antworten und Termine, die Sie selbst eintragen, oft ja. Soll der Assistent frei formulierte Nachrichten verstehen und selbst im Kalender buchen, braucht es mehr. Wir sagen Ihnen offen, was für Ihren Salon reicht."
+    },
+    {
+      "frage": "Was kostet eine WhatsApp-Terminbuchung für den Salon?",
+      "antwort": "Das hängt vom Umfang ab, etwa von Ihren Leistungen, dem genutzten Kalender und den gewünschten Kanälen. Nach Erstgespräch und kurzer Analyse erhalten Sie ein Angebot mit festem Leistungsumfang."
+    }
+  ],
+  "verwandt": [
+    "whatsapp-business-regeln",
+    "whatsapp-ki-fuer-handwerker",
+    "chatbot-oder-ki-agent"
+  ],
+  "veroeffentlicht": "2026-12-18",
+  "quelle": "autopilot"
+}
