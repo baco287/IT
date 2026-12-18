@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 
+/** Titel der Startseite und Vorgabe für Seiten ohne eigenen Titel */
+export const SITE_TITLE = "QonteX: KI, Automatisierung, Websites und Software";
+
 /** Vorschaubild für geteilte Links (1200×630). Vorlage: docs/og-bild-vorlage.html */
 export const OG_IMAGE = {
   url: "/images/og-qontex.png",
   width: 1200,
   height: 630,
-  alt: "QonteX – IT-Lösungen und KI-Automatisierung für Unternehmen",
+  alt: "QonteX, KI, Automatisierung, Websites und Software für Unternehmen",
 };
 
 /**

@@ -116,9 +116,11 @@ Hauptseite und auf ihre Ratgeber.
 
 ### Umsetzung mit dem SEO-Piloten
 
-- Die Hauptseite ist dem Piloten als festes Angebot bekannt (`lib/seiten.ts`,
-  `scripts/seo-pilot/gemeinsam.mjs`): Themen können `"angebot": "/shopify-agentur"` tragen, und
-  der Pilot darf ihren Suchbegriff nicht noch einmal besetzen.
+- Die Hauptseite steht als feste Seite in `inhalte/feste-seiten.json` (Begriffe „Shopify Agentur“,
+  „Shopify Experten“, „Shopify Dienstleister“): Der SEO-Agent legt dafür keine zweite Seite an.
+  Die Adresse `/shopify-agentur/` ist außerdem belegt, weil es den Ordner in `app/` gibt.
+  Ratgeber lassen sich bisher nicht über das Feld `angebot` an die Seite hängen (das kennt nur
+  Einträge aus `lib/offers.ts`); sie verlinken im Text.
 - **Die Themen stehen absichtlich noch nicht in `inhalte/themen.json`.** Der Pilot veröffentlicht
   selbstständig und kennt Fakten nur aus `lib/` und `inhalte/fakten.json`. Für Shopify-Themen
   müssen dort erst die geprüften Aussagen stehen (Tarife, Anbindungen, Umzug), sonst schreibt er

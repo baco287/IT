@@ -14,7 +14,7 @@ const LEISTUNGEN = [
   { label: "Websites", href: "/leistungen/webentwicklung" },
   { label: "Online-Shops", href: "/leistungen/webentwicklung" },
   { label: "Online-Termine", href: "/loesungen/termin-buchungssysteme" },
-  { label: "KI für WhatsApp und Telefon", href: "/leistungen/ki-entwicklung" },
+  { label: "KI für WhatsApp und Telefon", href: "/loesungen/ki-agenten" },
   { label: "Automatisierung", href: "/leistungen/prozessautomatisierung" },
   { label: "Eigene Software", href: "/leistungen/softwareentwicklung" },
 ];
@@ -47,11 +47,16 @@ export default function Startkopf() {
             >
               {CTA_LABEL}
             </Link>
-            <p className="text-[15px] leading-snug text-haze">
-              Das erste Gespräch ist kostenlos, <br className="hidden sm:block" />
-              der Preis steht vor dem Start fest.
-            </p>
+            <Link
+              href="/loesungen"
+              className="btn-fx fx-ghost-dark inline-flex min-h-14 w-full flex-none items-center justify-center rounded-[10px] border border-white/30 px-7 py-3.5 text-[16.5px] font-semibold text-white hover:border-white hover:text-night sm:w-auto"
+            >
+              Lösungen entdecken
+            </Link>
           </div>
+          <p className="mt-4 text-[15px] leading-snug text-haze">
+            Das erste Gespräch ist kostenlos, der Preis steht vor dem Start fest.
+          </p>
           <Link href="/ueber" className="group mt-7 flex w-fit items-center gap-4 rounded-[10px] text-[15px] leading-snug text-haze lg:mt-8">
             <Image src={kopf} alt="" sizes="60px" className="h-[60px] w-[60px] flex-none rounded-full object-cover" />
             <span>

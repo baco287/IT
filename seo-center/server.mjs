@@ -1,26 +1,26 @@
 #!/usr/bin/env node
 /* ==================================================================
-   SEO Center für den SEO-Piloten von qontex.de.
+   SEO Center für qontex.de: Oberfläche für QonteX SEO Intelligence.
 
-   Läuft nur auf dem Mac: http://127.0.0.1:3710 (Start per Doppelklick auf
-   SEO-Center-starten.command). Keine eigene Datenbank, keine Schlüssel:
-   - Seiten und Themen liest es vom aktuellen Stand auf GitHub (git fetch, origin/main).
-   - Läufe und Berichte holt es mit dem GitHub-Befehl „gh“ (angemeldet als baco287).
-   - „Jetzt prüfen“ startet die SEO-Prüfung (scripts/seo-pilot/pruefen.mjs) hier.
-   - „Neue Seite schreiben“ startet den Piloten bei GitHub.
-   - Änderungen an der Themenliste speichert es direkt auf main (nur diese eine Datei).
-   Zwischenablage für Berichte: seo-center/daten/ (nicht in Git).
-
-   Online-Fassung (seit 14.12.2026 unter https://qontex.de/seo-center/, mit Passwort):
-   SEO_NUR_LESEN=1 schaltet alle Änderungen ab, liest die Läufe ohne „gh“ über die
-   öffentliche GitHub-Schnittstelle und prüft die Live-Seite alle 6 Stunden selbst.
-   Einrichtung auf dem Server: seo-center/server/einrichten.sh
+   Auf dem Mac: http://127.0.0.1:3710 (Doppelklick auf SEO-Center-starten.command).
+   - Suchbegriffe, Inhalte, Freigaben, Läufe und Berichte kommen aus der Datenbank des
+     Agenten (seo-intelligence/, Schnittstellen in intelligence.mjs).
+   - „Seiten“ liest den Stand auf GitHub (git fetch, origin/main).
+   - „Live-Prüfung“ startet scripts/seo-pilot/pruefen.mjs.
+   Wer was darf, steht in zugang.mjs. Online läuft es hinter nginx mit Passwort:
+   SEO_NUR_LESEN=1 nur zum Ansehen, SEO_MODUS=server mit Rollen.
+   Anleitung: docs/seo-agent-setup.md
    ================================================================== */
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { kontext } from "../seo-intelligence/orchester.mjs";
+import { SchonBelegt, ohneGeheimnisse } from "../seo-intelligence/kern/lauf.mjs";
+import { Verboten } from "../seo-intelligence/kern/inhalte.mjs";
+import { intelligence } from "./intelligence.mjs";
+import { RANG, eigeneSeite, modus, wer } from "./zugang.mjs";
 
 const ausfuehren = promisify(execFile);
 const HIER = import.meta.dirname;
@@ -29,12 +29,12 @@ const DATEN = path.join(HIER, "daten");
 const PORT = Number(process.env.PORT ?? 3710);
 const GITHUB = "baco287/IT";
 const WEBSITE = "https://qontex.de";
-const THEMEN_PFAD = "inhalte/themen.json";
 const SEITEN_ORDNER = "inhalte/seiten";
 /* Stand, den das Center anzeigt. Zum Testen eines Zweigs: SEO_STAND=seo-pilot node server.mjs */
 const STAND = process.env.SEO_STAND ?? "origin/main";
-/* Nur ansehen, nichts ändern (Online-Fassung auf dem Server) */
-const NUR_LESEN = process.env.SEO_NUR_LESEN === "1";
+/* Auf dem Server gibt es keinen angemeldeten „gh“, dort kommen die Läufe aus der öffentlichen Schnittstelle */
+const MODUS = modus();
+const OHNE_GH = MODUS !== "lokal";
 
 fs.mkdirSync(path.join(DATEN, "laeufe"), { recursive: true });
 
@@ -87,28 +87,6 @@ async function seiten() {
   return liste.sort((a, b) => b.veroeffentlicht.localeCompare(a.veroeffentlicht) || a.titel.localeCompare(b.titel));
 }
 
-async function themen() {
-  await abrufen();
-  return JSON.parse(await zeigen(THEMEN_PFAD));
-}
-
-/* Leistungen und Lösungen der Website (für die Auswahl im Themen-Formular).
-   „slug“ ist hier der Pfad der Seite, z. B. /loesungen/ki-chatbots */
-async function leistungen() {
-  await abrufen();
-  const haupt = await zeigen("lib/offers.ts");
-  const it = await zeigen("lib/it-services.ts");
-  return [
-    ...[...haupt.matchAll(/kind:\s*"(leistung|loesung)",\s*slug:\s*"([^"]+)",[\s\S]*?\bname:\s*"([^"]+)"/g)].map(
-      ([, art, slug, name]) => ({ slug: `/${art === "loesung" ? "loesungen" : "leistungen"}/${slug}`, name })
-    ),
-    ...[...it.matchAll(/slug:\s*"([^"]+)",\s*name:\s*"([^"]+)"/g)].map(([, slug, name]) => ({
-      slug: `/leistungen/${slug}`,
-      name,
-    })),
-  ];
-}
-
 /* ---------- Läufe bei GitHub ---------- */
 
 /* Online-Fassung: Läufe ohne „gh“ über die öffentliche GitHub-Schnittstelle, 5 Minuten zwischengespeichert */
@@ -135,7 +113,7 @@ async function laeufeOeffentlich() {
 }
 
 async function laeufe() {
-  if (NUR_LESEN) return laeufeOeffentlich();
+  if (OHNE_GH) return laeufeOeffentlich();
   const roh = await befehl("gh", [
     "run", "list", "--repo", GITHUB, "--workflow", "seo-pilot.yml", "--limit", "25",
     "--json", "databaseId,status,conclusion,createdAt,updatedAt,event,url",
@@ -154,7 +132,7 @@ async function laeufe() {
 async function laufBericht(id) {
   if (!/^\d+$/.test(id)) throw new Error("Ungültige Lauf-Nummer.");
   /* Berichte liegen als Artefakt bei GitHub, das geht nur mit Anmeldung (am Mac) */
-  if (NUR_LESEN) return { vorhanden: false, nurMac: true };
+  if (OHNE_GH) return { vorhanden: false, nurMac: true };
   const datei = path.join(DATEN, "laeufe", `${id}.json`);
   if (fs.existsSync(datei)) return JSON.parse(fs.readFileSync(datei, "utf8"));
   const ziel = fs.mkdtempSync(path.join(DATEN, "lade-"));
@@ -207,131 +185,99 @@ async function pruefen() {
 }
 
 /* Online-Fassung: die Live-Seite kurz nach dem Start und dann alle 6 Stunden selbst prüfen */
-if (NUR_LESEN) {
+if (OHNE_GH) {
   const automatisch = () => pruefen().catch((e) => console.error("Prüfung fehlgeschlagen:", e.message));
   setTimeout(automatisch, 15_000);
   setInterval(automatisch, 6 * 60 * 60_000);
 }
 
-async function seiteSchreiben() {
-  await befehl("gh", ["workflow", "run", "seo-pilot.yml", "--repo", GITHUB, "--ref", "main", "-f", "schreiben=true"]);
-}
-
-const slugMuster = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-
-async function themenSpeichern(neu) {
-  if (!Array.isArray(neu)) throw new Error("Themenliste fehlt.");
-  const erlaubt = new Set((await leistungen()).map((l) => l.slug));
-  const vergeben = new Set((await seiten()).map((s) => s.slug));
-  const gesehen = new Set();
-  const sauber = neu.map((t, i) => {
-    const nr = `Thema ${i + 1}`;
-    if (!slugMuster.test(t.slug ?? "")) throw new Error(`${nr}: Adresse „${t.slug}“ ist ungültig.`);
-    if (vergeben.has(t.slug)) throw new Error(`${nr}: Eine Seite „${t.slug}“ gibt es schon.`);
-    if (gesehen.has(t.slug)) throw new Error(`${nr}: „${t.slug}“ steht doppelt in der Liste.`);
-    gesehen.add(t.slug);
-    if (!["landingpage", "ratgeber"].includes(t.art)) throw new Error(`${nr}: Art fehlt.`);
-    if (!t.suchbegriff?.trim()) throw new Error(`${nr}: Suchbegriff fehlt.`);
-    if (t.angebot && !erlaubt.has(t.angebot)) throw new Error(`${nr}: Leistung „${t.angebot}“ gibt es nicht.`);
-    return {
-      slug: t.slug,
-      art: t.art,
-      suchbegriff: t.suchbegriff.trim(),
-      ...(t.angebot ? { angebot: t.angebot } : {}),
-      hinweis: (t.hinweis ?? "").trim(),
-      ...(t.fehlversuche ? { fehlversuche: t.fehlversuche } : {}),
-    };
-  });
-
-  await abrufen(true);
-  const datei = JSON.parse(await zeigen(THEMEN_PFAD));
-  datei.themen = sauber;
-  const sha = (await befehl("gh", ["api", `repos/${GITHUB}/contents/${THEMEN_PFAD}?ref=main`, "--jq", ".sha"])).trim();
-  const koerper = JSON.stringify({
-    message: "SEO Center: Themenliste geändert",
-    content: Buffer.from(`${JSON.stringify(datei, null, 2)}\n`).toString("base64"),
-    sha,
-    branch: "main",
-  });
-  await new Promise((fertig, fehler) => {
-    const kind = execFile(
-      "gh",
-      ["api", "-X", "PUT", `repos/${GITHUB}/contents/${THEMEN_PFAD}`, "--input", "-"],
-      { cwd: REPO },
-      (e) => (e ? fehler(e) : fertig())
-    );
-    kind.stdin.end(koerper);
-  });
-  await abrufen(true);
-  return themen();
-}
-
 /* ---------- Webserver ---------- */
 
+const KOPF = {
+  "Cache-Control": "no-store",
+  "X-Robots-Tag": "noindex, nofollow",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+  "X-Frame-Options": "DENY",
+  "Content-Security-Policy":
+    "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; frame-ancestors 'none'",
+};
 const antworten = (res, status, daten) => {
-  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+  res.writeHead(status, { ...KOPF, "Content-Type": "application/json; charset=utf-8" });
   res.end(JSON.stringify(daten));
 };
 
+class Ungueltig extends Error {}
 const koerperLesen = (req) =>
-  new Promise((fertig, fehler) => {
-    let text = "";
+  new Promise((gut, schlecht) => {
+    if (!/^application\/json\b/.test(req.headers["content-type"] ?? "")) return schlecht(new Ungueltig("Nur JSON ist erlaubt."));
+    const teile = [];
+    let groesse = 0;
     req.on("data", (teil) => {
-      text += teil;
-      if (text.length > 1_000_000) req.destroy();
+      groesse += teil.length;
+      if (groesse > 500_000) {
+        schlecht(new Ungueltig("Die Anfrage ist zu groß."));
+        return req.destroy();
+      }
+      teile.push(teil);
     });
     req.on("end", () => {
       try {
-        fertig(text ? JSON.parse(text) : {});
-      } catch (e) {
-        fehler(e);
+        const d = teile.length ? JSON.parse(Buffer.concat(teile).toString("utf8")) : {};
+        if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error();
+        gut(d);
+      } catch {
+        schlecht(new Ungueltig("Die Anfrage ist nicht lesbar."));
       }
     });
+    req.on("error", schlecht);
   });
 
-const routen = {
-  "GET /api/info": async () => ({ nurLesen: NUR_LESEN, pruefIntervallStunden: NUR_LESEN ? 6 : null }),
-  "GET /api/seiten": async () => ({ seiten: await seiten() }),
-  "GET /api/themen": async () => ({ ...(await themen()), leistungen: await leistungen() }),
-  "GET /api/laeufe": async () => ({ laeufe: await laeufe(), naechsterLauf: naechsterLauf() }),
-  "GET /api/pruefung": async () => ({
-    pruefung: fs.existsSync(PRUEFUNG) ? JSON.parse(fs.readFileSync(PRUEFUNG, "utf8")) : null,
-  }),
-  "POST /api/pruefen": async () => ({ pruefung: await pruefen() }),
-  "POST /api/schreiben": async () => (await seiteSchreiben(), { ok: true }),
-  "POST /api/themen": async (req) => ({ ...(await themenSpeichern((await koerperLesen(req)).themen)), leistungen: await leistungen() }),
+/* Adresse → [nötige Rolle, Arbeit] */
+const ROUTEN = {
+  "GET /api/info": ["ansicht", (_, ich) => ({ ...ich, modus: MODUS })],
+  "GET /api/seiten": ["ansicht", async () => ({ seiten: await seiten() })],
+  "GET /api/laeufe": ["ansicht", async () => ({ laeufe: await laeufe(), naechsterLauf: naechsterLauf() })],
+  "GET /api/pruefung": ["ansicht", () => ({ pruefung: fs.existsSync(PRUEFUNG) ? JSON.parse(fs.readFileSync(PRUEFUNG, "utf8")) : null })],
+  "POST /api/pruefen": ["redaktion", async () => ({ pruefung: await pruefen() })],
+};
+const DATEIEN = {
+  "/": ["index.html", "text/html; charset=utf-8"],
+  "/app.js": ["app.js", "text/javascript; charset=utf-8"],
+  "/stil.css": ["stil.css", "text/css; charset=utf-8"],
 };
 
-const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host}`);
-  try {
-    if (req.method === "POST" && NUR_LESEN)
-      return antworten(res, 403, { fehler: "Nur Ansicht. Ändern geht im SEO Center auf dem Mac." });
-    if (req.method === "POST") {
-      /* Nur Anfragen von dieser Seite selbst, nicht von fremden Websites im Browser */
-      const herkunft = req.headers.origin;
-      if (req.headers["x-seo-center"] !== "1" || (herkunft && !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(herkunft)))
-        return antworten(res, 403, { fehler: "Nicht erlaubt." });
-    }
-    const lauf = url.pathname.match(/^\/api\/lauf\/(\d+)$/);
-    if (req.method === "GET" && lauf) return antworten(res, 200, await laufBericht(lauf[1]));
-    const route = routen[`${req.method} ${url.pathname}`];
-    if (route) return antworten(res, 200, await route(req));
-    if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
-      res.writeHead(200, {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "no-store",
-        "X-Robots-Tag": "noindex",
-      });
-      return res.end(fs.readFileSync(path.join(HIER, "index.html")));
-    }
-    antworten(res, 404, { fehler: "Nicht gefunden." });
-  } catch (e) {
-    console.error(e);
-    antworten(res, 500, { fehler: String(e.stderr || e.message || e).trim().slice(0, 600) });
-  }
-});
+export async function seoCenter({ k } = {}) {
+  const si = intelligence(k ?? (await kontext()), { zeitplanAktiv: process.env.SEO_ZEITPLAN === "1" });
+  return http.createServer(async (req, res) => {
+    const { pathname } = new URL(req.url, "http://seo-center");
+    try {
+      /* Erst wer, dann was: Ohne gültige Anmeldung gibt es auch keine Auskunft, welche Adressen existieren */
+      const ich = wer(req);
+      if (!ich) return antworten(res, 401, { fehler: "Nicht angemeldet." });
+      if (!["GET", "HEAD", "POST"].includes(req.method)) return antworten(res, 405, { fehler: "Nicht erlaubt." });
+      if (req.method === "POST" && !eigeneSeite(req)) return antworten(res, 403, { fehler: "Nicht erlaubt." });
 
-server.listen(PORT, "127.0.0.1", () =>
-  console.log(`SEO Center läuft: http://127.0.0.1:${PORT}${NUR_LESEN ? " (nur Ansicht)" : ""}`)
-);
+      const datei = DATEIEN[pathname];
+      if (datei && req.method !== "POST") {
+        res.writeHead(200, { ...KOPF, "Content-Type": datei[1] });
+        return res.end(fs.readFileSync(path.join(HIER, datei[0])));
+      }
+      const bericht = pathname.match(/^\/api\/lauf\/(\d+)$/);
+      const fest = ROUTEN[`${req.method} ${pathname}`];
+      const route = fest ? { rolle: fest[0], tun: fest[1] } : bericht && req.method === "GET" ? { rolle: "ansicht", tun: () => laufBericht(bericht[1]) } : si.finden(req.method, pathname);
+      if (!route) return antworten(res, 404, { fehler: "Nicht gefunden." });
+      if (RANG[ich.rolle] < RANG[route.rolle]) return antworten(res, 403, { fehler: ich.rolle === "ansicht" ? "Dieser Zugang darf nur ansehen." : "Dafür ist die Rolle „Freigabe“ nötig." });
+      antworten(res, 200, await route.tun(req.method === "POST" ? await koerperLesen(req) : {}, ich));
+    } catch (e) {
+      if (e instanceof Verboten) return antworten(res, 409, { fehler: e.message });
+      if (e instanceof SchonBelegt) return antworten(res, 409, { fehler: e.message });
+      if (e instanceof Ungueltig) return antworten(res, 400, { fehler: e.message });
+      console.error(e);
+      antworten(res, 500, { fehler: ohneGeheimnisse(e.stderr || e.message || e).slice(0, 400) });
+    }
+  });
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename)
+  (await seoCenter()).listen(PORT, "127.0.0.1", () => console.log(`SEO Center läuft: http://127.0.0.1:${PORT} (${MODUS})`));

@@ -1,11 +1,13 @@
 import type { ExampleId } from "./examples";
 import { IT_SERVICES } from "./it-services";
+import { OFFER_DETAILS, type OfferDetails } from "./offer-details";
 
 /**
- * Leistungen (fünf Schwerpunkte) und Lösungen (konkrete Lösungsarten).
+ * Leistungen (sechs Schwerpunkte) und Lösungen (konkrete Lösungsarten).
  * Eine Quelle für Navigation, Übersichten, Detailseiten und Sitemap.
  * Grundsatz für alle Texte: konkret beschreiben, was umgesetzt wird – keine
- * Erfolgsversprechen, keine erfundenen Referenzen.
+ * Erfolgsversprechen, keine erfundenen Referenzen. Einsatzbeispiele, Technik, Ablauf, Fragen und
+ * Suchbegriffe je Seite stehen in lib/offer-details.ts.
  */
 export type OfferKind = "leistung" | "loesung" | "it";
 
@@ -46,11 +48,11 @@ export const LEISTUNGEN: Offer[] = [
     slug: "ki-entwicklung",
     sticky: "Kann das nicht die KI machen??",
     name: "KI-Entwicklung",
-    short: "KI-Agenten, Assistenten und KI-Anwendungen, eingebunden in Ihre Abläufe.",
-    title: "KI-Entwicklung und KI-Agenten für Unternehmen",
-    metaTitle: "KI-Entwicklung & KI-Agenten für Unternehmen",
+    short: "KI-Beratung, eigene KI-Anwendungen und die Einbindung in Ihre Programme.",
+    title: "KI-Entwicklung für Unternehmen: von der Idee bis zum Betrieb",
+    metaTitle: "KI-Entwicklung, KI-Beratung und KI-Integration",
     metaDescription:
-      "QonteX entwickelt individuelle KI-Agenten, KI-Assistenten, Telefon-KI und Dokumentenverarbeitung, die mit Ihren bestehenden Systemen verbunden sind.",
+      "KI-Entwicklung für kleine und mittlere Unternehmen: Beratung, eigene KI-Anwendungen und die Anbindung an Ihre Programme. Deutschland und Österreich.",
     intro:
       "Wir entwickeln KI-Systeme, die in Ihre bestehenden Abläufe eingebunden sind. Sie lesen Anfragen und Dokumente, beantworten wiederkehrende Fragen, bereiten Entscheidungen vor und übergeben an Ihr Team, wo ein Mensch gefragt ist.",
     audience:
@@ -62,6 +64,7 @@ export const LEISTUNGEN: Offer[] = [
     ],
     scopeTitle: "Was wir entwickeln",
     scope: [
+      "KI-Beratung: welche Aufgabe sich eignet und welche nicht",
       "Individuelle KI-Agenten für klar umrissene Aufgaben",
       "KI-Assistenten und Chatbots für Website und WhatsApp",
       "Telefon-KI und Voice Agents für Anrufannahme und Terminwünsche",
@@ -89,7 +92,7 @@ export const LEISTUNGEN: Offer[] = [
         text: "Jeder Schritt wird protokolliert. Sie sehen, was die KI getan hat und auf welcher Grundlage.",
       },
     ],
-    related: ["/loesungen/ki-chatbots", "/loesungen/telefon-ki", "/leistungen/prozessautomatisierung"],
+    related: ["/loesungen/ki-agenten", "/loesungen/ki-chatbots", "/loesungen/telefon-ki", "/leistungen/prozessautomatisierung"],
     ctaText:
       "Erzählen Sie uns, welche Aufgabe eine KI in Ihrem Unternehmen übernehmen soll. Wir sagen Ihnen offen, ob und wie sich das sinnvoll umsetzen lässt.",
   },
@@ -246,7 +249,7 @@ export const LEISTUNGEN: Offer[] = [
     name: "SEO & Marketingautomatisierung",
     short: "SEO-Automatisierung, Lead-Management und Marketing-Workflows, die regelmäßig laufen.",
     title: "SEO, Marketingautomatisierung und digitale Kundengewinnung",
-    metaTitle: "SEO-Automatisierung & Marketingautomatisierung",
+    metaTitle: "SEO und Marketingautomatisierung für Unternehmen",
     metaDescription:
       "SEO-Agenten, Lead-Management, Marketing-Workflows und Conversion-Optimierung: QonteX automatisiert Marketing und SEO. Ohne Ranking-Versprechen.",
     intro:
@@ -290,21 +293,102 @@ export const LEISTUNGEN: Offer[] = [
     related: ["/loesungen/crm-automatisierung", "/leistungen/webentwicklung", "/leistungen/ki-entwicklung"],
     ctaText: "Lassen Sie uns ansehen, wo in Ihrem Marketing und Vertrieb heute Handarbeit steckt.",
   },
+  {
+    kind: "leistung",
+    slug: "digitalisierung",
+    sticky: "Wo fangen wir überhaupt an??",
+    name: "Digitalisierung",
+    short: "Beratung und Umsetzung für Betriebe, die noch viel auf Papier und in Excel machen.",
+    title: "Digitalisierung für kleine und mittlere Unternehmen",
+    metaTitle: "Digitalisierung für kleine Unternehmen: Beratung",
+    metaDescription:
+      "Digitalisierungsberatung für kleine und mittlere Unternehmen: Abläufe ansehen, sinnvolle Reihenfolge festlegen, Schritt für Schritt umsetzen.",
+    intro:
+      "Digitalisierung heißt für uns: weniger Papier, weniger Doppelarbeit, ein gemeinsamer Stand für alle. Wir sehen uns an, wie bei Ihnen gearbeitet wird, und sagen Ihnen, was sich zuerst lohnt und was warten kann.",
+    audience:
+      "Für Betriebe, die wissen, dass sich etwas ändern muss, aber nicht, womit sie anfangen sollen.",
+    problems: [
+      "Aufträge, Zeiten und Material stehen auf Zetteln, die abends jemand überträgt.",
+      "Es gibt mehrere Programme, aber keines weiß vom anderen.",
+      "Wichtige Abläufe kennt nur eine Person.",
+      "Angebote für neue Software sind da, aber niemand kann sie vergleichen.",
+    ],
+    scopeTitle: "Was wir für Sie tun",
+    scope: [
+      "Bestandsaufnahme Ihrer Abläufe und Programme",
+      "Liste der Möglichkeiten mit Nutzen, Aufwand und Reihenfolge",
+      "Auswahl passender Software, wo ein fertiges Programm reicht",
+      "Ablösung von Papierformularen und Excel-Listen",
+      "Verbindung vorhandener Programme",
+      "Umsetzung eigener Anwendungen, wo nichts Fertiges passt",
+      "Einweisung Ihres Teams und Begleitung nach dem Start",
+    ],
+    example: "einsatzbericht",
+    benefits: [
+      { title: "Klare Reihenfolge", text: "Sie wissen, was als Nächstes dran ist und warum." },
+      { title: "Kein Großprojekt", text: "Ein Ablauf nach dem anderen, während der Betrieb weiterläuft." },
+      { title: "Beratung und Umsetzung", text: "Wer den Plan macht, setzt ihn auch um und merkt, ob er taugt." },
+    ],
+    related: ["/leistungen/prozessautomatisierung", "/loesungen/business-tools", "/leistungen/softwareentwicklung"],
+    ctaText: "Beschreiben Sie, wie ein Auftrag bei Ihnen heute durch den Betrieb läuft. Wir sagen Ihnen, wo wir anfangen würden.",
+  },
 ];
 
 export const LOESUNGEN: Offer[] = [
   {
     kind: "loesung",
+    slug: "ki-agenten",
+    sticky: "Wer beantwortet die 40 Mails??",
+    name: "KI-Agenten",
+    short: "Programme, die Anfragen verstehen und Aufgaben selbst erledigen, mit klaren Grenzen.",
+    title: "Individuelle KI-Agenten für Ihr Unternehmen",
+    metaTitle: "KI-Agenten entwickeln lassen für Ihr Unternehmen",
+    metaDescription:
+      "KI-Agenten, die Anfragen beantworten, Termine eintragen und Ihr CRM aktuell halten. Individuell entwickelt, mit festen Grenzen und Übergabe an Ihr Team.",
+    intro:
+      "Ein KI-Agent ist ein Programm, das frei formulierte Anfragen versteht und daraufhin handelt: nachsehen, eintragen, antworten, weitergeben. Wir entwickeln Agenten für eine klar umrissene Aufgabe in Ihrem Betrieb und verbinden sie mit Ihren Programmen.",
+    audience:
+      "Für Unternehmen, in denen täglich ähnliche Anfragen ankommen, die jemand lesen, nachschlagen und beantworten muss.",
+    problems: [
+      "Das Postfach ist morgens voll, und die Hälfte sind dieselben Fragen.",
+      "Für eine Antwort muss jemand in drei Programmen nachsehen.",
+      "Nach jedem Telefonat bleibt die Notiz liegen, statt ins System zu kommen.",
+    ],
+    scopeTitle: "Was dazugehört",
+    scope: [
+      "Auswahl der Aufgabe, mit der sich der Anfang lohnt",
+      "Regeln, was der Agent darf und wann er übergibt",
+      "Anbindung an E-Mail, Kalender, CRM, Shop oder Branchensoftware",
+      "Wissensbasis aus Ihren eigenen Unterlagen",
+      "Testphase, in der Ihr Team jeden Vorschlag freigibt",
+      "Protokoll aller Schritte und Begrenzung der laufenden Kosten",
+      "Betrieb, Überwachung und Verbesserung",
+    ],
+    note: {
+      title: "Ein Mensch bleibt zuständig",
+      text: "Reklamationen, Preise im Einzelfall und alles mit rechtlichen Folgen entscheidet Ihr Team. Der Agent bereitet vor und gibt sich gegenüber Kunden als KI zu erkennen.",
+    },
+    example: "geschaeftsprozesse",
+    benefits: [
+      { title: "Erledigt statt beantwortet", text: "Der Termin steht im Kalender, die Anfrage im System, nicht nur im Chat." },
+      { title: "Arbeitet mit Ihren Programmen", text: "Kein weiteres Fenster, das jemand im Blick behalten muss." },
+      { title: "Sie behalten die Regeln", text: "Was der Agent selbst erledigt, erweitern Sie erst, wenn er sich bewährt hat." },
+    ],
+    related: ["/loesungen/whatsapp-automatisierung", "/loesungen/ki-chatbots", "/leistungen/ki-entwicklung", "/loesungen/crm-automatisierung"],
+    ctaText: "Nennen Sie uns eine Aufgabe, die jeden Tag gleich abläuft. Wir sagen Ihnen, ob ein Agent sie übernehmen kann.",
+  },
+  {
+    kind: "loesung",
     slug: "ki-chatbots",
     sticky: "Öffnungszeiten?? Heute zum 5. Mal",
     name: "KI-Chatbots",
-    short: "Assistenten für Website und WhatsApp, die Fragen beantworten und Anliegen übergeben.",
-    title: "KI-Chatbots für Website und WhatsApp",
-    metaTitle: "KI-Chatbot für Website & WhatsApp entwickeln lassen",
+    short: "Assistent auf Ihrer Website, der Fragen beantwortet und Anliegen vollständig übergibt.",
+    title: "KI-Chatbot für Ihre Website und Ihren Kundenservice",
+    metaTitle: "KI-Chatbot für Unternehmen entwickeln lassen",
     metaDescription:
-      "KI-Chatbots für Website und WhatsApp, die auf Basis Ihrer Informationen antworten, Anliegen erfassen und komplexe Fälle an Ihr Team übergeben.",
+      "Ein KI-Chatbot für Website und Kundenservice, der aus Ihren Inhalten antwortet, Anliegen vollständig aufnimmt und schwierige Fälle ans Team übergibt.",
     intro:
-      "Ein KI-Chatbot beantwortet wiederkehrende Fragen auf Ihrer Website oder per WhatsApp, rund um die Uhr und auf Basis Ihrer eigenen Informationen. Was er nicht klären kann, übergibt er mit allen Angaben an Ihr Team.",
+      "Ein KI-Chatbot beantwortet wiederkehrende Fragen direkt auf Ihrer Website, rund um die Uhr und auf Basis Ihrer eigenen Informationen. Was er nicht klären kann, übergibt er mit allen Angaben an Ihr Team.",
     audience: "Für Unternehmen, die viele ähnliche Kundenfragen per Telefon, E-Mail oder Chat erhalten.",
     problems: [
       "Dieselben Fragen zu Preisen, Abläufen oder Lieferzeiten kosten täglich Zeit.",
@@ -314,7 +398,7 @@ export const LOESUNGEN: Offer[] = [
     scopeTitle: "Was dazugehört",
     scope: [
       "Chatbot für Ihre Website",
-      "WhatsApp-Assistent über die WhatsApp-Business-Plattform",
+      "Auf Wunsch derselbe Assistent in WhatsApp und Instagram",
       "Wissensbasis aus Ihren Inhalten, z. B. Leistungen, Preise und häufige Fragen",
       "Erfassung von Anliegen mit allen nötigen Angaben",
       "Übergabe an Mitarbeiter per E-Mail, CRM oder Ticketsystem",
@@ -331,21 +415,63 @@ export const LOESUNGEN: Offer[] = [
       { title: "Vollständige Anliegen", text: "Der Chatbot fragt fehlende Angaben nach, bevor er übergibt." },
       { title: "Klare Übergabe", text: "Was der Chatbot nicht sicher beantworten kann, geht an einen Menschen." },
     ],
-    related: ["/leistungen/ki-entwicklung", "/loesungen/telefon-ki", "/loesungen/crm-automatisierung"],
+    related: ["/loesungen/whatsapp-automatisierung", "/loesungen/ki-agenten", "/loesungen/telefon-ki"],
     ctaText: "Bringen Sie zum Gespräch die zehn Fragen mit, die Ihr Team am häufigsten beantwortet. Wir zeigen Ihnen, wie ein Chatbot damit umgehen würde.",
+  },
+  {
+    kind: "loesung",
+    slug: "whatsapp-automatisierung",
+    sticky: "37 ungelesene Chats!!",
+    name: "WhatsApp-Automatisierung",
+    short: "Termine, Anfragen und Auskünfte per WhatsApp, mit Übergabe an Ihr Team.",
+    title: "WhatsApp-Automatisierung für Ihren Betrieb",
+    metaTitle: "WhatsApp-Automatisierung und WhatsApp-Chatbot",
+    metaDescription:
+      "WhatsApp-Automatisierung für Betriebe: Ein KI-Assistent beantwortet Fragen, nimmt Anfragen mit Fotos auf, bucht Termine und übergibt an Ihr Team.",
+    intro:
+      "Viele Kunden schreiben lieber, als anzurufen. Ein WhatsApp-Assistent beantwortet ihre Fragen, nimmt Anfragen mit allen Angaben auf und trägt Termine ein. Ihr Team liest mit und übernimmt, sobald es persönlich wird.",
+    audience:
+      "Für Betriebe, bei denen WhatsApp längst ein Hauptkanal ist, aber an einem einzigen Handy hängt.",
+    problems: [
+      "Nachrichten liegen auf dem Handy des Chefs, und niemand sonst sieht sie.",
+      "Kunden schreiben abends und warten bis zum nächsten Tag.",
+      "Termine werden im Chat abgesprochen und danach vergessen einzutragen.",
+    ],
+    scopeTitle: "Was dazugehört",
+    scope: [
+      "Einrichtung der WhatsApp-Business-Plattform mit Ihrer Nummer",
+      "Assistent, der frei formulierte Nachrichten versteht",
+      "Anbindung an Kalender, Shop oder CRM",
+      "Gemeinsamer Posteingang für Ihr Team",
+      "Vorlagen für Bestätigungen und Erinnerungen",
+      "Einwilligung und Abmeldung nach den Regeln von WhatsApp",
+      "Auswertung: was gefragt wird und wo ein Mensch helfen musste",
+    ],
+    note: {
+      title: "Baukasten oder einrichten lassen?",
+      text: "Für feste Antworten auf wenige Fragen reicht die WhatsApp-Business-App oder ein Baukasten. Individuell wird es sinnvoll, wenn der Assistent in Ihre Systeme schauen, Termine buchen oder frei formulierte Fragen verstehen soll.",
+    },
+    example: "kundenservice",
+    benefits: [
+      { title: "Antwort auch am Abend", text: "Einfache Fragen sind geklärt, bevor der Laden wieder öffnet." },
+      { title: "Alle sehen denselben Stand", text: "Der Chat gehört dem Betrieb, nicht einem einzelnen Handy." },
+      { title: "Vollständige Angaben", text: "Name, Anliegen, Foto und Wunschtermin sind da, wenn Ihr Team übernimmt." },
+    ],
+    related: ["/loesungen/termin-buchungssysteme", "/loesungen/ki-agenten", "/loesungen/telefon-ki"],
+    ctaText: "Erzählen Sie uns, was Kunden Ihnen heute per WhatsApp schreiben. Wir zeigen Ihnen, was davon ein Assistent übernehmen kann.",
   },
   {
     kind: "loesung",
     slug: "telefon-ki",
     sticky: "Anruf verpasst, 21:40 Uhr",
-    name: "Telefon-KI",
+    name: "KI-Telefonassistent",
     short: "Voice Agents, die Anrufe annehmen, Anliegen aufnehmen und Termine vereinbaren.",
-    title: "Telefon-KI: Anrufe annehmen, auch wenn niemand frei ist",
-    metaTitle: "Telefon-KI & Voice Agents für Unternehmen",
+    title: "KI-Telefonassistent: Anrufe annehmen, auch wenn niemand frei ist",
+    metaTitle: "KI-Telefonassistent für Unternehmen und Betriebe",
     metaDescription:
-      "Telefon-KI von QonteX: Voice Agents nehmen Anrufe an, beantworten Standardfragen, erfassen Anliegen und vereinbaren Termine, mit Übergabe an Ihr Team.",
+      "Ein KI-Telefonassistent nimmt Anrufe an, beantwortet Standardfragen, erfasst Anliegen und vereinbart Termine, mit Übergabe an Ihr Team.",
     intro:
-      "Eine Telefon-KI nimmt Anrufe an, wenn Ihr Team im Gespräch, im Termin oder unterwegs ist. Sie beantwortet Standardfragen, nimmt Anliegen strukturiert auf und trägt Termine direkt in Ihren Kalender ein.",
+      "Ein KI-Telefonassistent, kurz Telefon-KI, nimmt Anrufe an, wenn Ihr Team im Gespräch, im Termin oder unterwegs ist. Er beantwortet Standardfragen, nimmt Anliegen strukturiert auf und trägt Termine direkt in Ihren Kalender ein.",
     audience:
       "Für Betriebe, bei denen das Telefon oft klingelt, während niemand rangehen kann: Praxen, Werkstätten, Handwerks- und Dienstleistungsbetriebe.",
     problems: [
@@ -373,7 +499,7 @@ export const LOESUNGEN: Offer[] = [
       { title: "Strukturierte Notizen", text: "Sie erhalten Name, Rückrufnummer und Anliegen in einheitlicher Form." },
       { title: "Ruhigeres Arbeiten", text: "Ihr Team wird seltener aus der laufenden Arbeit gerissen." },
     ],
-    related: ["/loesungen/termin-buchungssysteme", "/loesungen/ki-chatbots", "/leistungen/ki-entwicklung"],
+    related: ["/loesungen/termin-buchungssysteme", "/loesungen/whatsapp-automatisierung", "/loesungen/ki-agenten"],
     ctaText: "Erzählen Sie uns, welche Anrufe bei Ihnen am häufigsten eingehen. Wir zeigen Ihnen, wie eine Telefon-KI damit umgeht.",
   },
   {
@@ -511,6 +637,9 @@ export const IT_OFFERS: Offer[] = IT_SERVICES.map((s) => ({
   ctaText: s.ctaText,
 }));
 
+/** Vertiefung zur Seite (Einsatzbeispiele, Technik, Ablauf, Fragen, Suchbegriffe) */
+export const offerDetails = (o: Pick<Offer, "kind" | "slug">): OfferDetails | undefined => OFFER_DETAILS[offerHref(o)];
+
 /** Erster Satz eines Textes (für kurze Verweise, ohne die Menütexte zu wiederholen) */
 export const firstSentence = (s: string) => s.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s;
 
@@ -535,6 +664,6 @@ export const LEGACY_LEISTUNGEN: Record<string, string> = {
   "online-marketing": "/leistungen/seo-marketingautomatisierung/",
   "social-media": "/leistungen/seo-marketingautomatisierung/",
   "crm-vertrieb": "/loesungen/crm-automatisierung/",
-  "ki-agenten": "/loesungen/ki-chatbots/",
+  "ki-agenten": "/loesungen/ki-agenten/",
   dashboards: "/loesungen/business-tools/",
 };

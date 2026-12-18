@@ -20,6 +20,22 @@ export type Frage = { frage: string; antwort: string };
    heute auf einem Zettel, und so steht es danach als erledigte Zeile im System. */
 export type Zettel = { hand: string; zeile: string; stand: string };
 
+/* Beleg für eine Aussage, die nicht von QonteX selbst stammt. Nur https, mit Abrufdatum. */
+export type Quelle = { titel: string; herausgeber: string; url: string; abgerufen: string };
+
+/* Bereiche des Ratgebers. Der Schlüssel ist zugleich die Adresse: /ratgeber/<schluessel>/ */
+export const KATEGORIEN = {
+  "kuenstliche-intelligenz": "Künstliche Intelligenz",
+  automatisierung: "Automatisierung",
+  digitalisierung: "Digitalisierung",
+  webentwicklung: "Websites",
+  seo: "Google und KI-Suche",
+  marketing: "Marketing und Vertrieb",
+  softwareentwicklung: "Software",
+} as const;
+export type Kategorie = keyof typeof KATEGORIEN;
+export const istKategorie = (k: unknown): k is Kategorie => typeof k === "string" && Object.hasOwn(KATEGORIEN, k);
+
 export type Seite = {
   /* Adresse: art „landingpage“ → /<slug>/, art „ratgeber“ → /ratgeber/<slug>/ */
   slug: string;
@@ -36,12 +52,21 @@ export type Seite = {
   beschreibung: string;
   /* Ein, zwei Sätze unter der Überschrift */
   einleitung: string;
+  /* Nur Ratgeber, dort Pflicht: Bereich und die direkte Antwort auf die Suchfrage in zwei, drei Sätzen */
+  kategorie?: Kategorie;
+  antwort?: string;
   zettel: Zettel;
   abschnitte: Abschnitt[];
+  /* Optionale Liste zum Abhaken am Ende des Textes */
+  checkliste?: { titel: string; punkte: string[] };
+  /* Belege für Aussagen von außen. Pflicht, sobald der Text auf eine Stelle oder Regel verweist. */
+  quellen?: Quelle[];
   fragen: Frage[];
   /* Pfad der passenden Leistung oder Lösung aus lib/offers.ts, z. B. "/loesungen/ki-chatbots".
      Die Seite verlinkt dorthin, und die Leistungsseite verlinkt zurück. */
   angebot?: string;
+  /* Branche aus lib/branchen.ts (slug). Die Branchenseite verlinkt dann auf diese Seite. */
+  branche?: string;
   /* Slugs anderer Seiten des Piloten, die unten verlinkt werden */
   verwandt: string[];
   /* JJJJ-MM-TT */
@@ -62,7 +87,9 @@ export function alleTexte(s: Seite) {
     s.beschreibung,
     s.kurz,
     s.einleitung,
+    ...(s.antwort ? [s.antwort] : []),
     ...s.abschnitte.flatMap((a) => [a.ueberschrift, ...a.absaetze, ...(a.punkte ?? [])]),
+    ...(s.checkliste ? [s.checkliste.titel, ...s.checkliste.punkte] : []),
     ...s.fragen.flatMap((f) => [f.frage, f.antwort]),
   ];
 }
@@ -182,10 +209,33 @@ export function pruefeSeite(s: Seite, k: Pruefkontext): string[] {
   if (k.andere.some((a) => a.beschreibung === s.beschreibung)) f.push("Beschreibung gibt es schon.");
   if (k.andere.some((a) => a.kurz === s.kurz)) f.push("Kurzname gibt es schon.");
 
+  if (s.art === "ratgeber") {
+    if (!istKategorie(s.kategorie)) f.push(`Ratgeber braucht eine Kategorie (${Object.keys(KATEGORIEN).join(", ")}).`);
+    laenge(f, "Kurzantwort", s.antwort, 120, 480);
+    if (istKategorie(s.slug)) f.push(`Die Adresse /ratgeber/${s.slug}/ gehört zum gleichnamigen Bereich.`);
+  }
+  if (s.checkliste) {
+    laenge(f, "Titel der Checkliste", s.checkliste.titel, 8, 70);
+    if (!Array.isArray(s.checkliste.punkte) || s.checkliste.punkte.length < 3 || s.checkliste.punkte.length > 10)
+      f.push("Eine Checkliste braucht 3 bis 10 Punkte.");
+  }
+  for (const q of s.quellen ?? []) {
+    if (!q.titel?.trim() || !q.herausgeber?.trim()) f.push("Eine Quelle braucht Titel und Herausgeber.");
+    if (!/^https:\/\/[^\s<>"{}]+$/.test(q.url ?? "")) f.push(`Quelle „${anfang(q.titel ?? "")}“ braucht eine Adresse mit https.`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(q.abgerufen ?? "")) f.push(`Quelle „${anfang(q.titel ?? "")}“ braucht ein Abrufdatum (JJJJ-MM-TT).`);
+  }
   if (!Array.isArray(s.abschnitte) || s.abschnitte.length < 3 || s.abschnitte.length > 7)
     f.push("3 bis 7 Abschnitte nötig.");
   if (!Array.isArray(s.fragen) || s.fragen.length < 3 || s.fragen.length > 6) f.push("3 bis 6 Fragen nötig.");
-  if (f.length) return f;
+
+  /* Nur abbrechen, wenn sich der Text gar nicht lesen lässt. Sonst alle Mängel auf einmal melden. */
+  const lesbar =
+    Array.isArray(s.abschnitte) &&
+    s.abschnitte.every((a) => a && Array.isArray(a.absaetze)) &&
+    Array.isArray(s.fragen) &&
+    s.fragen.every((x) => x && typeof x === "object") &&
+    (!s.checkliste || Array.isArray(s.checkliste.punkte));
+  if (!lesbar) return [...f, "Feld „abschnitte“, „fragen“ oder „checkliste“ ist falsch aufgebaut."];
 
   for (const a of s.abschnitte) {
     if (!a.ueberschrift?.trim() || !Array.isArray(a.absaetze) || !a.absaetze.length)
@@ -195,7 +245,6 @@ export function pruefeSeite(s: Seite, k: Pruefkontext): string[] {
   if (new Set(s.abschnitte.map((a) => a.ueberschrift)).size !== s.abschnitte.length)
     f.push("Zwei Abschnitte haben dieselbe Überschrift.");
   if (new Set(s.fragen.map((x) => x.frage)).size !== s.fragen.length) f.push("Eine Frage steht doppelt.");
-  if (f.length) return f;
 
   const anzahl = woerter(s);
   if (anzahl < 380) f.push(`Nur ${anzahl} Wörter, mindestens 380.`);
@@ -206,6 +255,7 @@ export function pruefeSeite(s: Seite, k: Pruefkontext): string[] {
   for (const v of s.verwandt ?? []) if (!alleSlugs.has(v)) f.push(`Verwandte Seite „${v}“ gibt es nicht.`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s.veroeffentlicht)) f.push("Datum „veroeffentlicht“ muss JJJJ-MM-TT sein.");
   if (s.aktualisiert && !/^\d{4}-\d{2}-\d{2}$/.test(s.aktualisiert)) f.push("Datum „aktualisiert“ muss JJJJ-MM-TT sein.");
+  if (s.aktualisiert && s.aktualisiert < s.veroeffentlicht) f.push("„aktualisiert“ liegt vor „veroeffentlicht“.");
   if (!["redaktion", "autopilot"].includes(s.quelle)) f.push(`Quelle „${s.quelle}“ gibt es nicht.`);
 
   /* Inhalt: jede Textstelle einzeln */

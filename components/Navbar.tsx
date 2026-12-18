@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { merkeSeite } from "@/lib/herkunft";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, MessageCircle, Phone, X } from "lucide-react";
 import Wordmark from "./Wordmark";
@@ -134,6 +135,7 @@ function DesktopGroup({
 
 export default function Navbar() {
   const pathname = usePathname() || "/";
+  useEffect(() => merkeSeite(pathname), [pathname]);
   const [scrolled, setScrolled] = useState(false);
   /* Startseite: solange das Menü über dem dunklen Anfang liegt, steht es hell auf Dunkel */
   const [ueberDunkel, setUeberDunkel] = useState(true);

@@ -1,0 +1,95 @@
+{
+  "slug": "standardsoftware-oder-eigene-software",
+  "art": "ratgeber",
+  "suchbegriff": "Standardsoftware oder Individualsoftware",
+  "kurz": "Standard oder eigene Software",
+  "titel": "Standardsoftware oder eigene Software: So entscheiden Sie",
+  "seitentitel": "Standardsoftware oder Individualsoftware?",
+  "beschreibung": "Wann ein fertiges Programm genügt, wann sich eigene Software lohnt und warum oft eine Mischung am besten passt. Mit Entscheidungshilfe für Betriebe.",
+  "einleitung": "Die ehrliche Antwort lautet meistens: erst der Standard. Es gibt aber klare Zeichen dafür, dass er Ihnen im Weg steht.",
+  "kategorie": "softwareentwicklung",
+  "antwort": "Standardsoftware passt, wenn Ihr Ablauf dem vieler anderer Betriebe entspricht, etwa bei Buchhaltung oder Lohn. Eigene Software lohnt sich, wenn ein Ablauf Sie von anderen unterscheidet, täglich gebraucht wird und kein Programm ihn abbildet. Häufig ist die Mischung richtig: Standard behalten und nur die Lücke selbst bauen.",
+  "zettel": {
+    "hand": "Liste_final_NEU_3.xlsx, welche??",
+    "zeile": "Auftragsliste, 1 Stand",
+    "stand": "aktuell"
+  },
+  "angebot": "/leistungen/softwareentwicklung",
+  "abschnitte": [
+    {
+      "ueberschrift": "Beginnen Sie beim Standard",
+      "absaetze": [
+        "Für Buchhaltung, Lohn, E-Mail oder einen normalen Onlineshop gibt es ausgereifte Programme. Sie werden gepflegt, an neue Vorschriften angepasst und von vielen Menschen genutzt. Das selbst nachzubauen wäre teuer und kein Vorteil.",
+        "Eine eigene Buchhaltung würden wir deshalb nicht bauen, sondern auf fertige Lösungen verweisen."
+      ]
+    },
+    {
+      "ueberschrift": "Fünf Zeichen, dass der Standard nicht mehr passt",
+      "absaetze": [
+        "Ein einzelnes Zeichen ist normal. Treffen mehrere zu, lohnt sich ein genauerer Blick:"
+      ],
+      "punkte": [
+        "Neben dem Programm läuft eine Excel-Liste, ohne die nichts geht.",
+        "Dieselben Angaben werden in zwei oder drei Systeme getippt.",
+        "Sie zahlen für viele Funktionen und benutzen eine Handvoll.",
+        "Neue Leute brauchen Wochen, um die Umwege zu lernen.",
+        "Ihr Ablauf wurde dem Programm zuliebe schlechter."
+      ]
+    },
+    {
+      "ueberschrift": "Die dritte Möglichkeit: nur die Lücke bauen",
+      "absaetze": [
+        "Zwischen Kaufen und Selberbauen liegt der Weg, den wir oft empfehlen. Das vorhandene Programm bleibt, und daneben entsteht ein kleines Werkzeug für den einen Schritt, der fehlt. Über eine Schnittstelle tauschen beide ihre Daten aus.",
+        "Ein Beispiel aus unseren Projekten ist der Packplatz für einen Onlineshop: Der Shop nimmt die Bestellungen an, und eine eigene Anwendung am Packtisch prüft jeden Artikel gegen die Bestellung."
+      ]
+    },
+    {
+      "ueberschrift": "Was eigene Software wirklich verlangt",
+      "absaetze": [
+        "Eigene Software gehört Ihnen, aber sie braucht auch jemanden. Server, Sicherungen, Updates und kleine Anpassungen hören nach dem Start nicht auf. Planen Sie das von Anfang an ein.",
+        "Wichtig sind außerdem Absprachen, die man gern vergisst: Wer bekommt den Quelltext? Wo liegen die Daten? Kann ein anderer Entwickler weiterarbeiten? Gängige Technik und eine kurze Dokumentation machen Sie unabhängig."
+      ]
+    },
+    {
+      "ueberschrift": "So klein wie möglich starten",
+      "absaetze": [
+        "Der sicherste Weg zu guter Software ist eine erste Fassung, die genau eine Aufgabe erledigt und nach kurzer Zeit im Alltag benutzt wird. Danach wissen alle Beteiligten mehr als nach jedem Konzeptpapier.",
+        "Zum Beispiel beginnt eine Auftragsverwaltung mit der Liste und dem Status. Auswertungen, Rechte und Schnittstellen kommen dazu, sobald die Liste wirklich gepflegt wird."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Entscheidungshilfe in sechs Fragen",
+    "punkte": [
+      "Gibt es ein Programm, das den Ablauf im Kern abbildet?",
+      "Unterscheidet uns dieser Ablauf von anderen Betrieben?",
+      "Wird er täglich oder nur gelegentlich gebraucht?",
+      "Hat unser heutiges Programm eine Schnittstelle?",
+      "Wer betreut die Lösung nach dem Start?",
+      "Was wäre die kleinste Fassung, die schon hilft?"
+    ]
+  },
+  "fragen": [
+    {
+      "frage": "Ist eigene Software nur etwas für große Firmen?",
+      "antwort": "Nein. Gerade kleine Betriebe haben oft einen Ablauf, den kein Programm kennt. Der Umfang muss nur zur Größe passen."
+    },
+    {
+      "frage": "Können wir mit Excel weitermachen?",
+      "antwort": "Solange eine Person die Liste pflegt und nichts verloren geht, spricht nichts dagegen. Schwierig wird es mit mehreren Bearbeitern und mehreren Fassungen."
+    },
+    {
+      "frage": "Was passiert, wenn der Entwickler nicht mehr da ist?",
+      "antwort": "Dann zählt, ob Quelltext, Zugänge und Beschreibung bei Ihnen liegen. Bestehen Sie bei jedem Anbieter darauf, auch bei uns."
+    },
+    {
+      "frage": "Lohnt sich ein Baukasten ohne Programmieren?",
+      "antwort": "Für einfache Formulare und Listen ja. Bei vielen Sonderregeln, Rechten oder Datenmengen wird er oft mühsamer als eine richtige Anwendung."
+    }
+  ],
+  "verwandt": [
+    "welche-prozesse-automatisieren"
+  ],
+  "veroeffentlicht": "2026-12-18",
+  "quelle": "redaktion"
+}

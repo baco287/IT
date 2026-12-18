@@ -10,15 +10,30 @@ import FuerWen from "@/components/home/FuerWen";
 import Fragen from "@/components/home/Fragen";
 import Schluss from "@/components/home/Schluss";
 import Lauf from "@/components/home/Lauf";
+import Ratgeber from "@/components/home/Ratgeber";
+import { COMPANY } from "@/lib/company";
+import { SITE_TITLE } from "@/lib/seo";
 import "./start.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "QonteX – IT-Lösungen und KI-Automatisierung für Unternehmen" },
+  title: { absolute: SITE_TITLE },
   alternates: { canonical: "/" },
 };
 
 /* Browserleiste am Handy im Ton des dunklen Anfangs */
 export const viewport: Viewport = { themeColor: "#060b16" };
+
+/* Name der Website für Google (gehört laut Google nur auf die Startseite) */
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${COMPANY.url}/#website`,
+  name: COMPANY.brand,
+  alternateName: "qontex.de",
+  url: `${COMPANY.url}/`,
+  inLanguage: "de",
+  publisher: { "@id": `${COMPANY.url}/#organization` },
+};
 
 export default function Home() {
   return (
@@ -31,11 +46,13 @@ export default function Home() {
         <Ablauf />
         <WerDahinter />
         <FuerWen />
+        <Ratgeber />
         <Fragen />
         <Schluss />
       </main>
       <Footer />
       <Lauf />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
     </>
   );
 }

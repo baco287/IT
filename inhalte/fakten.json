@@ -1,10 +1,10 @@
 {
-  "_hinweis": "Faktenblatt für den SEO-Piloten. Zusammen mit lib/company.ts, lib/offers.ts und lib/faqs.ts ist das alles, was Claude über QonteX behaupten darf. Neue Referenz auf der Website? Dann auch hier eintragen. Was hier nicht steht, erfindet der Pilot nicht.",
+  "_hinweis": "Faktenblatt für den SEO-Agenten. Zusammen mit lib/company.ts, lib/offers.ts und lib/faqs.ts ist das alles, was Claude über QonteX behaupten darf. Neue Referenz auf der Website? Dann auch hier eintragen. Was hier nicht steht, darf der Agent nicht behaupten.",
   "ueber": [
     "QonteX ist eine IT-Agentur für KI-Agenten, Automatisierung, Websites und individuelle Software.",
     "In QonteX steckt die praktische Erfahrung von drei Unternehmern und über 100 Projekten (Angabe von Sezer Karakus, so auch im Markenfilm). Nur genau so verwenden, nicht ausschmücken.",
     "QonteX arbeitet für kleine und mittelständische Unternehmen aller Branchen. Projekte macht QonteX deutschlandweit und in Österreich (Angabe von Sezer Karakus, 18.12.2026). Schwerpunkt: Bremen und 150 km Umkreis (zum Beispiel Oldenburg, Bremerhaven, Hamburg, Hannover, Osnabrück). Gespräche finden telefonisch oder per Video statt, Vor-Ort-Einsätze gibt es im IT-Support.",
-    "Firmensitz ist Berlin. Die Regionalseite für Bremen und Umgebung ist /bremen/.",
+    "Firmensitz ist Berlin. Die Regionalseite für Bremen und Umgebung ist /bremen/, die Seite für Österreich ist /oesterreich/.",
     "Jeder Kunde hat feste Ansprechpartner, die seine Abläufe und Systeme kennen. Nie schreiben, dass eine einzelne Person alle Projekte betreut.",
     "Ablauf eines Projekts: unverbindliches Erstgespräch, kurze Analyse, Angebot mit festem Leistungsumfang, erst dann die Umsetzung.",
     "QonteX sagt offen, wenn sich eine Automatisierung nicht lohnt.",
@@ -58,7 +58,7 @@
     "Keine Zusagen zu Einsparungen, Umsatz, Antwortzeiten oder Google-Platzierungen.",
     "Außer dem Satz „Erfahrung von drei Unternehmern und über 100 Projekten“: keine Kundenzahlen, Projektzahlen, Erfahrungsjahre, Teamgröße, Auszeichnungen oder Zertifikate.",
     "Keine weiteren Kunden, Branchenprojekte oder Ergebnisse von Projekten als die Referenzen oben.",
-    "Bremen und Umgebung darf als Einsatzgebiet genannt werden, wo es dem Leser hilft. Kein Büro, keine Filiale und kein Team in Bremen oder anderswo behaupten. Keine Seiten für einzelne Städte oder Regionen: Für Bremen und Umgebung gibt es /bremen/ schon.",
-    "Keine Rechtsauskünfte, auch nicht zu Datenschutz oder KI-Verordnung. Bei rechtlichen Fragen nur allgemein darauf hinweisen, dass das vor dem Start geklärt wird."
+    "Bremen und Umgebung darf als Einsatzgebiet genannt werden, wo es dem Leser hilft. Kein Büro, keine Filiale und kein Team in Bremen, Österreich oder anderswo behaupten, und keine Kunden in Österreich. Keine Seiten für einzelne Städte oder Regionen: Für Bremen und Umgebung gibt es /bremen/, für Österreich /oesterreich/.",
+    "Keine Rechtsauskünfte, auch nicht zu Datenschutz oder KI-Verordnung. Eine Vorschrift darf nur genannt werden, wenn eine amtliche Quelle dabeisteht, und immer mit dem Hinweis, dass die Auslegung ein Anwalt oder Steuerberater klärt."
   ]
 }

@@ -12,7 +12,9 @@
     "akquise:pruefen": "node akquise/2-webseiten-pruefen.mjs",
     "akquise:anschreiben": "node akquise/3-anschreiben-erstellen.mjs",
     "aufnahmen": "node scripts/aufnahmen/finanz-cockpit.mjs && node scripts/aufnahmen/ki-chatbot.mjs && node scripts/aufnahmen/ki-farbberatung.mjs && node scripts/aufnahmen/packplatz.mjs",
-    "seo:schreiben": "node --no-warnings scripts/seo-pilot/schreiben.mjs",
+    "seo:agent": "node --no-warnings seo-intelligence/lauf.mjs",
+    "seo:center": "node --no-warnings seo-center/server.mjs",
+    "seo:test": "node --no-warnings --test 'seo-intelligence/tests/*.test.mjs'",
     "seo:pruefen": "node --no-warnings scripts/seo-pilot/pruefen.mjs",
     "seiten:pruefen": "node --no-warnings scripts/seiten-pruefen.mjs"
   },

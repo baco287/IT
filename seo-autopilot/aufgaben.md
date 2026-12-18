@@ -1,7 +1,7 @@
 # SEO-Autopilot mit dem Plugin Claude SEO
 
-Seit 10.12.2026. Ergänzt den SEO-Piloten bei GitHub (`docs/SEO-PILOT.md`), der neue Seiten schreibt:
-Der Autopilot hier läuft auf dem Mac als geplante Aufgabe der Claude-Desktop-App, prüft täglich
+Seit 10.12.2026. Ergänzt die SEO-Prüfung bei GitHub (`docs/SEO-PILOT.md`) und den SEO-Agenten, der
+neue Texte vorbereitet und nie ohne Freigabe veröffentlicht (`docs/seo-agent-setup.md`). Der Autopilot hier läuft auf dem Mac als geplante Aufgabe der Claude-Desktop-App, prüft täglich
 jede Seite, repariert Technisches und schlägt wöchentlich Textverbesserungen vor.
 
 - Plugin: https://github.com/AgriciDaniel/claude-seo (Befehle `/seo …`)

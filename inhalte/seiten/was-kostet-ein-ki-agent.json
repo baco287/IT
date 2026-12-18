@@ -1,0 +1,104 @@
+{
+  "slug": "was-kostet-ein-ki-agent",
+  "art": "ratgeber",
+  "suchbegriff": "KI-Agent Kosten",
+  "kurz": "Kosten eines KI-Agenten",
+  "titel": "Was kostet ein KI-Agent? Wovon der Aufwand abhängt",
+  "seitentitel": "KI-Agent Kosten: wovon sie abhängen",
+  "beschreibung": "Warum es für KI-Agenten keine Preisliste gibt, welche fünf Punkte den Aufwand bestimmen und welche laufenden Kosten Sie vor dem Auftrag kennen sollten.",
+  "einleitung": "Eine seriöse Zahl gibt es erst, wenn die Aufgabe klar ist. Was den Aufwand treibt, lässt sich aber vorher sagen. Damit können Sie Angebote besser vergleichen.",
+  "kategorie": "kuenstliche-intelligenz",
+  "antwort": "Die Kosten eines KI-Agenten bestehen aus der einmaligen Entwicklung und dem laufenden Betrieb. Den größten Ausschlag geben die Zahl der angebundenen Systeme, die Menge an Ausnahmen und der Anspruch an die Sicherheit. Laufend zahlen Sie für Sprachmodell, Server, Kanäle wie WhatsApp oder Telefon und die Pflege.",
+  "zettel": {
+    "hand": "Angebot KI?? 3 Anbieter, 3 Welten",
+    "zeile": "Angebote verglichen",
+    "stand": "erledigt"
+  },
+  "angebot": "/loesungen/ki-agenten",
+  "abschnitte": [
+    {
+      "ueberschrift": "Warum niemand am Telefon einen ehrlichen Preis nennen kann",
+      "absaetze": [
+        "Zwei Betriebe bestellen beide einen Agenten für Terminanfragen. Der eine hat einen Onlinekalender mit Schnittstelle und drei Leistungen. Der andere führt zwei Kalender von Hand, hat Sonderregeln für Stammkunden und vergibt Termine nur nach Rücksprache. Von außen dieselbe Aufgabe, im Aufwand ein Vielfaches.",
+        "Deshalb nennen auch wir auf der Website keine Beträge. Im Angebot steht ein fester Umfang mit einem Preis, vorher wäre jede Zahl geraten."
+      ]
+    },
+    {
+      "ueberschrift": "Fünf Punkte, die den Aufwand bestimmen",
+      "absaetze": [
+        "Wenn Sie diese Punkte vor dem Gespräch grob beantworten, wird jedes Angebot genauer:"
+      ],
+      "punkte": [
+        "Aufgabe: Gibt der Agent Auskunft, bereitet er vor oder löst er selbst etwas aus?",
+        "Anbindungen: Mit wie vielen Programmen muss er sprechen, und haben sie eine Schnittstelle?",
+        "Ausnahmen: Wie oft läuft es anders als im Normalfall?",
+        "Wissen: Liegen Preise, Leistungen und Abläufe geprüft vor, oder müssen sie erst aufgeschrieben werden?",
+        "Kontrolle: Welche Freigaben, Protokolle und Rechte sind nötig?"
+      ]
+    },
+    {
+      "ueberschrift": "Laufende Kosten gehören ins Angebot",
+      "absaetze": [
+        "Ein Agent kostet auch, nachdem er fertig ist. Sprachmodelle werden meist nach Verbrauch abgerechnet, also nach der Menge an gelesenem und geschriebenem Text. Dazu kommen der Server, Telefonie oder Nachrichten und jemand, der Updates einspielt und Antworten pflegt.",
+        "Bei WhatsApp hat sich 2026 etwas geändert: Seit dem 1. Oktober sind nach Angaben von Meta je Rufnummer und Monat 1.000 Antworten im Kundenfenster ohne Gebühr, danach wird jede zugestellte Nachricht berechnet. Wer viel über WhatsApp schreibt, sollte das einrechnen.",
+        "Verlangen Sie eine Obergrenze. Ein Agent lässt sich so bauen, dass er ab einem festgelegten Monatsverbrauch anhält und Bescheid gibt, statt weiterzulaufen."
+      ]
+    },
+    {
+      "ueberschrift": "So rechnen Sie, ob es sich lohnt",
+      "absaetze": [
+        "Nehmen Sie die Zeit, die Ihr Team heute mit der Aufgabe verbringt, und ziehen Sie ehrlich ab, was weiterhin ein Mensch erledigt. Aus den übrigen Stunden und Ihren Personalkosten ergibt sich ein Monatswert. Stellen Sie ihm die laufenden Kosten gegenüber. Was übrig bleibt, trägt die Entwicklung.",
+        "Rechnen Sie vorsichtig. Frei gewordene Zeit ist erst dann etwas wert, wenn Ihr Team sie auch für etwas anderes nutzt."
+      ]
+    },
+    {
+      "ueberschrift": "Woran Sie ein belastbares Angebot erkennen",
+      "absaetze": [
+        "Ein gutes Angebot beschreibt, was der Agent darf und was nicht, welche Systeme angebunden werden, wie getestet wird und wer danach zuständig ist. Es trennt Entwicklung und Betrieb und sagt, was bei Änderungen passiert.",
+        "Vorsicht bei Angeboten, die nur ein Werkzeug nennen. Die Lizenz ist selten der teure Teil. Aufwendig sind Abläufe, Ausnahmen und Tests."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Vor dem ersten Angebot bereitlegen",
+    "punkte": [
+      "Eine Aufgabe in zwei Sätzen beschreiben",
+      "Alle beteiligten Programme auflisten",
+      "Zehn echte Anfragen aus der letzten Woche sammeln",
+      "Die drei häufigsten Ausnahmen notieren",
+      "Festlegen, wer Entscheidungen trifft und testet"
+    ]
+  },
+  "quellen": [
+    {
+      "titel": "Preise auf der WhatsApp Business Platform",
+      "herausgeber": "Meta",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Warum stehen bei QonteX keine Preise?",
+      "antwort": "Weil derselbe Wunsch je nach Betrieb ganz unterschiedlich viel Arbeit macht. Nach einem unverbindlichen Gespräch und einer kurzen Analyse bekommen Sie ein Angebot mit festem Umfang."
+    },
+    {
+      "frage": "Kann man klein anfangen?",
+      "antwort": "Ja, und das empfehlen wir. Eine einzige Aufgabe mit einer Anbindung zeigt schnell, ob der Ansatz trägt. Erweitern geht später."
+    },
+    {
+      "frage": "Ist ein fertiger Baukasten günstiger?",
+      "antwort": "Am Anfang oft. Er passt gut, wenn Ihr Ablauf dem Standard entspricht. Müssen Ihre Leute danach doch alles abtippen, ist der Vorteil schnell weg."
+    },
+    {
+      "frage": "Was passiert, wenn das Sprachmodell teurer wird?",
+      "antwort": "Ein sauber gebauter Agent ist nicht an ein Modell gebunden. Es lässt sich austauschen, ohne die Anbindungen neu zu schreiben. Fragen Sie danach."
+    }
+  ],
+  "verwandt": [
+    "chatbot-oder-ki-agent",
+    "was-ist-ein-ki-agent"
+  ],
+  "veroeffentlicht": "2026-12-18",
+  "quelle": "redaktion"
+}

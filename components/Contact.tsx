@@ -6,10 +6,11 @@ import { Check, Loader2 } from "lucide-react";
 import { PHONE_DISPLAY } from "@/lib/company";
 import { btnPrimaryLg, container, textLink } from "./ui";
 import { sendForm } from "@/lib/form";
+import { gemerktesErgebnis, vorherigeSeite } from "@/lib/herkunft";
 
 /* Freiwillige Angabe – sieben grobe Richtungen statt Selbstdiagnose aus zehn Leistungen */
 const TOPICS = [
-  "KI-Agent, Chatbot oder Telefon-KI",
+  "KI-Agent, Chatbot oder Telefonassistent",
   "Abläufe automatisieren",
   "Website oder Webanwendung",
   "Individuelle Software",
@@ -33,6 +34,8 @@ export default function Contact({ aside }: { aside?: ReactNode }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const successRef = useRef<HTMLDivElement>(null);
+  /* Aus dem Rechner übernommenes Ergebnis (nur nach Klick dort), lässt sich vor dem Senden ändern */
+  const [vorlage] = useState(gemerktesErgebnis);
 
   // Nach dem Absenden den Fokus auf die Bestätigung setzen, damit sie vorgelesen wird
   useEffect(() => {
@@ -76,7 +79,9 @@ export default function Contact({ aside }: { aside?: ReactNode }) {
         "E-Mail": email,
         Telefon: String(data.get("telefon") || "—"),
         Thema: topic,
+        Budgetrahmen: String(data.get("budget") || "—"),
         Nachricht: String(data.get("nachricht") || "—"),
+        "Vorher angesehen": vorherigeSeite() || "—",
       });
       setStatus("success");
     } catch {
@@ -154,7 +159,13 @@ export default function Contact({ aside }: { aside?: ReactNode }) {
             <label htmlFor="c-msg" className={labelCls}>
               Nachricht
             </label>
-            <textarea id="c-msg" name="nachricht" rows={4} placeholder="Was möchten Sie umsetzen? Welche Programme nutzen Sie heute?" className={`${inputCls} resize-y`} />
+            <textarea id="c-msg" name="nachricht" rows={vorlage ? 9 : 4} defaultValue={vorlage} placeholder="Was möchten Sie umsetzen? Welche Programme nutzen Sie heute?" className={`${inputCls} resize-y`} />
+          </div>
+          <div className="mt-4">
+            <label htmlFor="c-budget" className={labelCls}>
+              Budgetrahmen <span className="font-normal text-muted">(freiwillig)</span>
+            </label>
+            <input id="c-budget" name="budget" type="text" autoComplete="off" placeholder="Falls Sie schon einen haben" className={inputCls} />
           </div>
           <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="absolute -left-[9999px] h-0 opacity-0" aria-hidden />
           <div className="mt-4">

@@ -1,5 +1,5 @@
 /**
- * IT-Betreuung und Infrastruktur, ergänzendes Angebot neben den fünf Schwerpunkten.
+ * IT-Betreuung und Infrastruktur, ergänzendes Angebot neben den sechs Schwerpunkten.
  * Die Seiten liegen weiter unter /leistungen/<slug>/ und sind auf /leistungen sowie
  * im Footer verlinkt, aber nicht im Hauptmenü.
  */

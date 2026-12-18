@@ -1,0 +1,103 @@
+{
+  "slug": "whatsapp-business-regeln",
+  "art": "ratgeber",
+  "suchbegriff": "WhatsApp Business Regeln",
+  "kurz": "Regeln für WhatsApp im Betrieb",
+  "titel": "WhatsApp im Betrieb automatisieren: Diese Regeln gelten",
+  "seitentitel": "WhatsApp Business: Regeln für Betriebe",
+  "beschreibung": "Einwilligung, 24-Stunden-Fenster, Vorlagen und Gebühren seit Oktober 2026: was bei automatischen WhatsApp-Nachrichten gilt, mit Verweis auf Meta.",
+  "einleitung": "WhatsApp ist für Kunden bequem und für Betriebe streng geregelt. Wer die vier wichtigsten Vorgaben kennt, plant von Anfang an richtig.",
+  "kategorie": "automatisierung",
+  "antwort": "Betriebe dürfen Kunden auf WhatsApp nur mit Einwilligung anschreiben. Schreibt der Kunde, ist 24 Stunden lang eine freie Antwort möglich, danach nur noch mit genehmigten Vorlagen. Automatische Antworten sind erlaubt, wenn ein klarer Weg zu einem Menschen besteht. Abgerechnet wird pro zugestellter Nachricht.",
+  "zettel": {
+    "hand": "WhatsApp von Kunde, 22:40, wer?",
+    "zeile": "Anfrage Kunde, 22:40",
+    "stand": "beantwortet"
+  },
+  "angebot": "/loesungen/whatsapp-automatisierung",
+  "abschnitte": [
+    {
+      "ueberschrift": "App oder Plattform: zwei verschiedene Dinge",
+      "absaetze": [
+        "Die WhatsApp Business App läuft auf dem Handy, dort tippt ein Mensch. Für Automatisierung und KI gibt es die WhatsApp Business Platform, eine Schnittstelle ohne eigene App. Damit können Programme Nachrichten empfangen, beantworten und in andere Systeme übertragen.",
+        "Die folgenden Regeln beziehen sich auf diese Plattform. Meta ändert sie regelmäßig, deshalb stehen unten die Quellen mit dem Tag, an dem wir sie gelesen haben."
+      ]
+    },
+    {
+      "ueberschrift": "Regel 1: Erst fragen, dann schreiben",
+      "absaetze": [
+        "Nach der Richtlinie von WhatsApp dürfen Unternehmen nur Menschen anschreiben, die ihre Nummer gegeben und den Nachrichten zugestimmt haben. Wie Sie die Zustimmung einholen, ist Ihre Sache, Sie müssen sie aber nachweisen können.",
+        "Praktisch bewährt sich ein eigenes Häkchen bei Buchung oder Anfrage, mit einem Satz dazu, worum es geht: Terminbestätigung, Erinnerung oder Angebote. Werbung braucht eine eigene Zustimmung."
+      ]
+    },
+    {
+      "ueberschrift": "Regel 2: Das Fenster von 24 Stunden",
+      "absaetze": [
+        "Sobald ein Kunde schreibt, öffnet sich ein Zeitfenster von 24 Stunden, in dem Sie frei antworten können. Jede weitere Nachricht des Kunden setzt die Uhr zurück.",
+        "Ist das Fenster zu, sind nur noch vorab genehmigte Vorlagen möglich, zum Beispiel für eine Terminerinnerung. Deshalb gehört jede Nachricht, die Sie von sich aus schicken möchten, schon vor dem Start auf eine Liste."
+      ]
+    },
+    {
+      "ueberschrift": "Regel 3: Immer ein Weg zum Menschen",
+      "absaetze": [
+        "Automatische Antworten sind im Fenster ausdrücklich erlaubt. Die Richtlinie verlangt dafür schnelle und klare Auswege, etwa die Übergabe im Chat, eine Telefonnummer, eine E-Mail-Adresse oder ein Formular.",
+        "Wir bauen Assistenten so, dass sie das Wort „Mitarbeiter“ immer verstehen und den ganzen Verlauf mitgeben. Niemand soll sein Anliegen zweimal schildern."
+      ]
+    },
+    {
+      "ueberschrift": "Regel 4: Abgerechnet wird pro Nachricht",
+      "absaetze": [
+        "Meta berechnet jede zugestellte Nachricht nach Kategorie und Zielland. Seit dem 1. Oktober 2026 fallen auch für Antworten im Kundenfenster Gebühren an, sobald eine Rufnummer mehr als 1.000 davon im Monat verschickt. Ohne hinterlegte Zahlungsart werden weitere Antworten dann nicht mehr zugestellt.",
+        "Für viele kleine Betriebe reicht die freie Menge. Trotzdem lohnt es sich, Antworten in einer Nachricht zu bündeln, statt fünf kurze hintereinander zu senden."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Vor dem Start mit WhatsApp",
+    "punkte": [
+      "Zustimmung der Kunden einholen und speichern",
+      "Liste aller Nachrichten, die Sie von sich aus schicken",
+      "Vorlagen formulieren und genehmigen lassen",
+      "Festlegen, wann und an wen übergeben wird",
+      "Zahlungsart hinterlegen und monatliche Grenze setzen"
+    ]
+  },
+  "quellen": [
+    {
+      "titel": "WhatsApp Business Messaging Policy, Stand 23. September 2026",
+      "herausgeber": "WhatsApp",
+      "url": "https://whatsappbusiness.com/policy/",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "titel": "Preise auf der WhatsApp Business Platform",
+      "herausgeber": "Meta",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Können wir unsere bisherige Nummer behalten?",
+      "antwort": "Oft ja. Je nach Einrichtung wird sie auf die Plattform umgezogen oder parallel zur App genutzt. Das prüfen wir vor dem Start, damit kein Chatverlauf überraschend weg ist."
+    },
+    {
+      "frage": "Dürfen wir unsere Kundenliste einfach anschreiben?",
+      "antwort": "Nein. Ohne Zustimmung zu WhatsApp-Nachrichten ist das nach den Regeln von Meta nicht erlaubt, und auch rechtlich heikel. Lassen Sie sich dazu beraten."
+    },
+    {
+      "frage": "Was passiert bei einem Verstoß?",
+      "antwort": "Meta kann Vorlagen ablehnen oder pausieren und Konten einschränken. Wer seine Nummer überall abgedruckt hat, sollte dieses Risiko nicht eingehen."
+    },
+    {
+      "frage": "Gilt das auch in Österreich?",
+      "antwort": "Die Vorgaben von Meta gelten überall. Die Gebühr je Nachricht richtet sich nach dem Land des Empfängers, und für den Datenschutz ist das Recht vor Ort zu prüfen."
+    }
+  ],
+  "verwandt": [
+    "whatsapp-ki-fuer-handwerker",
+    "chatbot-oder-ki-agent"
+  ],
+  "veroeffentlicht": "2026-12-18",
+  "quelle": "redaktion"
+}

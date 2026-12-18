@@ -32,25 +32,17 @@ const lib = (datei) => import(pathToFileURL(path.join(WURZEL, "lib", datei)).hre
 export const firma = await lib("company.ts");
 export const { FAQS } = await lib("faqs.ts");
 export const regeln = await lib("seiten-regeln.ts");
-const { LEISTUNGEN, LOESUNGEN, IT_OFFERS, offerHref } = await lib("offers.ts");
+const { LEISTUNGEN, LOESUNGEN, IT_OFFERS, offerDetails, offerHref } = await lib("offers.ts");
 
 export const lesen = (datei) => JSON.parse(fs.readFileSync(datei, "utf8"));
 export const schreiben = (datei, daten) => fs.writeFileSync(datei, `${JSON.stringify(daten, null, 2)}\n`);
 
-/* Leistungen und Lösungen der Website, mit Pfad */
-const shopify = await lib("shopify.ts");
-export const angebote = [
-  ...[...LEISTUNGEN, ...LOESUNGEN, ...IT_OFFERS].map((o) => ({ ...o, pfad: offerHref(o) })),
-  /* Eigene Seite /shopify-agentur/ (nicht in lib/offers.ts): Der Pilot kennt sie als festes Angebot,
-     kann Ratgeber an sie hängen und besetzt ihren Suchbegriff nicht doppelt (wie lib/seiten.ts). */
-  {
-    name: "Shopify Agentur",
-    metaTitle: shopify.SHOPIFY_META.titel,
-    short: shopify.SHOPIFY_META.beschreibung,
-    scope: shopify.SHOP_LEISTUNGEN.map((l) => l.titel),
-    pfad: shopify.SHOPIFY_PFAD,
-  },
-];
+/* Leistungen und Lösungen der Website, mit Pfad und den Suchen, für die die Seite gedacht ist */
+export const angebote = [...LEISTUNGEN, ...LOESUNGEN, ...IT_OFFERS].map((o) => ({
+  ...o,
+  pfad: offerHref(o),
+  suchbegriffe: offerDetails(o)?.suchbegriffe ?? [],
+}));
 
 /* Faktenblatt: Referenzen und alles, was nicht in lib/ steht */
 export const fakten = lesen(path.join(WURZEL, "inhalte", "fakten.json"));

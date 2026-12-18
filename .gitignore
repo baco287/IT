@@ -15,3 +15,16 @@ next-env.d.ts
 # SEO-Autopilot (Claude SEO): Berichte und Seitenliste entstehen bei jedem Lauf neu
 seo-autopilot/berichte/
 seo-autopilot/seiten.txt
+
+# Interne SEO-Unterlagen (Audit, Strategie, Keywords, Wettbewerb): Das Repo ist öffentlich,
+# diese Dateien bleiben deshalb nur auf dem Mac (wie STAND.md). Anleitung: docs/seo-agent-setup.md
+docs/seo-audit.md
+docs/seo-strategy.md
+docs/keyword-map.md
+docs/content-roadmap.md
+
+# Datenbank des SEO-Agenten (Entwürfe, Google-Zahlen, Protokolle), liegt sonst außerhalb des Repos
+seo-intelligence/daten/
+
+# Vorschaubilder für Sezer
+.vorschau/

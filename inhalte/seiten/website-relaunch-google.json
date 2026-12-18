@@ -1,0 +1,103 @@
+{
+  "slug": "website-relaunch-google",
+  "art": "ratgeber",
+  "suchbegriff": "Website Relaunch SEO",
+  "kurz": "Relaunch ohne Google-Verlust",
+  "titel": "Website-Relaunch: So bleiben Sie bei Google auffindbar",
+  "seitentitel": "Website-Relaunch ohne Verlust bei Google",
+  "beschreibung": "Adressen, Weiterleitungen, Inhalte, Sitemap: woran Relaunches bei Google scheitern und wie Sie Besucher behalten. Mit Checkliste und Quelle von Google.",
+  "einleitung": "Die neue Seite ist schön, und plötzlich ruft niemand mehr an. Meist liegt das an ein paar vergessenen Handgriffen rund um die alten Adressen.",
+  "kategorie": "webentwicklung",
+  "antwort": "Bei einem Relaunch gehen Besucher verloren, wenn alte Adressen ins Leere laufen oder gut gefundene Inhalte verschwinden. Schreiben Sie vorher alle Adressen auf, leiten Sie jede geänderte dauerhaft auf die passende neue um und behalten Sie starke Texte. Schwankungen in den ersten Wochen sind normal.",
+  "zettel": {
+    "hand": "Alte Seite löschen?? Moment!",
+    "zeile": "Alte Adressen",
+    "stand": "umgeleitet"
+  },
+  "angebot": "/leistungen/webentwicklung",
+  "abschnitte": [
+    {
+      "ueberschrift": "Erst aufschreiben, dann abreißen",
+      "absaetze": [
+        "Vor dem ersten Entwurf gehört eine Liste aller Seiten auf den Tisch, die es heute gibt. Dazu notieren Sie, welche davon Besucher über Google bringen. Die Google Search Console zeigt das, sofern die Website dort angemeldet ist.",
+        "Häufig überrascht das Ergebnis. Gefunden wird nicht die aufwendige Startseite, sondern eine unscheinbare Unterseite zu einer bestimmten Leistung. Genau die fehlt dann im neuen Entwurf."
+      ]
+    },
+    {
+      "ueberschrift": "Adressen behalten, wo es geht",
+      "absaetze": [
+        "Die einfachste Weiterleitung ist die, die niemand braucht. Kann eine Seite ihre Adresse behalten, lassen Sie sie so, auch wenn sie nicht mehr ganz zum neuen Menü passt.",
+        "Ändert sich eine Adresse, braucht sie eine dauerhafte Weiterleitung auf die inhaltlich passende neue Seite. Alles auf die Startseite zu schicken hilft weder Besuchern noch Google. Google empfiehlt, solche Weiterleitungen so lange wie möglich bestehen zu lassen, in der Regel mindestens ein Jahr."
+      ]
+    },
+    {
+      "ueberschrift": "Inhalte kürzen, aber nicht die falschen",
+      "absaetze": [
+        "Ein Relaunch ist ein guter Anlass zum Aufräumen. Veraltete Aktionen und leere Seiten können weg. Vorsicht ist bei Texten geboten, die Fragen Ihrer Kunden beantworten. Werden sie zu drei schicken Sätzen zusammengestrichen, fehlt Google der Anlass, die Seite zu zeigen.",
+        "Besser ist es, den Text zu überarbeiten: klarer aufgebaut, aktuell, mit echten Bildern aus dem Betrieb."
+      ]
+    },
+    {
+      "ueberschrift": "Der Tag des Umzugs",
+      "absaetze": [
+        "Am Umzugstag entscheidet Sorgfalt. Diese Punkte gehören geprüft, bevor jemand das Ergebnis feiert:"
+      ],
+      "punkte": [
+        "Die Sperre für Suchmaschinen aus der Testphase ist entfernt.",
+        "Jede alte Adresse führt mit einem einzigen Sprung zum Ziel.",
+        "Die neue Sitemap ist in der Search Console eingereicht.",
+        "Formulare kommen an, Telefonnummern lassen sich antippen.",
+        "Titel und Beschreibungen sind für jede Seite gesetzt."
+      ]
+    },
+    {
+      "ueberschrift": "Danach: Geduld und ein wacher Blick",
+      "absaetze": [
+        "Nach jeder größeren Änderung können die Platzierungen schwanken, während Google die Seiten neu besucht. Für kleine und mittlere Websites nennt Google einige Wochen, bis die meisten Seiten umgezogen sind.",
+        "Schauen Sie in dieser Zeit einmal pro Woche in die Search Console. Tauchen dort viele nicht gefundene Adressen auf, fehlt eine Weiterleitung. Das lässt sich an einem Nachmittag beheben, wenn es jemand bemerkt."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Relaunch-Checkliste",
+    "punkte": [
+      "Liste aller bisherigen Adressen erstellt",
+      "Seiten mit Besuchern von Google markiert",
+      "Zu jeder geänderten Adresse ein Ziel festgelegt",
+      "Vollständige Sicherung der alten Website angelegt",
+      "Testfassung vor Suchmaschinen geschützt, Sperre am Umzugstag entfernt",
+      "Vier Wochen lang Fehlerseiten beobachten"
+    ]
+  },
+  "quellen": [
+    {
+      "titel": "Website mit geänderten Adressen umziehen (Site moves with URL changes), Stand 20. August 2026",
+      "herausgeber": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Müssen wir bei einem Relaunch die Domain wechseln?",
+      "antwort": "Nein, und ohne guten Grund raten wir davon ab. Ein Domainwechsel ist der größte Eingriff, weil sich jede einzelne Adresse ändert."
+    },
+    {
+      "frage": "Wann ist ein Relaunch überhaupt sinnvoll?",
+      "antwort": "Wenn die Seite am Handy kaum bedienbar ist, niemand sie mehr pflegen kann oder sie nicht mehr zu Ihrem Angebot passt. Stört nur die Farbe, reicht eine Überarbeitung."
+    },
+    {
+      "frage": "Wie lange sollte die alte Seite noch laufen?",
+      "antwort": "Erreichbar sollte nur eine Fassung sein. Eine vollständige Sicherung der alten Seite gehört trotzdem ins Archiv, für den Fall, dass ein Text fehlt."
+    },
+    {
+      "frage": "Verbessert ein Relaunch automatisch die Platzierung?",
+      "antwort": "Nein. Schnelligkeit und Aufbau helfen, versprechen kann Plätze niemand. Entscheidend bleibt, ob die Seite eine Frage besser beantwortet als andere."
+    }
+  ],
+  "verwandt": [
+    "in-ki-antworten-gefunden-werden"
+  ],
+  "veroeffentlicht": "2026-12-18",
+  "quelle": "redaktion"
+}

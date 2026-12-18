@@ -1,0 +1,100 @@
+{
+  "slug": "chatbot-oder-ki-agent",
+  "art": "ratgeber",
+  "suchbegriff": "Unterschied Chatbot KI-Agent",
+  "kurz": "Chatbot oder KI-Agent",
+  "titel": "Chatbot oder KI-Agent: Was braucht Ihr Betrieb?",
+  "seitentitel": "Chatbot oder KI-Agent: der Unterschied",
+  "beschreibung": "Wann ein Chatbot mit geprüften Antworten reicht und wann ein KI-Agent sinnvoll ist, der selbst bucht und einträgt. Mit drei Stufen und Checkliste.",
+  "einleitung": "Beide sitzen im selben Chatfenster, und von außen sieht man den Unterschied kaum. Für Aufwand, Risiko und Nutzen ist er trotzdem entscheidend.",
+  "kategorie": "kuenstliche-intelligenz",
+  "antwort": "Ein Chatbot gibt Auskunft, ein KI-Agent führt aus. Reicht es, wenn Kunden schnell eine richtige Antwort bekommen, genügt ein Chatbot. Soll am Ende ein Termin stehen, ein Auftrag angelegt oder eine Bestellung geändert sein, brauchen Sie einen Agenten mit Zugriff auf Ihre Systeme und klaren Grenzen.",
+  "zettel": {
+    "hand": "Chat auf die Website?? Was genau?",
+    "zeile": "Assistent, Stufe 2",
+    "stand": "geplant"
+  },
+  "angebot": "/loesungen/ki-chatbots",
+  "abschnitte": [
+    {
+      "ueberschrift": "Die Frage ist, was am Ende passiert sein soll",
+      "absaetze": [
+        "Am Namen erkennen Sie wenig, denn Anbieter nennen fast alles einen Agenten. Hilfreicher ist eine einfache Gegenfrage: Was soll nach dem Gespräch anders sein als vorher? Weiß der Kunde danach nur mehr, sprechen wir von Auskunft. Steht danach etwas in Ihrem Kalender, sprechen wir von einer Handlung.",
+        "An dieser Stelle trennt sich auch das Risiko. Eine ungenaue Auskunft ist ärgerlich und lässt sich richtigstellen. Ein falsch gebuchter Termin oder eine geänderte Bestellung kostet jemanden Zeit, deshalb braucht ein Agent mehr Vorbereitung und mehr Kontrolle."
+      ]
+    },
+    {
+      "ueberschrift": "Drei Stufen statt zwei Begriffe",
+      "absaetze": [
+        "In der Praxis gibt es Zwischenformen. Diese Einteilung hilft beim Planen:"
+      ],
+      "punkte": [
+        "Stufe 1, Auskunft: Der Assistent beantwortet Fragen aus geprüften Texten. Er greift auf kein anderes System zu.",
+        "Stufe 2, Vorbereitung: Er sammelt alle Angaben und legt sie Ihrem Team fertig hin. Ausgelöst wird nichts ohne einen Menschen.",
+        "Stufe 3, Ausführung: Er bucht, ändert oder legt an, innerhalb fester Regeln. Alles andere gibt er weiter."
+      ]
+    },
+    {
+      "ueberschrift": "Wann Stufe 1 genügt",
+      "absaetze": [
+        "Drehen sich die meisten Anfragen um Öffnungszeiten, Leistungen, Anfahrt oder Lieferzeiten, ist die Auskunft schon der ganze Nutzen. Der Aufwand steckt dann nicht in der Technik, sondern in den Inhalten: Jemand muss die Antworten aufschreiben, prüfen und aktuell halten.",
+        "Oft zeigt sich dabei, dass einige Antworten auf der Website fehlen oder veraltet sind. Das zu beheben hilft auch denen, die gar nicht chatten."
+      ]
+    },
+    {
+      "ueberschrift": "Wann sich Stufe 2 oder 3 lohnt",
+      "absaetze": [
+        "Müssen Ihre Leute nach jeder Anfrage dieselben drei Programme öffnen, ist Auskunft zu wenig. Zum Beispiel in einer Werkstatt: Der Kunde nennt Fahrzeug und Wunschtag, jemand sucht eine freie Bühne, trägt ein und bestätigt. Das folgt festen Regeln und kann ein Agent übernehmen.",
+        "Als Einstieg empfehlen wir Stufe 2. Das Team sieht einige Wochen lang, was der Assistent vorbereitet, und korrigiert. Was dabei zuverlässig klappt, darf er danach selbst erledigen."
+      ]
+    },
+    {
+      "ueberschrift": "Für beide gilt: Er muss sich zu erkennen geben",
+      "absaetze": [
+        "Seit dem 2. August 2026 gelten in der EU Transparenzpflichten für KI-Systeme, die direkt mit Menschen umgehen. Nach der Darstellung der österreichischen Regulierungsbehörde RTR müssen Nutzer spätestens bei der ersten Interaktion erfahren, dass sie es mit einer KI zu tun haben.",
+        "Praktisch heißt das: ein klarer Satz am Anfang, kein erfundener Mitarbeitername, und jederzeit ein Weg zu einem Menschen. Wie die Pflichten in Ihrem Fall auszulegen sind, klärt ein Anwalt."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Vor der Entscheidung kurz klären",
+    "punkte": [
+      "Welche fünf Fragen kommen am häufigsten?",
+      "Was muss nach der Anfrage in welchem Programm stehen?",
+      "Welche Fälle darf nur ein Mensch entscheiden?",
+      "Wer pflegt die Antworten, wenn sich etwas ändert?",
+      "Wer sieht sich in den ersten Wochen die Gespräche an?"
+    ]
+  },
+  "quellen": [
+    {
+      "titel": "Transparenzpflichten für KI-Systeme (Art. 50 KI-Verordnung)",
+      "herausgeber": "RTR, KI-Servicestelle",
+      "url": "https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/Transparenzpflichten.de.html",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Kann aus einem Chatbot später ein Agent werden?",
+      "antwort": "Ja, wenn das von Anfang an eingeplant ist. Die geprüften Antworten bleiben, dazu kommen Schritt für Schritt Zugriffe auf Kalender oder Kundenverwaltung."
+    },
+    {
+      "frage": "Ist ein Agent fehleranfälliger als ein Chatbot?",
+      "antwort": "Er kann mehr anrichten, weil er handelt. Dagegen helfen enge Rechte, ein Protokoll und die Regel, dass er bei Unklarheit übergibt. Beide können Fragen falsch verstehen."
+    },
+    {
+      "frage": "Braucht ein kleiner Betrieb überhaupt eines von beiden?",
+      "antwort": "Nicht zwingend. Kommen wenige Anfragen pro Woche, ist ein gutes Formular mit schneller Antwort oft die vernünftigere Lösung."
+    },
+    {
+      "frage": "Wo läuft der Assistent: Website, WhatsApp oder Telefon?",
+      "antwort": "Dort, wo Ihre Kunden sich heute schon melden. Die Regeln und Antworten bleiben gleich, nur der Kanal ändert sich."
+    }
+  ],
+  "verwandt": [
+    "was-ist-ein-ki-agent"
+  ],
+  "veroeffentlicht": "2026-12-18",
+  "quelle": "redaktion"
+}

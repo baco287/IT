@@ -1,0 +1,118 @@
+{
+  "slug": "in-ki-antworten-gefunden-werden",
+  "art": "ratgeber",
+  "suchbegriff": "in KI-Antworten gefunden werden",
+  "kurz": "In KI-Antworten erscheinen",
+  "titel": "In KI-Antworten gefunden werden: Was wirklich hilft",
+  "seitentitel": "In KI-Antworten gefunden werden",
+  "beschreibung": "Wie Google und ChatGPT Websites in KI-Antworten aufnehmen, welche Einstellungen Sie prüfen sollten und warum besondere KI-Dateien bei Google nichts bringen.",
+  "einleitung": "Immer mehr Menschen fragen eine KI statt einer Suchmaschine. Dafür werden gerade viele Tricks verkauft. Das meiste davon ist schlicht ordentliche Arbeit an der Website.",
+  "kategorie": "seo",
+  "antwort": "Damit eine Website in KI-Antworten erscheint, muss sie zuerst ganz normal auffindbar sein: erreichbar, im Google-Index und nicht für die Programme der Anbieter gesperrt. Danach zählen klare, eigene Inhalte, die eine Frage direkt beantworten. Besonderes Markup oder Dateien wie llms.txt nutzt die Google-Suche nicht.",
+  "zettel": {
+    "hand": "Warum nennt ChatGPT nur die anderen?",
+    "zeile": "Website für KI-Suche",
+    "stand": "geprüft"
+  },
+  "angebot": "/leistungen/seo-marketingautomatisierung",
+  "abschnitte": [
+    {
+      "ueberschrift": "Erst die Grundlage, dann die KI",
+      "absaetze": [
+        "KI-Antworten in der Suche entstehen aus Seiten, die der Anbieter kennt und öffnen kann. Google schreibt dazu ausdrücklich, dass eine Seite im Index sein und mit Textauszug erscheinen dürfen muss. Ein Anrecht auf eine Erwähnung entsteht daraus nicht.",
+        "Wer bei Google mit den eigenen Leistungen nicht gefunden wird, hat deshalb kein KI-Problem. Die Lösung beginnt bei Technik, Aufbau und Texten der Website."
+      ]
+    },
+    {
+      "ueberschrift": "Drei Einstellungen, die Sie prüfen sollten",
+      "absaetze": [
+        "Manche Websites sperren sich selbst aus, oft ohne dass es jemand weiß:"
+      ],
+      "punkte": [
+        "Search Console: Google verlangt inzwischen, dass die Website dort für die generativen KI-Funktionen der Suche aufgenommen ist.",
+        "Datei robots.txt: OpenAI nutzt für die Suche in ChatGPT den Besucher OAI-SearchBot. Ist er gesperrt, erscheint die Website dort nicht in den Antworten.",
+        "Schutzfunktionen beim Hoster: Einige blockieren unbekannte Besucherprogramme pauschal, auch die erwünschten."
+      ]
+    },
+    {
+      "ueberschrift": "Suche und Training sind zwei Entscheidungen",
+      "absaetze": [
+        "Viele möchten gefunden werden, aber ihre Texte nicht zum Training hergeben. Bei OpenAI lässt sich das trennen: Der eine Besucher ist für die Suche zuständig, ein anderer namens GPTBot für das Training. Beide werden einzeln erlaubt oder gesperrt.",
+        "Es gibt hier kein Richtig oder Falsch. Wichtig ist nur, dass Sie bewusst entscheiden und es jemand in die Datei einträgt."
+      ]
+    },
+    {
+      "ueberschrift": "Texte, die sich zitieren lassen",
+      "absaetze": [
+        "Eine KI übernimmt am ehesten, was für sich allein verständlich ist. Beantworten Sie die Frage in den ersten Sätzen und erklären Sie danach. Schreiben Sie, was Sie aus eigener Arbeit wissen: Abläufe, typische Fehler, Grenzen. Allgemeines steht schon überall.",
+        "Texte künstlich in winzige Stücke zu zerlegen ist laut Google nicht nötig. Auch besondere Auszeichnungen im Quelltext sind für die KI-Funktionen der Suche keine Voraussetzung."
+      ]
+    },
+    {
+      "ueberschrift": "Woran Sie Tricks erkennen",
+      "absaetze": [
+        "Vorsicht bei Angeboten, die einen festen Platz in KI-Antworten versprechen. Niemand außerhalb der Anbieter kann das zusagen. Auch massenhaft erzeugte Seiten helfen nicht: Google kann viele Seiten ohne eigenen Nutzen als Spam werten, ganz gleich, wer oder was sie geschrieben hat.",
+        "Messen lässt sich trotzdem etwas. Die Search Console zeigt in einem eigenen Bericht, wie oft Ihre Seiten in den KI-Funktionen von Google vorkommen."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "In einer halben Stunde geprüft",
+    "punkte": [
+      "Erscheint die Website bei Google mit den eigenen Leistungen?",
+      "Ist die Search Console eingerichtet und sind die KI-Funktionen aufgenommen?",
+      "Sperrt robots.txt Besucher, die Sie eigentlich wollen?",
+      "Beantwortet jede wichtige Seite ihre Frage in den ersten Sätzen?",
+      "Steht irgendwo, wer hinter der Website steckt?"
+    ]
+  },
+  "quellen": [
+    {
+      "titel": "Leitfaden zur Optimierung für generative KI-Funktionen, Stand 2. Dezember 2026",
+      "herausgeber": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "titel": "Hinweise zu Inhalten aus generativer KI",
+      "herausgeber": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "titel": "Übersicht der OpenAI-Crawler",
+      "herausgeber": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/bots",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "titel": "SEO-Startleitfaden",
+      "herausgeber": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Brauchen wir eine Datei llms.txt?",
+      "antwort": "Für die Google-Suche nicht, sie beachtet solche Dateien nach eigener Aussage nicht. Schaden tut sie auch nicht. Es gibt sinnvollere Aufgaben für den Nachmittag."
+    },
+    {
+      "frage": "Ist das etwas anderes als SEO?",
+      "antwort": "Im Kern nicht. Begriffe wie GEO oder AEO beschreiben dieselbe Arbeit mit einem anderen Schwerpunkt. Google ordnet sie selbst als Teil von SEO ein."
+    },
+    {
+      "frage": "Wie lange dauert es, bis sich etwas ändert?",
+      "antwort": "Manche Änderungen wirken nach Stunden, andere nach Monaten. Ein Urteil nach wenigen Tagen ist zu früh."
+    },
+    {
+      "frage": "Dürfen Texte mit KI geschrieben sein?",
+      "antwort": "Ja, wenn ein Mensch die Fakten prüft und der Text Lesern wirklich hilft. So arbeiten auch wir: Vorbereitung mit KI, Freigabe durch Menschen."
+    }
+  ],
+  "verwandt": [
+    "website-relaunch-google"
+  ],
+  "veroeffentlicht": "2026-12-18",
+  "quelle": "redaktion"
+}

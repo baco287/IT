@@ -8,13 +8,14 @@ import Faq from "@/components/Faq";
 import Cta from "@/components/Cta";
 import Umkreis from "@/components/Umkreis";
 import { SplitSection, btnGhostLightLg, btnSolidLg, container, rowLink, textLink } from "@/components/ui";
-import { AREA_SERVED, COMPANY, CTA_LABEL } from "@/lib/company";
+import { AREA_BREMEN, COMPANY, CTA_LABEL } from "@/lib/company";
 import { REFERENZEN } from "@/lib/referenzen";
 import { pageMeta } from "@/lib/seo";
 
 /* Regionalseite: Schwerpunkt Bremen mit 150 km Umkreis (Sezer, 15.12.2026). Bewusst die einzige
    Seite dieser Art, keine Kopien für andere Städte (Google wertet die als Spam).
-   Firmensitz ist Berlin: hier kein Büro in Bremen behaupten. */
+   Firmensitz ist Berlin: hier kein Büro in Bremen behaupten. Das Einsatzgebiet der ganzen
+   Website ist seit 18.12.2026 Deutschland und Österreich (lib/company.ts). */
 
 const TITEL = "IT- und KI-Agentur für Bremen und 150 km Umkreis";
 const BESCHREIBUNG =
@@ -80,7 +81,7 @@ const FRAGEN = [
   },
   {
     q: "Unser Betrieb liegt weiter weg. Geht das trotzdem?",
-    a: "Schreiben Sie uns. Websites, Software und Automatisierungen lassen sich auch über Telefon und Video abstimmen. Im Erstgespräch sagen wir Ihnen offen, ob es passt.",
+    a: "Ja. Projekte machen wir in ganz Deutschland und in Österreich, abgestimmt wird am Telefon oder per Video. Nur Vor-Ort-Einsätze im IT-Support gibt es ausschließlich in Bremen und im Umkreis von 150 km.",
   },
   {
     q: "Wie fängt ein Projekt an?",
@@ -108,7 +109,7 @@ const jsonLd = {
       description: BESCHREIBUNG,
       url,
       provider: { "@id": `${COMPANY.url}/#organization` },
-      areaServed: AREA_SERVED,
+      areaServed: AREA_BREMEN,
     },
     {
       "@type": "BreadcrumbList",

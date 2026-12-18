@@ -76,8 +76,14 @@ export default function Datenschutz() {
         <p className={p}>
           Wenn Sie unser Kontaktformular nutzen, verarbeiten wir die von Ihnen
           angegebenen Daten (Name, ggf. Unternehmen, E-Mail-Adresse, ggf.
-          Telefonnummer, gewünschte Leistung und Ihre Nachricht) zur Bearbeitung
-          Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO
+          Telefonnummer, gewünschte Leistung, ggf. Budgetrahmen und Ihre Nachricht)
+          zur Bearbeitung Ihrer Anfrage. Mitgesendet wird außerdem, von welcher
+          Seite unserer Website aus Sie das Formular geöffnet haben. Diese Angabe
+          steht bis zum Absenden nur im Arbeitsspeicher Ihres Browsers, es werden
+          dafür keine Cookies gesetzt und keine Besucherprofile gebildet. Unsere
+          Werkzeuge (Automatisierungsrechner, Digitalisierungscheck) rechnen
+          ausschließlich in Ihrem Browser. Ein Ergebnis gelangt nur dann in das
+          Formular, wenn Sie es selbst übernehmen und absenden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO
           (vorvertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO
           (berechtigtes Interesse an der Beantwortung von Anfragen).
         </p>

@@ -11,9 +11,9 @@ import { CTA_LABEL } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Lösungen: KI-Chatbots, Telefon-KI, CRM und mehr",
+  title: "Lösungen: KI-Agenten, WhatsApp, Telefon, CRM",
   description:
-    "Lösungen für typische Aufgaben im Unternehmen: KI-Chatbots, Telefon-KI, CRM-Automatisierung, Termin- und Buchungssysteme sowie individuelle Business-Tools.",
+    "KI-Agenten, Chatbots, WhatsApp-Automatisierung, Telefonassistent, CRM, Terminbuchung und eigene Business-Tools: Lösungen für Aufgaben, die sich wiederholen.",
   path: "/loesungen/",
 });
 

@@ -1,0 +1,17 @@
+{
+  "_hinweis": "Feste Seiten der Website, die nicht in lib/offers.ts stehen, mit den Suchen, für die sie gedacht sind. Der SEO-Agent legt dafür keine zweite Seite an.",
+  "seiten": [
+    { "pfad": "/", "titel": "Klare Systeme für Ihren Betrieb", "begriffe": ["QonteX", "IT-Agentur KI Automatisierung"] },
+    { "pfad": "/bremen/", "titel": "IT, KI und Websites für Betriebe in Bremen und Umgebung", "begriffe": ["KI Agentur Bremen", "IT Agentur Bremen", "Webdesign Bremen"] },
+    { "pfad": "/ueber/", "titel": "Über QonteX", "begriffe": ["Über QonteX"] },
+    { "pfad": "/referenzen/", "titel": "Referenzen", "begriffe": ["QonteX Referenzen"] },
+    { "pfad": "/oesterreich/", "titel": "KI, Automatisierung und Websites für Betriebe in Österreich", "begriffe": ["KI Agentur Österreich", "Webagentur Österreich", "Digitalagentur Österreich", "Prozessautomatisierung Österreich"] },
+    { "pfad": "/shopify-agentur/", "titel": "Shopify Agentur für Entwicklung & Automatisierung", "begriffe": ["Shopify Agentur", "Shopify Experten", "Shopify Dienstleister"] },
+    { "pfad": "/branchen/", "titel": "Branchen", "begriffe": ["KI nach Branchen"] },
+    { "pfad": "/branchen/handwerk/", "titel": "Digitalisierung und KI im Handwerk", "begriffe": ["Digitalisierung Handwerk", "KI im Handwerk", "Software für Handwerksbetriebe"] },
+    { "pfad": "/branchen/kfz-werkstaetten/", "titel": "Software und KI für Werkstatt und Reifenservice", "begriffe": ["Online Terminbuchung Werkstatt", "Software Kfz-Werkstatt", "Software Reifenservice"] },
+    { "pfad": "/branchen/online-shops/", "titel": "Automatisierung und KI für Online-Shops", "begriffe": ["KI Chatbot Online-Shop", "E-Commerce Automatisierung", "Online-Shop automatisieren"] },
+    { "pfad": "/tools/automatisierungsrechner/", "titel": "Automatisierungsrechner", "begriffe": ["Automatisierungsrechner", "ROI Automatisierung berechnen"] },
+    { "pfad": "/tools/digitalisierungscheck/", "titel": "Digitalisierungscheck", "begriffe": ["Digitalisierungscheck", "Digitalisierungsgrad ermitteln"] }
+  ]
+}

@@ -12,7 +12,7 @@
     "zeile": "Wartung Krüger, Do 8:00",
     "stand": "bestätigt"
   },
-  "angebot": "/loesungen/ki-chatbots",
+  "angebot": "/loesungen/whatsapp-automatisierung",
   "abschnitte": [
     {
       "ueberschrift": "Wenn die Anfrage kommt, ist niemand am Handy",
@@ -75,7 +75,11 @@
       "antwort": "Das hängt davon ab, wie viele Anfragen Sie per WhatsApp bekommen und wie viele davon liegen bleiben. Im ersten Gespräch schätzen wir das ehrlich ein, auch wenn sich zeigt, dass es sich noch nicht lohnt."
     }
   ],
-  "verwandt": ["was-ist-ein-ki-agent"],
+  "branche": "handwerk",
+  "verwandt": [
+    "whatsapp-business-regeln",
+    "was-ist-ein-ki-agent"
+  ],
   "veroeffentlicht": "2026-12-09",
   "quelle": "redaktion"
 }
