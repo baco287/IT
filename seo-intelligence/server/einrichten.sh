@@ -44,7 +44,7 @@ SEO_VEROEFFENTLICHUNG=aus
 ANTHROPIC_API_KEY=
 SEO_GOOGLE_DIENSTKONTO=
 PAGESPEED_SCHLUESSEL=
-GH_TOKEN=
+SEO_GIT_SCHLUESSEL=/etc/seo-intelligence/github-schluessel
 # Wer darf was: name=ansicht, name=redaktion oder name=freigabe (Namen wie in der Passwortdatei von nginx)
 SEO_ROLLEN=
 SEO_PROXY_SCHLUESSEL=$(openssl rand -hex 32)
@@ -52,6 +52,17 @@ ENV
 fi
 chown root:"$BENUTZER" "$EINSTELLUNGEN"
 chmod 640 "$EINSTELLUNGEN"
+
+# Schlüssel zum Veröffentlichen. Der geheime Teil entsteht hier und verlässt den Server nie. Wirksam wird er erst, wenn der
+# öffentliche Teil auf GitHub als Deploy Key mit Schreibrecht eingetragen ist und SEO_VEROEFFENTLICHUNG=github gesetzt ist.
+GIT_SCHLUESSEL=/etc/seo-intelligence/github-schluessel
+[ -f "$GIT_SCHLUESSEL" ] || ssh-keygen -q -t ed25519 -N '' -C 'SEO Center auf qx' -f "$GIT_SCHLUESSEL" </dev/null
+chown "$BENUTZER:$BENUTZER" "$GIT_SCHLUESSEL" && chmod 600 "$GIT_SCHLUESSEL"
+# Woran der Server das echte GitHub erkennt, direkt von GitHub über HTTPS
+curl -fsS -m 20 https://api.github.com/meta | node -e 'const k=JSON.parse(require("fs").readFileSync(0)).ssh_keys; if(!k?.length) process.exit(1); console.log(k.map((x)=>`github.com ${x}`).join("\n"))' > "$GIT_SCHLUESSEL.hosts"
+mv "$GIT_SCHLUESSEL.hosts" /etc/seo-intelligence/github-hosts && chmod 644 /etc/seo-intelligence/github-hosts
+sed -i '/^GH_TOKEN=$/d' "$EINSTELLUNGEN"
+grep -q '^SEO_GIT_SCHLUESSEL=' "$EINSTELLUNGEN" || echo "SEO_GIT_SCHLUESSEL=$GIT_SCHLUESSEL" >> "$EINSTELLUNGEN"
 
 # Zwei Pakete für Claude und TypeScript, in derselben Version wie im Projekt. Node findet sie eine Ebene über dem Repo.
 fassung() { node -p "require('$REPO/package-lock.json').packages['node_modules/$1'].version"; }

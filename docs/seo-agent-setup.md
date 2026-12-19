@@ -59,7 +59,7 @@ Nie ins Repo schreiben. Am Mac in `seo-intelligence/.env` (vom Git ausgeschlosse
 | `PAGESPEED_SCHLUESSEL` | Ladezeiten echter Besucher | Anzeige „nicht verbunden“ |
 | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORT` | Suchvolumen, kostenpflichtig. Zusätzlich `bezahlteAnbindungen.dataforseo` auf `true` | Nachfrage bleibt „unbekannt“ |
 | `SEO_VEROEFFENTLICHUNG` | `aus` oder `github` | `aus`: Freigegebenes wartet |
-| `GH_TOKEN` | Schreibrecht nur auf Inhalte im Repo | keine Veröffentlichung |
+| `SEO_GIT_SCHLUESSEL` | geheimer Teil des Deploy Keys, gilt nur für dieses Repo. `einrichten.sh` legt ihn an, der öffentliche Teil steht auf GitHub unter Settings → Deploy keys (mit Schreibrecht) | auf dem Server keine Veröffentlichung |
 | `AUTO_PUBLISH` | bleibt `false` | `false` |
 | `SEO_ROLLEN` | `name=ansicht`, `name=redaktion`, `name=freigabe` | niemand darf etwas ändern |
 | `SEO_PROXY_SCHLUESSEL` | gemeinsames Geheimnis von nginx und Dashboard | Anmeldung wird abgewiesen |
