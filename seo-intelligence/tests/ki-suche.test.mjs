@@ -7,11 +7,12 @@ import { test } from "node:test";
 import zlib from "node:zlib";
 import { aufbau, darf, gesperrteDienste, kurzeAntwort, lesen } from "../../scripts/seo-pilot/ki-aufbau.mjs";
 import { intelligence } from "../../seo-center/intelligence.mjs";
+import { auffrischen } from "../../seo-center/server.mjs";
 import { searchConsole } from "../anbindungen/searchconsole.mjs";
 import { heute, tageZurueck } from "../kern/db.mjs";
 import { aufbauMerken, kiUebersicht, kiZahlenHolen, warnungen } from "../module/ki-suche.mjs";
 import { lauf } from "../orchester.mjs";
-import { testKontext } from "./hilfe.mjs";
+import { testGsc, testKontext } from "./hilfe.mjs";
 
 const CHATGPT = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot";
 const MENSCH = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1";
@@ -114,6 +115,17 @@ test("Warnungen: gesperrt, nicht zitierbar, abgewiesen, weniger Abrufe", async (
   for (let i = 1; i <= 16; i++) k.db.tun("INSERT INTO ki_abrufe VALUES (?, 'ChatGPT-User', '/', ?, ?)", tageZurueck(i), i <= 7 ? 2 : 20, i === 1 ? 12 : 0);
   k.db.tun("INSERT INTO ki_stand (quelle, zeit, seit) VALUES ('protokoll', ?, ?)", new Date().toISOString(), tageZurueck(16));
   assert.deepEqual(warnungen(k.db).map((w) => w.titel.split(" ").slice(0, 3).join(" ")), ["robots.txt sperrt OAI-SearchBot", "Google darf aus", "Der Server weist", "ChatGPT, Claude und"]);
+});
+
+test("Auffrischen ohne Zeitplan: holt auch die normalen Google-Zahlen, ein Ausfall hält den Rest nicht auf", async () => {
+  const google = { ...testGsc("/bremen/", "ki agentur bremen"), ...testKi(tageswerte(20, () => ({ klicks: 1, impressionen: 20 }))) };
+  const k = await testKontext({ gsc: google });
+  await auffrischen(k);
+  assert.ok(k.db.eine("SELECT MAX(datum) AS d FROM gsc_summen").d >= tageZurueck(3), "sonst bleibt der Zeitraum der KI-Suche stehen");
+  assert.equal(kiUebersicht(k, 7).google.bis, tageZurueck(3));
+  const ohne = await testKontext({ gsc: { ...google, summen: async () => { throw new Error("Search Console antwortet mit 500."); } } });
+  await auffrischen(ohne);
+  assert.equal(kiUebersicht(ohne, 7).google.jetzt.impressionen, 140);
 });
 
 test("Center und täglicher Lauf: ohne Verbindungen steht dort, was fehlt", async () => {

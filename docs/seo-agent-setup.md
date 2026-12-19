@@ -76,7 +76,7 @@ Der Bereich zeigt, wie oft die Website in KI-Antworten vorkommt und wer sie daf�
 | Abrufe durch ChatGPT, Claude, Perplexity und Besuche von dort | eigenes Protokoll von nginx nur für diese Fälle, ohne IP-Adressen | zählt nach dem Namen, mit dem sich ein Dienst meldet. Erfasst wird ab dem Einrichten |
 | kurze Antwort, Fragen, Quellen je Seite | Live-Prüfung (`scripts/seo-pilot/ki-aufbau.mjs`) | prüft den Aufbau, nicht die Qualität |
 
-Warnungen: ein Dienst ist gesperrt (robots.txt, nosnippet, der Server weist ab) oder die Zahlen sind um mindestens die Hälfte gefallen. Auf dem Server frischt das SEO Center die Zahlen alle sechs Stunden zusammen mit der Live-Prüfung auf, auch ohne Zeitplan.
+Warnungen: ein Dienst ist gesperrt (robots.txt, nosnippet, der Server weist ab) oder die Zahlen sind um mindestens die Hälfte gefallen. Auf dem Server frischt das SEO Center diese und die normalen Google-Zahlen alle sechs Stunden zusammen mit der Live-Prüfung auf, auch ohne Zeitplan.
 
 ## Kosten
 

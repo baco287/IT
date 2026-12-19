@@ -20,6 +20,7 @@ import { kontext } from "../seo-intelligence/orchester.mjs";
 import { SchonBelegt, ohneGeheimnisse } from "../seo-intelligence/kern/lauf.mjs";
 import { Verboten } from "../seo-intelligence/kern/inhalte.mjs";
 import { aufbauMerken, kiZahlenHolen } from "../seo-intelligence/module/ki-suche.mjs";
+import { zahlenHolen } from "../seo-intelligence/module/leistung.mjs";
 import { ladeSchluessel } from "../seo-intelligence/kern/umgebung.mjs";
 import { intelligence } from "./intelligence.mjs";
 import { RANG, eigeneSeite, modus, wer } from "./zugang.mjs";
@@ -193,12 +194,18 @@ async function pruefenUndMerken(k) {
   return b;
 }
 
-/* Online-Fassung: kurz nach dem Start und dann alle 6 Stunden die Live-Seite prüfen und die Zahlen zur KI-Suche
-   auffrischen. Das kostet nichts und läuft unabhängig vom Zeitplan des Agenten. */
+/* Online-Fassung: kurz nach dem Start und dann alle 6 Stunden die Live-Seite prüfen, die Google-Zahlen und die
+   KI-Suche auffrischen. Das kostet nichts und läuft unabhängig vom Zeitplan des Agenten. Erst Google, dann
+   KI-Suche: Deren Zeitraum endet am letzten Tag, für den es normale Google-Zahlen gibt. */
+export async function auffrischen(k) {
+  const still = { ...k, melden: undefined };
+  await zahlenHolen(still).catch((e) => console.error("Google-Zahlen fehlgeschlagen:", e.message));
+  await kiZahlenHolen(still).catch((e) => console.error("KI-Suche fehlgeschlagen:", e.message));
+}
 function vonSelbst(k) {
   const automatisch = async () => {
     await pruefenUndMerken(k).catch((e) => console.error("Prüfung fehlgeschlagen:", e.message));
-    if (MODUS !== "ansicht") await kiZahlenHolen({ ...k, melden: undefined }).catch((e) => console.error("KI-Suche fehlgeschlagen:", e.message));
+    if (MODUS !== "ansicht") await auffrischen(k);
   };
   setTimeout(automatisch, 15_000);
   setInterval(automatisch, 6 * 60 * 60_000);
