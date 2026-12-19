@@ -45,6 +45,8 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
   },
   twitter: { card: "summary_large_image" },
+  // Bing Webmaster Tools (Besitznachweis, nicht entfernen)
+  verification: { other: { "msvalidate.01": "A8B141E532AC2EEA6099E8CC48E6FCD7" } },
 };
 
 /* Strukturierte Daten – ausschließlich echte Unternehmensangaben. Bewusst „Organization“ und
