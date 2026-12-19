@@ -56,6 +56,8 @@ export default function PageHeader({
   children?: ReactNode;
 }) {
   const side = aside ?? (note ? <NoteToRow {...note} /> : null);
+  /* „Prozessautomatisierung:“ passt in der großen Schrift nicht in die halbe Breite und bräche sonst mitten im Wort um */
+  const langesWort = side && title.split(/[\s-]+/).some((wort) => wort.length > 20);
   return (
     <section className="relative isolate overflow-hidden border-b border-rule bg-white">
       <div className={`${container} pb-16 pt-6 lg:pb-24 lg:pt-8`}>
@@ -64,7 +66,9 @@ export default function PageHeader({
           <div className={side ? "" : "max-w-[50rem]"}>
             <h1
               className={`font-extrabold leading-[0.98] tracking-[-0.035em] text-ink [font-variation-settings:'wdth'_108] ${
-                title.length > 52
+                langesWort
+                  ? "hyphens-auto text-[clamp(1.8rem,7vw,2.3rem)] sm:text-[2.6rem] xl:text-[2.7rem]"
+                  : title.length > 52
                   ? "text-[clamp(2rem,7.6vw,2.5rem)] sm:text-[2.8rem] lg:text-[3rem]"
                   : "text-[clamp(2.2rem,8.4vw,2.8rem)] sm:text-[3.3rem] lg:text-[3.6rem]"
               }`}
