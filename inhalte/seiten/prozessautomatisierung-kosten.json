@@ -1,0 +1,137 @@
+{
+  "slug": "prozessautomatisierung-kosten",
+  "art": "ratgeber",
+  "suchbegriff": "Prozessautomatisierung Kosten",
+  "kurz": "Kosten der Automatisierung",
+  "titel": "Prozessautomatisierung: Kosten verstehen und Nutzen rechnen",
+  "seitentitel": "Prozessautomatisierung: Kosten und Nutzen",
+  "beschreibung": "Was kostet Prozessautomatisierung? Welche Faktoren den Aufwand bestimmen, welche laufenden Kosten anfallen und wie Sie den Nutzen ehrlich rechnen.",
+  "einleitung": "Bevor Sie über eine Automatisierung sprechen, wollen Sie wissen, worauf Sie sich einlassen. Hier finden Sie keine Preisspannen, sondern die Bausteine, aus denen sich der Aufwand zusammensetzt, und einen Rechenweg für Ihre eigenen Zahlen.",
+  "kategorie": "automatisierung",
+  "antwort": "Prozessautomatisierung hat keinen Listenpreis: Der einmalige Aufwand hängt davon ab, wie viele Programme beteiligt sind, ob sie Schnittstellen haben, wie klar die Regeln sind und wie viele Ausnahmen es gibt. Dazu kommen laufende Kosten für Betrieb, Lizenzen und Pflege. Ob es sich lohnt, zeigt der Vergleich: eingesparte Handarbeit und Fehlerfolgen in Geld, abzüglich laufender Kosten, gegenüber dem einmaligen Aufbau.",
+  "zettel": {
+    "hand": "Fr. Becker zurückrufen wg. Angebot!!",
+    "zeile": "Rückruf Becker · Angebot",
+    "stand": "erinnert"
+  },
+  "angebot": "/leistungen/prozessautomatisierung",
+  "abschnitte": [
+    {
+      "ueberschrift": "Was Prozessautomatisierung kostet: die ehrliche Antwort",
+      "absaetze": [
+        "Wer nach den Kosten einer Prozessautomatisierung fragt, erwartet meist eine Zahl. Eine seriöse Pauschale gibt es nicht, weil zwei Abläufe mit demselben Namen völlig unterschiedlich viel Arbeit machen können. Der Aufwand steckt in den Details: welche Programme beteiligt sind, wie sauber die Daten sind und wie oft etwas vom Normalfall abweicht.",
+        "Zum Beispiel ein Handwerksbetrieb, der Anfragen aus dem Kontaktformular von Hand ins CRM überträgt und danach eine Erinnerung anlegt. Zwei Systeme mit Schnittstellen und klaren Regeln: Das bleibt überschaubar. Anders ein Händler, der Aufträge als PDF per E-Mail erhält und sie in eine ältere Warenwirtschaft ohne Schnittstelle bringen muss. Dokumente auslesen, Sonderfälle prüfen, einen Umweg für den Import bauen: Das ist deutlich mehr Arbeit, obwohl beide Male von Automatisierung die Rede ist.",
+        "Im Folgenden geht es um die Faktoren hinter dem einmaligen Aufwand, um die laufenden Kosten und um eine Rechnung, mit der Sie den Nutzen selbst prüfen."
+      ]
+    },
+    {
+      "ueberschrift": "Wovon der einmalige Aufwand abhängt",
+      "absaetze": [
+        "Vorweg ein Punkt, der den Aufwand oft senkt: Viele Abläufe lassen sich mit einem Standardwerkzeug wie n8n abbilden. Wir setzen Workflows mit n8n und individuellen Skripten um, und wo ein fertiger Baustein passt, nutzen wir ihn.",
+        "Darüber hinaus entscheiden diese Faktoren, wie viel Arbeit in Planung, Aufbau und Test steckt. Jeder verändert den Aufwand aus einem anderen Grund:"
+      ],
+      "punkte": [
+        "Anzahl der Programme: Jedes weitere System bringt eine eigene Verbindung, eigene Zugänge und eigene Tests mit.",
+        "Schnittstellen: Bietet ein Programm eine offene Schnittstelle, lassen sich Daten direkt austauschen. Kommen Daten nur über Exporte oder Umwege heraus, wird der Aufbau aufwendiger und anfälliger.",
+        "Klarheit der Regeln: Kann niemand genau sagen, wann was passiert, muss das zuerst geklärt werden. Diese Klärung ist oft der größere Teil der Arbeit.",
+        "Ausnahmen und Sonderfälle: Jede Abweichung braucht eine eigene Regel oder einen sauberen Weg zurück zu einem Menschen.",
+        "Datenqualität: Dubletten, uneinheitliche Schreibweisen und verstreute Excel-Listen müssen vorher bereinigt werden. Sonst überträgt die Automatisierung die Fehler nur schneller.",
+        "Dokumente: Müssen Inhalte aus PDFs, Scans oder E-Mail-Anhängen gelesen werden, kommen Auslesen und Prüfen hinzu.",
+        "Freigaben und Kontrolle: Wer bestätigt welche Schritte, was wird protokolliert, wer erfährt von einem Fehler? Je höher der Anspruch, desto mehr ist aufzubauen.",
+        "Datenschutz: Vor dem Start legen wir gemeinsam fest, welche Daten verarbeitet werden, welcher Anbieter eingesetzt wird und wo die Verarbeitung stattfindet. Diese Abstimmung gehört zum Aufwand dazu."
+      ]
+    },
+    {
+      "ueberschrift": "Laufende Kosten, die oft vergessen werden",
+      "absaetze": [
+        "Ein Angebot für den Aufbau zeigt nur einen Teil des Bildes. Eine Automatisierung ist kein einmaliger Kauf, sondern ein Ablauf, der im Hintergrund arbeitet und betreut werden muss. Planen Sie deshalb von Anfang an mit zwei Posten: dem einmaligen Aufbau und dem laufenden Betrieb. Fragen Sie bei jedem Angebot nach, welche laufenden Posten anfallen und wer sich darum kümmert.",
+        "Zum laufenden Betrieb gehören typischerweise:"
+      ],
+      "punkte": [
+        "Betrieb und Hosting der Workflows auf einem Server oder bei einem Dienst",
+        "Lizenzen und Nutzungsgebühren für Werkzeuge und angebundene Programme",
+        "bei KI-Bausteinen, etwa zum Auslesen von Dokumenten, Kosten, die mit der Nutzung wachsen",
+        "Überwachung, damit Fehler auffallen, und deren Behebung",
+        "Anpassungen, wenn ein angebundenes Programm ein Update bekommt oder seine Schnittstelle ändert",
+        "Pflege der Dokumentation, damit nachvollziehbar bleibt, was der Ablauf tut"
+      ]
+    },
+    {
+      "ueberschrift": "So rechnen Sie den Nutzen ehrlich",
+      "absaetze": [
+        "Ob sich eine Automatisierung lohnt, zeigt eine einfache Rechnung, wenn Sie sie nüchtern aufstellen. Beispiel: Ein Ablauf kommt jeden Arbeitstag vor, kostet jedes Mal einige Minuten, und gelegentlich geht ein Rückruf unter.",
+        "Vorsicht beim Schönrechnen: Nicht jede eingesparte Minute wird zu Geld. Sie zählt nur, wenn die Zeit tatsächlich für etwas anderes genutzt wird. Nutzen, den Sie nicht in Minuten fassen können, schreiben Sie getrennt auf, zum Beispiel weniger Abhängigkeit von einer einzelnen Person, die als Einzige weiß, wie es geht.",
+        "Setzen Sie Ihre eigenen Zahlen in diesen Rechenweg ein:"
+      ],
+      "punkte": [
+        "Schritt 1: Zählen Sie, wie oft der Ablauf pro Monat vorkommt.",
+        "Schritt 2: Messen Sie, wie lange er heute von Hand dauert, einschließlich Nachfragen und Korrekturen.",
+        "Schritt 3: Ziehen Sie den Teil ab, der weiter Handarbeit bleibt, etwa Ausnahmen und Freigaben. Im Beispiel bleiben unklare Anfragen beim Team.",
+        "Schritt 4: Rechnen Sie die eingesparte Zeit in Geld um: Häufigkeit mal eingesparte Dauer mal Ihre internen Kosten pro Arbeitsstunde.",
+        "Schritt 5: Schätzen Sie, was Fehler heute kosten, etwa vergessene Rückrufe, Tippfehler oder doppelt angelegte Kunden, und rechnen Sie den vermiedenen Teil hinzu.",
+        "Schritt 6: Ziehen Sie die laufenden Kosten für Betrieb, Lizenzen und Pflege ab. Übrig bleibt der Nettonutzen pro Monat.",
+        "Schritt 7: Stellen Sie diesen Nettonutzen dem einmaligen Aufwand für den Aufbau gegenüber. Erst dieser Vergleich zeigt, nach welcher Zeit sich der Aufbau getragen hat und ob das Vorhaben sich lohnt."
+      ]
+    },
+    {
+      "ueberschrift": "Wann sich Automatisierung nicht lohnt",
+      "absaetze": [
+        "Manchmal lautet die ehrliche Antwort: lieber nicht. Wir sagen das offen, auch wenn dann kein Projekt entsteht. Diese Anzeichen sprechen gegen eine Automatisierung:"
+      ],
+      "punkte": [
+        "Der Ablauf kommt selten vor. Beispiel: Ein Bericht entsteht einmal im Quartal und ist jedes Mal anders aufgebaut. Eine gute Vorlage hilft hier mehr als ein Workflow.",
+        "Die Regeln ändern sich ständig, sodass die Automatisierung dauernd nachgezogen werden müsste.",
+        "Fast jeder Fall ist eine Ausnahme und landet am Ende doch beim Menschen.",
+        "Der eigentliche Engpass liegt woanders, zum Beispiel in fehlenden Absprachen im Team.",
+        "Ein fertiges Programm oder eine vorhandene Funktion löst das Problem bereits."
+      ]
+    },
+    {
+      "ueberschrift": "Klein anfangen und das Risiko begrenzen",
+      "absaetze": [
+        "Statt mehrere Abläufe auf einmal anzugehen, beginnen Sie mit einem, der klar umrissen ist und oft vorkommt. Legen Sie vorher fest, woran Sie den Erfolg messen, zum Beispiel weniger Nacharbeit oder keine vergessenen Rückrufe mehr. Erst wenn das Ergebnis stimmt, folgt der nächste Ablauf.",
+        "Bei uns läuft es so: Im unverbindlichen Erstgespräch sprechen wir über Ihre Abläufe und Programme. Danach folgt eine kurze Analyse, dann ein Angebot mit festem Leistungsumfang. Erst dann beginnt die Umsetzung. So kennen Sie den Aufwand, bevor Kosten entstehen."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Das beschleunigt die Einschätzung im Erstgespräch",
+    "punkte": [
+      "Liste der Programme, die am Ablauf beteiligt sind",
+      "Grobe Fallzahlen pro Woche oder Monat",
+      "Zwei oder drei typische Fälle als Beispiel",
+      "Beispiele für Ausnahmen und Sonderfälle",
+      "Wer heute welchen Schritt erledigt",
+      "Was nach der Automatisierung anders sein soll"
+    ]
+  },
+  "fragen": [
+    {
+      "frage": "Gibt es einen Festpreis für Prozessautomatisierung?",
+      "antwort": "Einen Pauschalpreis gibt es nicht, weil der Aufwand vom einzelnen Ablauf abhängt. Nach dem Erstgespräch und einer kurzen Analyse erhalten Sie ein Angebot mit festem Leistungsumfang. Damit wissen Sie vor dem Start, was umgesetzt wird."
+    },
+    {
+      "frage": "Welche laufenden Kosten entstehen nach dem Start einer Automatisierung?",
+      "antwort": "Typisch sind Betrieb und Hosting, Lizenzen oder Nutzungsgebühren der eingesetzten Werkzeuge, bei KI-Bausteinen nutzungsabhängige Kosten sowie Überwachung und Anpassungen, wenn sich ein angebundenes Programm ändert. Fragen Sie vor dem Start nach, welche dieser Posten bei Ihrem Ablauf anfallen."
+    },
+    {
+      "frage": "Ist eine Automatisierung mit n8n günstiger als eigene Software?",
+      "antwort": "Häufig ist der Aufwand geringer, weil ein Standardwerkzeug wie n8n viele Bausteine schon mitbringt. Eigene Skripte oder Software lohnen sich dort, wo kein fertiger Baustein passt oder ein Ablauf sehr speziell ist. In der Praxis ist es oft eine Mischung aus beidem."
+    },
+    {
+      "frage": "Wie schnell rechnet sich eine Automatisierung?",
+      "antwort": "Das lässt sich nicht pauschal sagen, und wir sagen es auch nicht zu. Es hängt davon ab, wie oft der Ablauf vorkommt, wie lange er heute dauert, welche laufenden Kosten entstehen und wie hoch der einmalige Aufwand ist. Mit dem Rechenweg in sieben Schritten schätzen Sie es für Ihre Zahlen selbst ab."
+    },
+    {
+      "frage": "Was brauchen Sie von uns für eine Einschätzung des Aufwands?",
+      "antwort": "Für eine erste Einschätzung reichen eine Liste der beteiligten Programme, grobe Fallzahlen und einige Beispiele für typische Fälle und Ausnahmen. Hilfreich ist auch, wer heute welchen Schritt erledigt. Alles Weitere klären wir in der Analyse."
+    }
+  ],
+  "verwandt": [
+    "welche-prozesse-automatisieren",
+    "was-kostet-ein-ki-agent",
+    "standardsoftware-oder-eigene-software"
+  ],
+  "veroeffentlicht": "2026-12-19",
+  "quelle": "autopilot"
+}
