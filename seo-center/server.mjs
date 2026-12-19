@@ -19,6 +19,8 @@ import { promisify } from "node:util";
 import { kontext } from "../seo-intelligence/orchester.mjs";
 import { SchonBelegt, ohneGeheimnisse } from "../seo-intelligence/kern/lauf.mjs";
 import { Verboten } from "../seo-intelligence/kern/inhalte.mjs";
+import { aufbauMerken, kiZahlenHolen } from "../seo-intelligence/module/ki-suche.mjs";
+import { ladeSchluessel } from "../seo-intelligence/kern/umgebung.mjs";
 import { intelligence } from "./intelligence.mjs";
 import { RANG, eigeneSeite, modus, wer } from "./zugang.mjs";
 
@@ -184,9 +186,20 @@ async function pruefen() {
   return JSON.parse(fs.readFileSync(PRUEFUNG, "utf8"));
 }
 
-/* Online-Fassung: die Live-Seite kurz nach dem Start und dann alle 6 Stunden selbst prüfen */
-if (OHNE_GH) {
-  const automatisch = () => pruefen().catch((e) => console.error("Prüfung fehlgeschlagen:", e.message));
+/* Prüfen und gleich für den Bereich „KI-Suche“ merken. Nur ansehen heißt auch: nichts in die Datenbank schreiben. */
+async function pruefenUndMerken(k) {
+  const b = await pruefen();
+  if (MODUS !== "ansicht") aufbauMerken(k.db, b);
+  return b;
+}
+
+/* Online-Fassung: kurz nach dem Start und dann alle 6 Stunden die Live-Seite prüfen und die Zahlen zur KI-Suche
+   auffrischen. Das kostet nichts und läuft unabhängig vom Zeitplan des Agenten. */
+function vonSelbst(k) {
+  const automatisch = async () => {
+    await pruefenUndMerken(k).catch((e) => console.error("Prüfung fehlgeschlagen:", e.message));
+    if (MODUS !== "ansicht") await kiZahlenHolen({ ...k, melden: undefined }).catch((e) => console.error("KI-Suche fehlgeschlagen:", e.message));
+  };
   setTimeout(automatisch, 15_000);
   setInterval(automatisch, 6 * 60 * 60_000);
 }
@@ -239,7 +252,7 @@ const ROUTEN = {
   "GET /api/seiten": ["ansicht", async () => ({ seiten: await seiten() })],
   "GET /api/laeufe": ["ansicht", async () => ({ laeufe: await laeufe(), naechsterLauf: naechsterLauf() })],
   "GET /api/pruefung": ["ansicht", () => ({ pruefung: fs.existsSync(PRUEFUNG) ? JSON.parse(fs.readFileSync(PRUEFUNG, "utf8")) : null })],
-  "POST /api/pruefen": ["redaktion", async () => ({ pruefung: await pruefen() })],
+  "POST /api/pruefen": ["redaktion", async (_, ich, k) => ({ pruefung: await pruefenUndMerken(k) })],
 };
 const DATEIEN = {
   "/": ["index.html", "text/html; charset=utf-8"],
@@ -248,7 +261,8 @@ const DATEIEN = {
 };
 
 export async function seoCenter({ k } = {}) {
-  const si = intelligence(k ?? (await kontext()), { zeitplanAktiv: process.env.SEO_ZEITPLAN === "1" });
+  k ??= await kontext();
+  const si = intelligence(k, { zeitplanAktiv: process.env.SEO_ZEITPLAN === "1" });
   return http.createServer(async (req, res) => {
     const { pathname } = new URL(req.url, "http://seo-center");
     try {
@@ -265,7 +279,7 @@ export async function seoCenter({ k } = {}) {
       }
       const bericht = pathname.match(/^\/api\/lauf\/(\d+)$/);
       const fest = ROUTEN[`${req.method} ${pathname}`];
-      const route = fest ? { rolle: fest[0], tun: fest[1] } : bericht && req.method === "GET" ? { rolle: "ansicht", tun: () => laufBericht(bericht[1]) } : si.finden(req.method, pathname);
+      const route = fest ? { rolle: fest[0], tun: (d, ich) => fest[1](d, ich, k) } : bericht && req.method === "GET" ? { rolle: "ansicht", tun: () => laufBericht(bericht[1]) } : si.finden(req.method, pathname);
       if (!route) return antworten(res, 404, { fehler: "Nicht gefunden." });
       if (RANG[ich.rolle] < RANG[route.rolle]) return antworten(res, 403, { fehler: ich.rolle === "ansicht" ? "Dieser Zugang darf nur ansehen." : "Dafür ist die Rolle „Freigabe“ nötig." });
       antworten(res, 200, await route.tun(req.method === "POST" ? await koerperLesen(req) : {}, ich));
@@ -279,5 +293,9 @@ export async function seoCenter({ k } = {}) {
   });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename)
-  (await seoCenter()).listen(PORT, "127.0.0.1", () => console.log(`SEO Center läuft: http://127.0.0.1:${PORT} (${MODUS})`));
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  ladeSchluessel();
+  const k = await kontext();
+  (await seoCenter({ k })).listen(PORT, "127.0.0.1", () => console.log(`SEO Center läuft: http://127.0.0.1:${PORT} (${MODUS})`));
+  if (OHNE_GH) vonSelbst(k);
+}

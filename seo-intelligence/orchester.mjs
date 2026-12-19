@@ -4,10 +4,11 @@
    Verbindet die Module zu festen Abläufen und ist die einzige Stelle, an der
    Läufe beginnen. Aufgerufen von lauf.mjs (Zeitplan, Kommandozeile) und vom SEO Center.
 
-   Täglich:     Google-Zahlen holen, Live-Seite prüfen, geplante Seiten, Empfehlungen, Kosten
+   Täglich:     Google-Zahlen holen, Live-Seite prüfen, KI-Suche, geplante Seiten, Empfehlungen, Kosten
    Wöchentlich: Suchbegriffe, Wettbewerb, Bewertung, Ideen, Briefings, Entwürfe, Prüfung, Bericht
    Monatlich:   Ladezeiten, veraltete Seiten, neue Themenfelder, Bericht
    ================================================================== */
+import fs from "node:fs";
 import { abrufer } from "./kern/abruf.mjs";
 import { heute, oeffneDb, tageZurueck } from "./kern/db.mjs";
 import { ladeEinstellungen } from "./kern/einstellungen.mjs";
@@ -21,9 +22,16 @@ import { veroeffentlicher } from "./anbindungen/veroeffentlichen.mjs";
 import { PROGRAMM, ideenAnlegen, priorisieren } from "./module/strategie.mjs";
 import { ausSearchConsole, suchvolumen, themenEinlesen, vorschlagen } from "./module/keywords.mjs";
 import { beobachten, luecken } from "./module/wettbewerb.mjs";
+import { kiZahlenHolen } from "./module/ki-suche.mjs";
 import { ladezeiten, technikPruefen } from "./module/technik.mjs";
 import { berichtErstellen, chancenFinden, empfehlen, kostenWarnung, zahlenHolen } from "./module/leistung.mjs";
 import { feste } from "./module/waechter.mjs";
+
+/* Eigenes Protokoll von nginx für KI-Dienste, nur auf dem Server (server/einrichten.sh) */
+const kiProtokoll = (umgebung) => {
+  const datei = umgebung.SEO_KI_PROTOKOLL || "/var/log/seo-ki/qontex.log";
+  return fs.existsSync(datei) ? datei : null;
+};
 
 /* Alles, was ein Lauf braucht. Tests tauschen einzelne Teile über „ersatz“ aus. */
 export async function kontext({ umgebung = process.env, ersatz = {} } = {}) {
@@ -35,6 +43,7 @@ export async function kontext({ umgebung = process.env, ersatz = {} } = {}) {
     abruf: ersatz.abruf ?? abrufer(einstellungen.abrufe),
     ki: "ki" in ersatz ? ersatz.ki : await claude(umgebung),
     gsc: "gsc" in ersatz ? ersatz.gsc : searchConsole(einstellungen.searchConsole, umgebung),
+    kiProtokoll: "kiProtokoll" in ersatz ? ersatz.kiProtokoll : kiProtokoll(umgebung),
     dataforseo: "dataforseo" in ersatz ? ersatz.dataforseo : dataforseo(einstellungen, umgebung),
     pagespeed: "pagespeed" in ersatz ? ersatz.pagespeed : pagespeed(umgebung),
     ablage: "ablage" in ersatz ? ersatz.ablage : veroeffentlicher(einstellungen, umgebung),
@@ -45,6 +54,7 @@ export async function kontext({ umgebung = process.env, ersatz = {} } = {}) {
 /* Was verbunden ist und was nicht, offen gezeigt im SEO Center */
 export const anbindungen = (k) => [
   { name: "Google Search Console", verbunden: Boolean(k.gsc), wofuer: "Klicks, Impressionen, Positionen, Suchbegriffe", fehlt: "SEO_GOOGLE_DIENSTKONTO" },
+  { name: "Zugriffsprotokoll für KI-Dienste", verbunden: Boolean(k.kiProtokoll), wofuer: "Abrufe durch ChatGPT, Claude und Perplexity, Besuche von dort", fehlt: "nur auf dem Server, server/einrichten.sh" },
   { name: `Claude (${k.einstellungen.ki.modell})`, verbunden: Boolean(k.ki), wofuer: "Briefings, Texte, Faktencheck, Themenvorschläge", fehlt: "ANTHROPIC_API_KEY" },
   { name: "Veröffentlichen auf der Website", verbunden: Boolean(k.ablage), wofuer: "freigegebene Seiten auf qontex.de bringen", fehlt: "SEO_VEROEFFENTLICHUNG=github" },
   { name: "Chrome-Bericht (CrUX)", verbunden: Boolean(k.pagespeed), wofuer: "Ladezeiten echter Besucher", fehlt: "PAGESPEED_SCHLUESSEL" },
@@ -188,6 +198,7 @@ export const LAEUFE = {
     schritte: [
       ["Performance Analyst", (k) => zahlenHolen(k)],
       ["Technical SEO", (k) => technikPruefen(k)],
+      ["KI-Suche", (k) => kiZahlenHolen(k)],
       ["Bestand der Website", (k) => bestandAbgleichen(k)],
       ["Veröffentlichungsplan", (k) => geplantes(k)],
       ["Empfehlungen", (k) => chancenFinden(k)],

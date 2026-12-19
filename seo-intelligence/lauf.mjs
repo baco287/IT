@@ -17,9 +17,11 @@ import { sichern } from "./kern/db.mjs";
 import { SchonBelegt } from "./kern/lauf.mjs";
 import { verbrauchStand } from "./kern/ki.mjs";
 import { systemdTermin } from "./kern/zeitplan.mjs";
+import { ladeSchluessel } from "./kern/umgebung.mjs";
 import { LAEUFE, anbindungen, kontext, lauf } from "./orchester.mjs";
 
 const [was = "stand", ziel] = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+ladeSchluessel();
 const ausloeser = process.env.SEO_AUSLOESER || "Hand";
 const k = await kontext();
 

@@ -10,6 +10,7 @@ import * as inhalte from "../seo-intelligence/kern/inhalte.mjs";
 import { verbrauchStand } from "../seo-intelligence/kern/ki.mjs";
 import { SchonBelegt, laeuftGerade } from "../seo-intelligence/kern/lauf.mjs";
 import { naechsteLaeufe } from "../seo-intelligence/kern/zeitplan.mjs";
+import { ZEITRAEUME, kiUebersicht, warnungen } from "../seo-intelligence/module/ki-suche.mjs";
 import { merken } from "../seo-intelligence/module/keywords.mjs";
 import { MINDEST_IMPRESSIONEN, vergleich } from "../seo-intelligence/module/leistung.mjs";
 import { priorisieren } from "../seo-intelligence/module/strategie.mjs";
@@ -24,7 +25,7 @@ const pflicht = (w, name, max) => {
 };
 const json = (t) => (t ? JSON.parse(t) : null);
 
-/* Die acht Module, wie sie im Protokoll heißen */
+/* Die Module, wie sie im Protokoll heißen */
 const MODULE = [
   ["SEO Strategist", "bewertet Suchbegriffe und legt Ideen an"],
   ["Keyword Research", "sammelt Suchbegriffe aus Google und der Themenliste"],
@@ -34,6 +35,7 @@ const MODULE = [
   ["Technical SEO", "prüft die Live-Seite"],
   ["Quality Guardian", "hält fehlerhafte Entwürfe auf"],
   ["Performance Analyst", "holt Google-Zahlen und schreibt Berichte"],
+  ["KI-Suche", "zählt, wie oft Google, ChatGPT, Claude und Perplexity die Website nutzen"],
 ];
 
 export function intelligence(k, { zeitplanAktiv = false } = {}) {
@@ -67,10 +69,17 @@ export function intelligence(k, { zeitplanAktiv = false } = {}) {
         warten: db.alle("SELECT id, titel, art FROM inhalte WHERE status = 'Bereit zur Freigabe' ORDER BY geaendert"),
         faellig: db.alle("SELECT id, titel, geplant_fuer FROM inhalte WHERE status = 'Geplant' AND geplant_fuer <= ?", heute()),
         status: Object.fromEntries(STATUS.map((s) => [s, n("SELECT COUNT(*) AS n FROM inhalte WHERE status = ?", s)])),
+        kiWarnungen: warnungen(db),
         technik: db.alle("SELECT schwere, text, zuerst FROM technik WHERE behoben IS NULL ORDER BY schwere DESC, zuletzt DESC"),
         empfehlungen: db.alle("SELECT * FROM empfehlungen WHERE status = 'offen' ORDER BY geaendert DESC LIMIT 20").map((e) => ({ ...e, belege: json(e.belege) })),
         anfragen: { DE: n("SELECT COUNT(*) AS n FROM anfragen WHERE markt = 'DE' AND datum >= ?", tageZurueck(28)), AT: n("SELECT COUNT(*) AS n FROM anfragen WHERE markt = 'AT' AND datum >= ?", tageZurueck(28)) },
       };
+    }],
+
+    /* ---------- KI-Suche ---------- */
+    ["GET", "/ki/:id", "ansicht", (_, tage) => {
+      if (!ZEITRAEUME.includes(tage)) throw new Verboten("Diesen Zeitraum gibt es nicht.");
+      return { laeuft: laeuftGerade(db), mindestImpressionen: MINDEST_IMPRESSIONEN, ...kiUebersicht(k, tage) };
     }],
 
     /* ---------- Suchbegriffe ---------- */

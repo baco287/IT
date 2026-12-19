@@ -5,6 +5,8 @@
    Prüft je Seite: erreichbar, Titel, Beschreibung, Canonical, genau eine
    Überschrift h1, kein noindex, strukturierte Daten lesbar, interne Links
    ohne 404. Dazu doppelte Titel/Beschreibungen, robots.txt und Sitemap.
+   Für die KI-Suche: kurze Antwort, Fragen und Quellen je Seite, gesperrte
+   KI-Dienste (ki-aufbau.mjs). Das steht nur in der Datei, nicht im Bericht.
 
    Aufruf:
      npm run seo:pruefen              → die Live-Seite
@@ -16,6 +18,7 @@
    ================================================================== */
 import fs from "node:fs";
 import path from "node:path";
+import { aufbau, gesperrteDienste, lesen, ohneZitat } from "./ki-aufbau.mjs";
 
 const BASIS = "https://qontex.de";
 const LOKAL = process.argv.includes("--lokal");
@@ -77,6 +80,8 @@ const beschreibungen = new Map();
 const interneLinks = new Map(); // Ziel → erste Seite, auf der der Link steht
 const zeilen = [];
 const seitenDaten = [];
+const gelesen = new Map(); // Pfad → was KI-Dienste dort finden
+const nichtZitierbar = [];
 
 for (const url of urls) {
   const pfad = new URL(url).pathname;
@@ -102,6 +107,8 @@ for (const url of urls) {
   if (kanon !== url) kritisch.push(`${pfad}: Canonical zeigt auf ${kanon ?? "nichts"}.`);
   if (h1 !== 1) kritisch.push(`${pfad}: ${h1} Überschriften h1 (genau eine ist richtig).`);
   if (/noindex/i.test(robotsMeta)) kritisch.push(`${pfad}: steht auf noindex, obwohl sie in der Sitemap ist.`);
+  if (ohneZitat(robotsMeta)) nichtZitierbar.push(pfad);
+  gelesen.set(pfad, lesen(pfad, html));
   if (!/<html[^>]+lang="de"/i.test(html)) hinweise.push(`${pfad}: Sprache „de“ fehlt im html-Element.`);
 
   for (const [, json] of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
@@ -159,12 +166,17 @@ const bericht = [
 console.log(bericht);
 
 /* Mit --json <datei> zusätzlich als Datei, z. B. für das SEO Center */
+const jeSeite = aufbau(gelesen);
+const ki = {
+  gesperrt: robots.status === 200 ? gesperrteDienste(robots.text, [...gelesen.keys()]) : [],
+  nichtZitierbar,
+};
 const jsonZiel = process.argv[process.argv.indexOf("--json") + 1];
 if (process.argv.includes("--json") && jsonZiel) {
   fs.writeFileSync(
     jsonZiel,
     `${JSON.stringify(
-      { zeit: new Date().toISOString(), basis: LOKAL ? "lokal" : BASIS, seiten: seitenDaten, linkziele: interneLinks.size, kritisch, hinweise },
+      { zeit: new Date().toISOString(), basis: LOKAL ? "lokal" : BASIS, seiten: seitenDaten.map((s) => ({ ...s, ...(jeSeite.has(s.pfad) ? { ki: jeSeite.get(s.pfad) } : {}) })), ki, linkziele: interneLinks.size, kritisch, hinweise },
       null,
       2
     )}\n`

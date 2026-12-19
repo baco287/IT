@@ -66,10 +66,10 @@ export function searchConsole(property, umgebung = process.env, holen = fetch) {
       { endgueltig: (e) => e.status && e.status !== 429 && e.status < 500 }
     );
 
-  async function alles(startDate, endDate, dimensions) {
+  async function alles(startDate, endDate, dimensions, zusatz = {}) {
     const zeilen = [];
     for (let startRow = 0; ; startRow += 25_000) {
-      const teil = await abfragen({ startDate, endDate, dimensions, rowLimit: 25_000, startRow, dataState: "all" });
+      const teil = await abfragen({ startDate, endDate, dimensions, rowLimit: 25_000, startRow, dataState: "all", ...zusatz });
       zeilen.push(...teil);
       if (teil.length < 25_000) return zeilen;
     }
@@ -84,5 +84,16 @@ export function searchConsole(property, umgebung = process.env, holen = fetch) {
       })),
     summen: async (von, bis) =>
       (await alles(von, bis, ["date", "country"])).map((z) => ({ datum: z.keys[0], land: z.keys[1].toUpperCase(), klicks: z.clicks, impressionen: z.impressions, position: z.position })),
+    /* Nur Googles KI-Antworten (KI-Übersicht, KI-Modus). Suchanfragen und Positionen gibt Google dafür nicht heraus.
+       Die Tagessumme ist eine eigene Abfrage: Je Seite gezählt, zählen zwei Seiten in einer Antwort doppelt. */
+    ki: async (von, bis) => {
+      const bereich = { scope: "GENERATIVE_AI" };
+      const tage = await alles(von, bis, ["date"], bereich);
+      const seiten = await alles(von, bis, ["date", "page"], bereich);
+      return {
+        tage: tage.map((z) => ({ datum: z.keys[0], klicks: z.clicks, impressionen: z.impressions })),
+        seiten: seiten.map((z) => ({ datum: z.keys[0], seite: z.keys[1], klicks: z.clicks, impressionen: z.impressions })),
+      };
+    },
   };
 }

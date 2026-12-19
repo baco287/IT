@@ -131,6 +131,27 @@ const STUFEN = [
   CREATE INDEX verbrauch_zeit ON verbrauch(zeit);
   CREATE INDEX keywords_status ON keywords(status, punkte);
   `,
+  /* KI-Suche (module/ki-suche.mjs) */
+  `
+  /* Googles KI-Antworten. seite = '' ist die Summe des Tages. */
+  CREATE TABLE ki_google (
+    datum TEXT NOT NULL, seite TEXT NOT NULL, klicks INTEGER NOT NULL, impressionen INTEGER NOT NULL, PRIMARY KEY (datum, seite)
+  ) WITHOUT ROWID;
+  /* Zähler aus dem Zugriffsprotokoll, ohne IP-Adressen */
+  CREATE TABLE ki_abrufe (
+    datum TEXT NOT NULL, dienst TEXT NOT NULL, seite TEXT NOT NULL, gelesen INTEGER NOT NULL, abgewiesen INTEGER NOT NULL, PRIMARY KEY (datum, dienst, seite)
+  ) WITHOUT ROWID;
+  CREATE TABLE ki_besuche (
+    datum TEXT NOT NULL, von TEXT NOT NULL, seite TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (datum, von, seite)
+  ) WITHOUT ROWID;
+  CREATE TABLE ki_seiten (
+    seite TEXT PRIMARY KEY, titel TEXT NOT NULL, antwort INTEGER NOT NULL, fragen INTEGER NOT NULL, quellen INTEGER NOT NULL, ratgeber INTEGER NOT NULL
+  );
+  /* Wann eine Quelle zuletzt gelesen wurde, was dabei schiefging und was sonst noch aufgefallen ist */
+  CREATE TABLE ki_stand (
+    quelle TEXT PRIMARY KEY CHECK (quelle IN ('google','protokoll','seiten')), zeit TEXT, seit TEXT, fehler TEXT, fehler_zeit TEXT, daten TEXT NOT NULL DEFAULT '{}'
+  );
+  `,
 ];
 
 export const jetzt = () => new Date().toISOString();

@@ -88,6 +88,20 @@ details > summary + * { margin-top: .7rem; }
 .kasten h3 { font-size: 1rem; margin-bottom: .4rem; }
 .seite-mit-rand { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
 .seite-mit-rand > div { display: grid; gap: 1.25rem; min-width: 0; }
+.zeitraum { display: flex; gap: .25rem; }
+.zeitraum button { min-height: 2.2rem; padding: .1rem .8rem; border: 0; border-radius: 8px; background: none; color: var(--grau); font-weight: 600; font-size: .95rem; cursor: pointer; }
+.zeitraum button:hover { background: var(--flaeche); }
+.zeitraum button[aria-pressed="true"] { background: var(--blau-hell); color: var(--akzent-tief); }
+.rest { margin-top: .6rem; }
+.diagramme { display: grid; gap: 1.25rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.saeulen { margin: 0; min-width: 0; }
+.saeulen figcaption, .achse { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-size: .92rem; }
+.saeulen output, .achse { color: var(--grau); font-variant-numeric: tabular-nums; }
+.saeulen svg { display: block; width: 100%; height: 7.5rem; margin-top: .5rem; border-bottom: 1px solid var(--grau); }
+.saeulen .flaeche { fill: transparent; }
+.saeulen .saeule { fill: var(--akzent); }
+.saeulen g:hover .flaeche { fill: var(--flaeche); }
+.achse { font-size: .86rem; padding-top: .25rem; }
 .meldung { position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%); max-width: min(38rem, 92vw); background: var(--schwarz); color: #fff; padding: .8rem 1.2rem; border-radius: 10px; z-index: 20; }
 .meldung.fehler { background: var(--rot); }
 @media (max-width: 60rem) { .seite-mit-rand { grid-template-columns: minmax(0, 1fr); } }

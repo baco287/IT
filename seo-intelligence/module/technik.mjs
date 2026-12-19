@@ -8,6 +8,7 @@ import { promisify } from "node:util";
 import { REPO } from "../kern/einstellungen.mjs";
 import { heute, jetzt } from "../kern/db.mjs";
 import { GRENZEN } from "../anbindungen/pagespeed.mjs";
+import { aufbauMerken } from "./ki-suche.mjs";
 import { empfehlen } from "./leistung.mjs";
 
 const ausfuehren = promisify(execFile);
@@ -48,6 +49,7 @@ export function merkeBefunde(db, { kritisch, hinweise }) {
 export async function technikPruefen(k) {
   const b = await (k.technikBericht ?? bericht)();
   const { neu, behoben } = merkeBefunde(k.db, b);
+  aufbauMerken(k.db, b);
   k.melden?.(`${b.seiten.length} Seiten geprüft: ${b.kritisch.length} kritische Fehler, ${b.hinweise.length} Hinweise (${neu} neu, ${behoben} behoben).`, b.kritisch.length ? "fehler" : "info");
   return { seiten: b.seiten.length, kritisch: b.kritisch.length, hinweise: b.hinweise.length };
 }

@@ -7,7 +7,7 @@ Der Agent sammelt Daten, bewertet Suchbegriffe, bereitet Texte vor und prüft si
 | Teil | Ort |
 |---|---|
 | Ablaufsteuerung und Befehle | `seo-intelligence/orchester.mjs`, `seo-intelligence/lauf.mjs` |
-| Fachmodule: Strategie, Suchbegriffe, Wettbewerb, Briefing, Text, Technik, Qualität, Auswertung | `seo-intelligence/module/` |
+| Fachmodule: Strategie, Suchbegriffe, Wettbewerb, Briefing, Text, Technik, Qualität, Auswertung, KI-Suche | `seo-intelligence/module/` |
 | Datenbank, Kostenlimit, Statuswege, Abruf fremder Seiten, Zeitplan | `seo-intelligence/kern/` |
 | Search Console, PageSpeed, DataForSEO, Veröffentlichung | `seo-intelligence/anbindungen/` |
 | Einstellungen ohne Schlüssel | `seo-intelligence/einstellungen.json` |
@@ -42,7 +42,7 @@ In `einstellungen.json` unter `zeitplan`, Zeitzone Europe/Berlin:
 
 | Lauf | Wann | Was |
 |---|---|---|
-| täglich | 06:15 | Google-Zahlen, technische Prüfung, fällige geplante Seiten, Empfehlungen |
+| täglich | 06:15 | Google-Zahlen, technische Prüfung, KI-Suche, fällige geplante Seiten, Empfehlungen |
 | wöchentlich | Montag 06:40 | Suchbegriffe, Wettbewerb, Bewertung, Ideen, Briefings, Entwürfe, Bericht |
 | monatlich | am 2. um 07:10 | Ladezeiten, Aktualität, Themenfelder, Bericht |
 
@@ -50,7 +50,7 @@ Auf dem Server laufen sie als systemd-Timer, unabhängig vom Mac und von Claude 
 
 ## Umgebungsvariablen
 
-Nie ins Repo schreiben. Am Mac in der Umgebung, auf dem Server in `/etc/seo-intelligence/env`.
+Nie ins Repo schreiben. Am Mac in `seo-intelligence/.env` (vom Git ausgeschlossen, beim Start von selbst gelesen), auf dem Server in `/etc/seo-intelligence/env`.
 
 | Name | Wofür | Ohne den Wert |
 |---|---|---|
@@ -63,7 +63,20 @@ Nie ins Repo schreiben. Am Mac in der Umgebung, auf dem Server in `/etc/seo-inte
 | `AUTO_PUBLISH` | bleibt `false` | `false` |
 | `SEO_ROLLEN` | `name=ansicht`, `name=redaktion`, `name=freigabe` | niemand darf etwas ändern |
 | `SEO_PROXY_SCHLUESSEL` | gemeinsames Geheimnis von nginx und Dashboard | Anmeldung wird abgewiesen |
+| `SEO_KI_PROTOKOLL` | Protokoll für die KI-Suche, sonst `/var/log/seo-ki/qontex.log` | Abrufe durch KI-Dienste bleiben unbekannt |
 | `SEO_DATEN`, `SEO_MODELL`, `SEO_MODUS`, `SEO_NUR_LESEN`, `SEO_ZEITPLAN` | Ordner, Modell, Betriebsart | Standardwerte |
+
+## KI-Suche
+
+Der Bereich zeigt, wie oft die Website in KI-Antworten vorkommt und wer sie dafür liest. Er ruft selbst keine KI auf und kostet nichts.
+
+| Was | Woher | Grenzen |
+|---|---|---|
+| Klicks und Impressionen in Googles KI-Antworten | Search Console, `scope: GENERATIVE_AI` | Suchanfragen und Positionen gibt Google dafür nicht heraus |
+| Abrufe durch ChatGPT, Claude, Perplexity und Besuche von dort | eigenes Protokoll von nginx nur für diese Fälle, ohne IP-Adressen | zählt nach dem Namen, mit dem sich ein Dienst meldet. Erfasst wird ab dem Einrichten |
+| kurze Antwort, Fragen, Quellen je Seite | Live-Prüfung (`scripts/seo-pilot/ki-aufbau.mjs`) | prüft den Aufbau, nicht die Qualität |
+
+Warnungen: ein Dienst ist gesperrt (robots.txt, nosnippet, der Server weist ab) oder die Zahlen sind um mindestens die Hälfte gefallen. Auf dem Server frischt das SEO Center die Zahlen alle sechs Stunden zusammen mit der Live-Prüfung auf, auch ohne Zeitplan.
 
 ## Kosten
 
@@ -79,7 +92,7 @@ ssh qx 'bash -s' < seo-intelligence/server/einrichten.sh
 ```
 
 3. Schlüssel und Rollen in `/etc/seo-intelligence/env` eintragen. Den Schlüssel trägt der Betreiber selbst ein.
-4. Zeitplan und Freigaben einschalten:
+4. Einschalten: `AKTIVIEREN=freigabe` nur die Freigaben online, `AKTIVIEREN=1` dazu den Zeitplan:
 
 ```bash
 ssh qx 'AKTIVIEREN=1 bash -s' < seo-intelligence/server/einrichten.sh

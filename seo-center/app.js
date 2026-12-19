@@ -32,8 +32,11 @@ function melden(text, fehler = false) {
 
 /* ---------- Bausteine ---------- */
 
-const tabelle = (kopf, zeilen, leer = "Noch keine Einträge.") =>
-  zeilen.length
+/* Ab „hoechstens“ Zeilen steckt der Rest hinter einem Klick */
+const tabelle = (kopf, zeilen, leer = "Noch keine Einträge.", hoechstens = Infinity) =>
+  zeilen.length > hoechstens
+    ? `${tabelle(kopf, zeilen.slice(0, hoechstens))}<details class="rest"><summary class="klein">${zeilen.length - hoechstens} weitere</summary>${tabelle(kopf, zeilen.slice(hoechstens))}</details>`
+    : zeilen.length
     ? `<div class="tabelle"><table><thead><tr>${kopf.map((h) => `<th${h.startsWith(">") ? ' class="rechts"' : ""}>${esc(h.replace(/^>/, ""))}</th>`).join("")}</tr></thead><tbody>${zeilen.join("")}</tbody></table></div>`
     : `<p class="leise">${esc(leer)}</p>`;
 const td = (html, rechts = false) => `<td${rechts ? ' class="rechts zahl"' : ""}>${html}</td>`;
@@ -50,12 +53,23 @@ function marktWerte(name, m) {
     <div><dt>${esc(name)}: Klicks</dt><dd>${zahl(m.jetzt.klicks)}<small>Klickrate ${ctr}, Position ${zahl(m.jetzt.position, 1)}</small></dd></div>`;
 }
 
+/* Eine Säule je Tag. Oben rechts steht der höchste Tag, beim Darüberfahren oder Antippen der gewählte. */
+function saeulen(titel, punkte) {
+  const hoch = punkte.reduce((a, p) => (p.wert > a.wert ? p : a), { wert: 0 });
+  const text = (p) => `${tag(p.tag)}: ${zahl(p.wert)}`;
+  const ruhe = hoch.wert ? `höchster Tag ${text(hoch)}` : "bisher keine";
+  return `<figure class="saeulen"><figcaption><b>${esc(titel)}</b><output data-ruhe="${esc(ruhe)}">${esc(ruhe)}</output></figcaption>
+    <svg viewBox="0 0 ${punkte.length * 10} 100" preserveAspectRatio="none" role="img" aria-label="${esc(`${titel}, ${ruhe}. Alle Werte stehen in der Tabelle darunter.`)}">${punkte.map((p, n) => { const h = hoch.wert ? (p.wert / hoch.wert) * 98 : 0; return `<g data-wert="${esc(text(p))}"><rect class="flaeche" x="${n * 10}" width="10" height="100"/><rect class="saeule" x="${n * 10 + 1}" y="${(100 - h).toFixed(1)}" width="8" height="${h.toFixed(1)}"/></g>`; }).join("")}</svg>
+    <div class="achse"><span>${tag(punkte[0]?.tag)}</span><span>${tag(punkte[punkte.length - 1]?.tag)}</span></div></figure>`;
+}
+
 /* ---------- Bereiche ---------- */
 
 const BEREICHE = {
   uebersicht: ["Übersicht", uebersicht],
   inhalte: ["Inhalte", inhalte],
   keywords: ["Suchbegriffe", keywords],
+  ki: ["KI-Suche", kiSuche],
   berichte: ["Berichte", berichte],
   technik: ["Technik", technik],
   seiten: ["Website", seiten],
@@ -71,6 +85,7 @@ async function uebersicht() {
     ...d.warten.map((i) => `<li><span class="text">Entwurf lesen und entscheiden: <button class="wie-link" data-inhalt="${i.id}">${esc(i.titel)}</button></span>${marke("Bereit zur Freigabe", "aktiv")}</li>`),
     ...d.faellig.map((i) => `<li><span class="text">Geplant für ${tag(i.geplant_fuer)}, wartet auf „Veröffentlichen“: <button class="wie-link" data-inhalt="${i.id}">${esc(i.titel)}</button></span>${marke("fällig", "warn")}</li>`),
     ...kritisch.map((t) => `<li><span class="text">${esc(t.text)}</span>${marke("kritischer Fehler", "schlecht")}</li>`),
+    ...d.kiWarnungen.map((w) => `<li><span class="text">KI-Suche: <button class="wie-link" data-ziel="ki">${esc(w.titel)}</button></span>${marke("Warnung", "warn")}</li>`),
   ];
   return `
     ${feld("Das wartet auf Sie", tun.length ? `<ul class="liste">${tun.join("")}</ul>` : `<p class="leise">Nichts offen. Kein Entwurf wartet auf Freigabe, kein kritischer Fehler auf der Website.</p>`)}
@@ -186,6 +201,50 @@ async function keywords() {
     ${d.keywords.length ? "" : feld("Suchbegriffe", `<p class="leise">Noch keine. Der wöchentliche Lauf liest die Themenliste und die Search Console ein.</p>`)}`;
 }
 
+const LIEST = { antwort: "öffnet eine Seite, weil gerade jemand fragt", suche: "liest Seiten für den eigenen Suchindex", training: "sammelt Texte zum Lernen" };
+let tage = 28;
+async function kiSuche() {
+  const d = await api(`api/si/ki/${tage}`);
+  laufband(d.laeuft);
+  const g = d.google;
+  const z = d.zugriffe;
+  const wahl = `<div class="zeitraum" role="group" aria-label="Zeitraum">${d.zeitraeume.map((n) => `<button type="button" data-tage="${n}" aria-pressed="${n === tage}">${n} Tage</button>`).join("")}</div>`;
+  const prozent = (a, b) => (b ? `${zahl((a / b) * 100, 1)} %` : "unbekannt");
+  const davor = (feld) => (g.vorher ? veraenderung(g.jetzt[feld], g.vorher[feld], g.aussagekraeftig) : "noch kein Vergleich möglich");
+  const stoerung = (x, was) => (x.fehler ? `<p class="kasten warn">${was} konnten zuletzt nicht geholt werden (${zeit(x.fehlerZeit)} Uhr). Sie sehen den Stand davor.</p>` : "");
+  const summe = (art) => z.dienste.filter((x) => x.art === art).reduce((n, x) => n + x.abrufe, 0);
+  const seite = (p) => link(`https://qontex.de${p}`, p);
+  const alle = d.aufbau?.seiten ?? [];
+  const luecken = alle.filter((x) => x.fehlt.length);
+  return `
+    ${d.warnungen.length ? feld("Warnungen", `<ul class="liste">${d.warnungen.map((w) => `<li><span class="text"><b>${esc(w.titel)}</b><br><span class="leise">${esc(w.text)}</span><br>${esc(w.tun)}</span>${marke("Warnung", "warn")}</li>`).join("")}</ul>`) : d.aufbau ? `<p class="kasten gut">Keine Warnung. Kein KI-Dienst ist gesperrt${g?.aussagekraeftig ? ", und die Zahlen sind nicht eingebrochen" : ". Für einen Vergleich der Zahlen ist es noch zu früh"}.</p>` : ""}
+    ${g?.jetzt
+      ? `<section class="feld"><div class="kopfzeile"><h2>Googles KI-Antworten, ${tag(g.von)} bis ${tag(g.bis)}</h2>${wahl}</div>
+        <div class="stufen">${stoerung(g, "Die Google-Zahlen")}<dl class="werte"><div><dt>Klicks aus KI-Antworten</dt><dd>${zahl(g.jetzt.klicks)}<small>${davor("klicks")}</small></dd></div>
+        <div><dt>Impressionen in KI-Antworten</dt><dd>${zahl(g.jetzt.impressionen)}<small>${davor("impressionen")}</small></dd></div>
+        <div><dt>Anteil an allen Google-Klicks</dt><dd>${prozent(g.jetzt.klicks, g.alleKlicks)}<small>${g.alleKlicks === null ? "Vergleichszahl fehlt" : `von ${zahl(g.alleKlicks)} Klicks`}</small></dd></div></dl>
+        <div class="diagramme">${saeulen("Klicks je Tag", g.verlauf.map((t) => ({ tag: t.tag, wert: t.klicks })))}${saeulen("Impressionen je Tag", g.verlauf.map((t) => ({ tag: t.tag, wert: t.impressionen })))}</div>
+        <details><summary class="klein">Alle Tage als Tabelle</summary>${tabelle(["Tag", ">Impr.", ">Klicks"], [...g.verlauf].reverse().map((t) => `<tr>${td(tag(t.tag))}${td(zahl(t.impressionen), true)}${td(zahl(t.klicks), true)}</tr>`))}</details>
+        <p class="leise klein">Gezählt wird, wenn Google die Website in der KI-Übersicht oder im KI-Modus zeigt. Die Zahlen stecken auch in den normalen Google-Zahlen. Wonach gesucht wurde, gibt Google hier nicht heraus. Quelle: Search Console, Zahlen seit ${tag(g.seit)}, abgerufen ${zeit(g.abgerufen)} Uhr.</p></div></section>`
+      : feld("Googles KI-Antworten", `<p class="leise">${g?.leer ? "Google hat qontex.de bisher in keiner KI-Antwort gezählt." : g?.fehler ? `Google hat die Zahlen nicht geliefert: ${esc(g.fehler)}` : d.verbunden.google ? "Noch keine Zahlen gespeichert. Sie kommen mit dem nächsten täglichen Lauf (Bereich „Agent“)." : "Die Search Console ist hier noch nicht verbunden. Bis dahin ist unbekannt, wie oft Google die Website in KI-Antworten zeigt."}</p>`)}
+    ${z?.dienste
+      ? `<section class="feld"><div class="kopfzeile"><h2>ChatGPT, Claude und Perplexity, ${tag(z.von)} bis ${tag(z.bis)}</h2>${g?.jetzt ? "" : wahl}</div>
+        <div class="stufen">${stoerung(z, "Die Abrufe")}<dl class="werte"><div><dt>Geöffnet nach einer Frage</dt><dd>${zahl(summe("antwort"))}<small>Jemand hat gefragt, der Dienst hat dafür eine Seite gelesen.</small></dd></div>
+        <div><dt>Besuche von dort</dt><dd>${zahl(z.besuche.reduce((n, b) => n + b.n, 0))}<small>${z.besuche.length ? z.besuche.map((b) => `${esc(b.von)} ${zahl(b.n)}`).join(", ") : "bisher keine erkannt"}</small></dd></div>
+        <div><dt>Für den Suchindex gelesen</dt><dd>${zahl(summe("suche"))}<small>damit der Dienst die Seiten kennt</small></dd></div></dl>
+        ${tabelle(["Dienst", "Was er tut", ">Abrufe", ">Davor", "Zugang"], z.dienste.map((x) => `<tr>${td(`<b>${esc(x.anbieter)}</b><br><span class="leise">${esc(x.id)}</span>`)}${td(LIEST[x.art])}${td(zahl(x.abrufe), true)}${td(x.vorher === null ? "" : zahl(x.vorher), true)}${td(x.gesperrt ? marke("gesperrt", "schlecht") : x.abgewiesen ? marke(`${zahl(x.abgewiesen)} abgewiesen`, "warn") : marke("frei", "gut"))}</tr>`))}
+        <p class="leise klein">Quelle: eigenes Protokoll des Servers, ohne IP-Adressen, gesammelt seit ${tag(z.seit)}. Gezählt wird nach dem Namen, mit dem sich ein Dienst meldet. Besuche erkennt der Server nur, wenn der Dienst die Herkunft mitschickt, es können also mehr sein.</p></div></section>`
+      : feld("ChatGPT, Claude und Perplexity", `<p class="leise">${z?.fehler ? `Das Protokoll des Servers ist nicht lesbar: ${esc(z.fehler)}` : d.verbunden.protokoll ? "Noch nichts ausgewertet. Das passiert beim nächsten Lauf." : "Das Protokoll gibt es nur auf dem Server, hier sind die Abrufe deshalb unbekannt."}</p>`)}
+    ${g?.jetzt || z?.dienste ? `<div class="zwei">
+      ${g?.jetzt ? feld("Stärkste Seiten in Googles KI-Antworten", tabelle(["Seite", ">Impr.", ">Klicks"], g.seiten.map((x) => `<tr>${td(seite(x.seite))}${td(zahl(x.impressionen), true)}${td(zahl(x.klicks), true)}</tr>`), "In diesem Zeitraum keine.", 12)) : ""}
+      ${z?.dienste ? feld("Was ChatGPT und Co. lesen", tabelle(["Seite", ">Nach einer Frage", ">Suchindex"], z.seiten.map((x) => `<tr>${td(seite(x.seite))}${td(zahl(x.antwort), true)}${td(zahl(x.suche), true)}</tr>`), "In diesem Zeitraum keine.", 12)) : ""}
+    </div>` : ""}
+    ${d.aufbau ? feld("Aufbau der Seiten", `<div class="stufen"><p class="leise">Damit ein KI-Dienst eine Seite gut zitieren kann, prüft der Agent drei Dinge: Steht oben eine kurze Antwort? Gibt es Fragen und Antworten? Sind Quellen genannt? Quellen erwartet er nur bei Ratgebern.</p>
+      <dl class="werte">${[["Kurze Antwort", "antwort", alle, "Seiten"], ["Fragen und Antworten", "fragen", alle, "Seiten"], ["Quellen", "quellen", alle.filter((x) => x.ratgeber), "Ratgebern"]].map(([n, f, l, was]) => `<div><dt>${n}</dt><dd>${zahl(l.filter((x) => x[f]).length)}<small>von ${zahl(l.length)} ${was}</small></dd></div>`).join("")}</dl>
+      ${tabelle(["Seite", ">Impr. in KI-Antworten", "Fehlt"], luecken.map((x) => `<tr>${td(`${link(`https://qontex.de${x.seite}`, x.titel || x.seite)}<br><span class="leise">${esc(x.seite)}</span>`)}${td(d.google?.jetzt || d.google?.leer ? zahl(x.impressionen) : "unbekannt", true)}${td(x.fehlt.map((f) => marke(f, "warn")).join(" "))}</tr>`), "Auf keiner Seite fehlt etwas.", 15)}
+      <p class="leise klein">Impressionen der letzten 90 Tage. Oben stehen die Seiten, die Google schon in KI-Antworten zeigt.</p></div>`, `<span class="leise">geprüft ${zeit(d.aufbau.zeit)} Uhr</span>`) : feld("Aufbau der Seiten", `<p class="leise">Noch nicht geprüft. Im Bereich „Technik“ auf „Jetzt prüfen“ klicken.</p>`)}`;
+}
+
 async function berichte() {
   const d = await api("api/si/berichte");
   if (!d.berichte.length) return feld("Berichte", `<p class="leise">Noch kein Bericht. Der erste entsteht mit dem wöchentlichen Lauf.</p>`);
@@ -220,7 +279,7 @@ async function agent() {
   laufband(d.laeuft);
   const start = (art, text) => `<li><span class="text"><b>${LAUFNAME[art]}</b><br><span class="leise">${text} ${d.zeitplanAktiv ? `Nächster Termin: ${zeit(d.naechste[art])}.` : "Zeitplan ist noch nicht eingeschaltet."}</span></span>${darf("redaktion") ? `<button class="knopf hell schmal" data-post="api/si/lauf" data-daten='{"art":"${art}"}' ${d.laeuft ? "disabled" : ""}>Jetzt starten</button>` : ""}</li>`;
   return `<dl class="werte"><div><dt>Kosten heute</dt><dd>${geld(d.kosten.tag)}<small>Limit ${geld(d.kosten.limit.jeTag)}</small></dd></div><div><dt>Kosten diesen Monat</dt><dd>${geld(d.kosten.monat)}<small>Limit ${geld(d.kosten.limit.jeMonat)}</small></dd></div><div><dt>Limit je Lauf</dt><dd>${geld(d.kosten.limit.jeLauf)}<small>danach hört der Lauf auf</small></dd></div></dl>
-    <div class="zwei">${feld("Läufe starten", `<ul class="liste">${start("taeglich", "Google-Zahlen, Live-Seite, geplante Seiten.")}${start("woechentlich", "Suchbegriffe, Wettbewerb, Ideen, Entwürfe, Bericht.")}${start("monatlich", "Ladezeiten, alte Seiten, neue Themen, Bericht.")}</ul>`)}
+    <div class="zwei">${feld("Läufe starten", `<ul class="liste">${start("taeglich", "Google-Zahlen, Live-Seite, KI-Suche, geplante Seiten.")}${start("woechentlich", "Suchbegriffe, Wettbewerb, Ideen, Entwürfe, Bericht.")}${start("monatlich", "Ladezeiten, alte Seiten, neue Themen, Bericht.")}</ul>`)}
     ${feld("Module", `<ul class="liste">${d.module.map((m) => `<li><span class="text"><b>${esc(m.name)}</b><br><span class="leise">${esc(m.was)}${m.zuletzt ? `. Zuletzt: ${esc(m.zuletzt.text)}` : ""}</span></span><span class="leise">${m.zuletzt ? zeit(m.zuletzt.zeit) : "noch nie"}</span></li>`).join("")}</ul>`)}</div>
     ${feld("Protokoll", tabelle(["Lauf", "Start", "Dauer", "Ausgelöst von", "Ergebnis", ">Kosten"], d.laeufe.map((l) => `<tr>${td(`<button class="wie-link" data-lauf="${l.id}">${esc(LAUFNAME[l.art] ?? l.art)}</button><div data-protokoll="${l.id}" hidden></div>`)}${td(zeit(l.start))}${td(l.ende ? `${zahl((new Date(l.ende) - new Date(l.start)) / 1000)} s` : "")}${td(esc(l.ausloeser))}${td(marke(STAND[l.status], statusArt[l.status]))}${td(geld(l.dollar), true)}</tr>`), "Noch kein Lauf."))}
     ${feld("Verbrauch der letzten 30 Tage", tabelle(["Aufgabe", "Dienst", ">Anfragen", ">Eingabe", ">Ausgabe", ">Kosten"], d.verbrauch.map((v) => `<tr>${td(esc(v.modul))}${td(`${esc(v.dienst)}, ${esc(v.modell)}`)}${td(zahl(v.n), true)}${td(zahl(v.eingabe), true)}${td(zahl(v.ausgabe), true)}${td(geld(v.dollar), true)}</tr>`), "Noch kein Verbrauch."))}`;
@@ -280,6 +339,11 @@ async function senden(pfad, daten, weiter) {
 document.addEventListener("click", async (e) => {
   const k = e.target.closest("button");
   if (!k) return;
+  if (k.dataset.tage) {
+    tage = Number(k.dataset.tage);
+    await zeigen({ ruhig: true });
+    return $(`[data-tage="${tage}"]`)?.focus();
+  }
   const { ziel, inhalt, post, daten, frage, weiter, wartet, lauf, fassung, von } = k.dataset;
   try {
     if (ziel) location.hash = ziel;
@@ -306,6 +370,11 @@ document.addEventListener("click", async (e) => {
   } finally {
     if (k.isConnected) k.disabled = false;
   }
+});
+
+document.addEventListener("pointerover", (e) => {
+  const ziel = e.target.closest?.(".saeulen");
+  for (const o of document.querySelectorAll(".saeulen output")) o.textContent = (o.closest(".saeulen") === ziel && e.target.closest("[data-wert]")?.dataset.wert) || o.dataset.ruhe;
 });
 
 document.addEventListener("submit", async (e) => {

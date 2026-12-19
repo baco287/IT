@@ -10,6 +10,7 @@ import { abrufer, istOeffentlich, pruefeAdresse, robotsErlaubt, robotsRegeln, st
 import { aehnlich, schluessel, slugAus, suchabsicht } from "../kern/begriffe.mjs";
 import { oeffneDb } from "../kern/db.mjs";
 import { frageKi, fremderText } from "../kern/ki.mjs";
+import { ladeSchluessel } from "../kern/umgebung.mjs";
 import { SchonBelegt, ohneGeheimnisse, sperreNehmen, starteLauf } from "../kern/lauf.mjs";
 import { feste } from "../module/waechter.mjs";
 import { bewerten } from "../module/strategie.mjs";
@@ -182,4 +183,21 @@ test("Zeitplan: deutsche Uhrzeit, auch über die Zeitumstellung", async () => {
   assert.equal(naechsteLaeufe(plan, new Date("2027-06-30T23:00:00Z")).monatlich, "2027-07-02T05:10:00.000Z");
   assert.equal(systemdTermin(plan, "woechentlich"), "Mon *-*-* 06:40:00 Europe/Berlin");
   assert.equal(systemdTermin(plan, "monatlich"), "*-*-02 07:10:00 Europe/Berlin");
+});
+
+test("Schlüsseldatei am Mac: fehlt sie, läuft alles weiter; was schon gesetzt ist, gewinnt", () => {
+  const ordner = fs.mkdtempSync(path.join(os.tmpdir(), "seo-env-"));
+  const datei = path.join(ordner, ".env");
+  try {
+    assert.equal(ladeSchluessel(datei), false);
+    process.env.SEO_PROBE_GESETZT = "umgebung";
+    fs.writeFileSync(datei, "SEO_PROBE_GESETZT=datei\nSEO_PROBE_NEU=datei\n");
+    assert.equal(ladeSchluessel(datei), true);
+    assert.equal(process.env.SEO_PROBE_GESETZT, "umgebung");
+    assert.equal(process.env.SEO_PROBE_NEU, "datei");
+  } finally {
+    delete process.env.SEO_PROBE_GESETZT;
+    delete process.env.SEO_PROBE_NEU;
+    fs.rmSync(ordner, { recursive: true, force: true });
+  }
 });
