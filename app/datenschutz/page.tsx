@@ -95,6 +95,15 @@ export default function Datenschutz() {
           bestehenden Webseite und Ihre Projektbeschreibung.
         </p>
         <p className={p}>
+          Dasselbe gilt für die Demo-Anfrage auf der Seite „QonteX Business AI“.
+          Dort verarbeiten wir zusätzlich Ihre Angaben zu Unternehmen und Branche,
+          das gewählte Modell und die Bereiche, die die KI übernehmen soll. Die
+          Simulation und der Rechner auf dieser Seite laufen ausschließlich in
+          Ihrem Browser: Es ist keine KI angeschlossen, es wird nichts gespeichert
+          und nichts übertragen. Die Zahlen aus dem Rechner gelangen nur dann in
+          das Formular, wenn Sie sie selbst übernehmen und absenden.
+        </p>
+        <p className={p}>
           Für die technische Übermittlung der Formulare nutzen wir den Dienst
           FormSubmit (formsubmit.co). Ihre Angaben werden dabei an FormSubmit
           übertragen und von dort per E-Mail an uns weitergeleitet. Wir löschen

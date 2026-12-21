@@ -189,7 +189,7 @@ export default function Navbar() {
 
   const closeMobile = () => setMobileOpen(false);
   /* Seiten mit dunklem Grund: Startseite und Shopify-Seite */
-  const dunkleSeite = pathname === "/" || pathname.startsWith("/shopify-agentur");
+  const dunkleSeite = pathname === "/" || pathname.startsWith("/shopify-agentur") || pathname.startsWith("/business-ai");
   const dunkel = dunkleSeite && ueberDunkel && !mobileOpen;
   /* „Über QonteX“: durchsichtig über dem Studiobild, bis gescrollt wird */
   const klar = pathname.startsWith("/ueber") && !scrolled && !mobileOpen;
@@ -233,14 +233,17 @@ export default function Navbar() {
               }
               const active = isActive(pathname, item.href);
               return (
-                <li key={item.href}>
+                /* Auf schmalen Bildschirmen (1024 bis 1150 px) fehlt der Platz für sechs Einträge:
+                   „Kontakt“ steht dort schon im Knopf rechts */
+                <li key={item.href} className={item.href === "/kontakt" ? "hidden min-[1150px]:block" : undefined}>
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`nav-fx relative inline-flex h-11 items-center rounded-[6px] px-2 text-[15px] font-medium transition-colors ${
+                    className={`nav-fx relative inline-flex h-11 items-center whitespace-nowrap rounded-[6px] px-2 text-[15px] font-medium transition-colors ${
                       dunkel ? "text-mist hover:text-white" : active ? "text-ink" : "text-muted hover:text-ink"
                     }`}
                   >
+                    {item.neu && <span aria-hidden className={`mr-2 h-[7px] w-[7px] flex-none rounded-full ${dunkel ? "bg-signal" : "bg-signal-ink"}`} />}
                     {item.label}
                     {active && <span className="absolute inset-x-2 bottom-1 h-0.5 bg-signal-ink" aria-hidden />}
                   </Link>
@@ -253,7 +256,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/kontakt"
-            className={`btn-fx fx-solid hidden min-h-11 items-center justify-center rounded-[10px] px-5 text-[15px] font-semibold transition-colors duration-300 hover:text-night sm:inline-flex ${
+            className={`btn-fx fx-solid hidden min-h-11 items-center justify-center whitespace-nowrap rounded-[10px] px-5 text-[15px] font-semibold transition-colors duration-300 hover:text-night sm:inline-flex ${
               dunkel ? "bg-white text-night" : "bg-night text-white"
             }`}
           >
@@ -305,6 +308,7 @@ export default function Navbar() {
                           active ? "text-signal-ink" : "text-ink"
                         }`}
                       >
+                        {item.neu && <span aria-hidden className="mr-2.5 h-2 w-2 flex-none rounded-full bg-signal-ink" />}
                         {item.label}
                       </Link>
                     </li>

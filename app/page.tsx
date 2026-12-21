@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Startkopf from "@/components/home/Startkopf";
 import Wandel from "@/components/home/Wandel";
+import Produkt from "@/components/home/Produkt";
 import Leistungen from "@/components/home/Leistungen";
 import Ablauf from "@/components/home/Ablauf";
 import WerDahinter from "@/components/home/WerDahinter";
@@ -42,6 +43,7 @@ export default function Home() {
       <main id="inhalt" tabIndex={-1} className="lichtwelt bg-night-deep outline-none">
         <Startkopf />
         <Wandel />
+        <Produkt />
         <Leistungen />
         <Ablauf />
         <WerDahinter />

@@ -1,5 +1,6 @@
 import { LEISTUNGEN, LOESUNGEN, offerHref } from "./offers";
 import { SHOPIFY_PFAD } from "./shopify";
+import { BA_PFAD } from "./business-ai";
 
 /* Eigene Landingpage außerhalb von /leistungen/<slug>/, im Menü unter „Leistungen“ */
 export const SHOPIFY_NAV: NavLink = {
@@ -8,10 +9,17 @@ export const SHOPIFY_NAV: NavLink = {
   text: "Shopify-Shops entwickeln, optimieren und automatisieren.",
 };
 
+/* Eigenes Produkt mit eigener Seite: steht im Menü ganz vorn und in der Fußzeile unter „Lösungen“ */
+export const BA_NAV: NavLink = {
+  href: BA_PFAD,
+  label: "Business AI",
+  text: "Webseite, Kalender, WhatsApp-Agent und Telefonassistent als ein System.",
+};
+
 export type NavLink = { href: string; label: string; text?: string };
 export type NavGroup = { label: string; href: string; overview: string; items: NavLink[] };
 
-/** Hauptnavigation: Leistungen | Lösungen | Referenzen | Über QonteX | Kontakt (Startseite über das Logo) */
+/** Hauptnavigation: Business AI | Leistungen | Lösungen | Referenzen | Über QonteX | Kontakt (Startseite über das Logo) */
 export const NAV_GROUPS: Record<"leistungen" | "loesungen", NavGroup> = {
   leistungen: {
     label: "Leistungen",
@@ -27,9 +35,11 @@ export const NAV_GROUPS: Record<"leistungen" | "loesungen", NavGroup> = {
   },
 };
 
-export type NavItem = { kind: "link"; href: string; label: string } | { kind: "group"; key: "leistungen" | "loesungen" };
+/** `neu`: Lichtpunkt vor dem Eintrag (das eigene Produkt) */
+export type NavItem = { kind: "link"; href: string; label: string; neu?: boolean } | { kind: "group"; key: "leistungen" | "loesungen" };
 
 export const NAV: NavItem[] = [
+  { kind: "link", href: BA_NAV.href, label: BA_NAV.label, neu: true },
   { kind: "group", key: "leistungen" },
   { kind: "group", key: "loesungen" },
   { kind: "link", href: "/referenzen", label: "Referenzen" },

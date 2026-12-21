@@ -174,3 +174,37 @@ Bild der Seite, vom Kopf bis zum Konfigurator.
 Bewusste Ausnahme von den Hausregeln (stand so im Auftrag): Kennzeile über der H1 und zwei
 grüne Wörter in der Überschrift. Einzelheiten, Inhaltsregeln und der Plan für weitere
 Shopify-Seiten: `docs/SHOPIFY-SEITE.md`.
+
+## Produktseite `/business-ai/` (21.12.2026)
+
+QonteX Business AI als eigenes Produkt, in der Welt der Startseite (dunkel, Glas, das wandernde
+Licht). Eigenes dieser Seite: **die Leitungen**. Jede Anfrage ist ein Lichtpunkt, der durch das
+System läuft.
+
+```
+Idee:        Eine Anfrage kommt an und man sieht zu, wie sie von selbst erledigt wird.
+Metapher:    Schaltplan. Kanäle oben, Kern in der Mitte, Kalender und Dashboard unten.
+Signatur:    Systemkarte im Kopf: ein Lichtpunkt läuft vom Kanal durch den Kern in den Kalender,
+             die Antwort geht zurück, das Dashboard zählt hoch. Antippbar, anhaltbar.
+Gefühl:      „Das läuft ja von allein.“
+Bewegung:    fließen wie Strom durch eine Leitung: gleichmäßig, ohne Federn
+Bild:        der Kopf mit der Überschrift links und der laufenden Karte rechts
+```
+
+- Kopf: Überschrift fest dreizeilig, daneben die Systemkarte. Sie läuft von selbst im Kreis durch
+  drei Abläufe (Telefon, WhatsApp, Webseite) und ruht bei „Bewegung reduzieren“.
+- Was heute liegen bleibt: sechs Zeilen an der Lichtlinie, je „So läuft es heute“ gegen „Mit
+  Business AI“, keine Karten.
+- Module: klebende Glasscheibe links, acht gebaute Vorschauen (kein Bildmaterial, keine Icons in
+  Kacheln), rechts Text mit „Das bringt es“. Am Handy hat jedes Modul seine Vorschau.
+- Simulation: links das Gespräch, rechts das Dashboard des Beispielbetriebs. Was im Gespräch
+  zugesagt wird, erscheint im Kalender, im Zähler und im Verlauf. Deutlich als Simulation
+  gekennzeichnet (einzige Stelle mit der Warnfarbe Orange).
+- Rechner: Eingaben als Zeilen, Ergebnis als zwei große Zahlen mit dem Rechenweg darunter.
+- Modelle: eine Vergleichstabelle statt drei Karten, die mittlere Spalte als Glasfläche. Am Handy
+  Umschalter und Liste.
+- Schluss und Formular sind ein Abschnitt: links die Aussage, rechts die Demo-Anfrage.
+
+Bewusste Ausnahmen von den Hausregeln (standen so im Auftrag): Du-Form und Kennung „QonteX
+Business AI“ über der H1. Auf der Startseite steht der Abschnitt in der Sie-Form.
+Inhaltsregeln und offene Punkte: `docs/BUSINESS-AI.md`.

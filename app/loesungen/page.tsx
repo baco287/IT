@@ -9,6 +9,7 @@ import { btnSolidLg, container, textLink } from "@/components/ui";
 import { LOESUNGEN } from "@/lib/offers";
 import { CTA_LABEL } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
+import { BA_PFAD } from "@/lib/business-ai";
 
 export const metadata: Metadata = pageMeta({
   title: "Lösungen: KI-Agenten, WhatsApp, Telefon, CRM",
@@ -44,6 +45,13 @@ export default function LoesungenPage() {
                 Buchungs-Demo
               </Link>{" "}
               mit zwei erfundenen Betrieben aus Gastronomie und Kfz-Service.
+            </p>
+            <p className="mt-4 max-w-[44rem] text-[16.5px] leading-relaxed text-muted">
+              Mehrere dieser Lösungen gibt es auch fertig verbunden als ein System:{" "}
+              <Link href={BA_PFAD} className={textLink}>
+                QonteX Business AI
+              </Link>{" "}
+              mit Website, Kalender, WhatsApp-Agent und Telefonassistent.
             </p>
           </div>
         </section>

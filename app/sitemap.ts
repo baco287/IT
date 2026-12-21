@@ -4,6 +4,7 @@ import { COMPANY } from "@/lib/company";
 import { BRANCHEN } from "@/lib/branchen";
 import { alleSeiten, beitraegeIn, bereiche, hatBereichsseite, seitenPfad, type Seite } from "@/lib/seiten";
 import { SHOPIFY_PFAD } from "@/lib/shopify";
+import { BA_PFAD } from "@/lib/business-ai";
 
 export const dynamic = "force-static";
 
@@ -33,6 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LOESUNGEN.map((o) => entry(offerHref(o), 0.8)),
     /* Shopify-Landingpage, neu am 18.12.2026 */
     entry(SHOPIFY_PFAD, 0.9),
+    /* Produktseite QonteX Business AI, neu am 21.12.2026 */
+    entry(BA_PFAD, 0.9),
     entry("/branchen", 0.7),
     ...BRANCHEN.map((b) => entry(`/branchen/${b.slug}`, 0.7)),
     entry("/ueber", 0.6),

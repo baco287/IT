@@ -2,7 +2,7 @@ import Link from "next/link";
 import Wordmark from "./Wordmark";
 import { container } from "./ui";
 import { BRANCHEN } from "@/lib/branchen";
-import { NAV_GROUPS } from "@/lib/navigation";
+import { BA_NAV, NAV_GROUPS } from "@/lib/navigation";
 import { ADDRESS_LINE, COMPANY, EMAIL, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "@/lib/company";
 
 const COMPANY_LINKS = [
@@ -29,7 +29,7 @@ const linkCls = "inline-flex min-h-10 items-center py-1 text-[15px] leading-snug
 export default function Footer() {
   const groups = [
     { title: "Leistungen", links: NAV_GROUPS.leistungen.items },
-    { title: "Lösungen", links: NAV_GROUPS.loesungen.items },
+    { title: "Lösungen", links: [{ href: BA_NAV.href, label: "QonteX Business AI" }, ...NAV_GROUPS.loesungen.items] },
     { title: "Unternehmen", links: COMPANY_LINKS },
     { title: "Für Sie", links: MORE_LINKS },
   ];

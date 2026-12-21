@@ -12,6 +12,7 @@ import { EXAMPLES } from "@/lib/examples";
 import { firstSentence, offerByPath, offerDetails, offerHref, type Offer } from "@/lib/offers";
 import { AREA_SERVED, COMPANY, CTA_LABEL } from "@/lib/company";
 import { seitenPfad, seitenZuAngebot } from "@/lib/seiten";
+import { BA_KURZ, BA_NAME, BA_PFAD, BA_VERWANDT } from "@/lib/business-ai";
 
 const KIND: Record<Offer["kind"], { label: string; href: string }> = {
   leistung: { label: "Leistungen", href: "/leistungen" },
@@ -60,6 +61,8 @@ export default function OfferPage({ offer }: { offer: Offer }) {
   const kind = KIND[offer.kind];
   const d = offerDetails(offer);
   const related = offer.related.map((p) => offerByPath(p)).filter((o): o is Offer => Boolean(o));
+  /* Das Produkt, das diese Leistung mit den anderen zu einem System verbindet (lib/business-ai.ts) */
+  const imPaket = BA_VERWANDT.includes(href);
   /* Ratgeber und Landingpages des SEO-Piloten, die zu dieser Seite gehören (docs/SEO-PILOT.md) */
   const beitraege = seitenZuAngebot(href).slice(0, 3); // die drei neuesten, der Rest steht im Ratgeber
 
@@ -207,7 +210,7 @@ export default function OfferPage({ offer }: { offer: Offer }) {
         )}
 
         {/* Verwandte Seiten */}
-        {related.length + beitraege.length > 0 && (
+        {(imPaket || related.length + beitraege.length > 0) && (
           <section aria-labelledby="verwandt-heading" className="on-dark border-t border-edge bg-night">
             <div className={`${container} py-16 lg:py-20`}>
               <h2 id="verwandt-heading" className="text-[1.6rem] text-white sm:text-[1.8rem]">
@@ -216,6 +219,18 @@ export default function OfferPage({ offer }: { offer: Offer }) {
               {/* Als Zeilen statt gleich großer Karten; Text aus dem Einstieg der Zielseite, damit
                   er sich nicht mit dem Menü wiederholt */}
               <ul className="mt-8 border-t border-edge">
+                {imPaket && (
+                  <li className="group relative grid gap-x-10 gap-y-1 border-b border-edge py-5 transition-colors duration-300 hover:bg-night-2 md:grid-cols-[17rem_minmax(0,1fr)] md:items-baseline md:px-3">
+                    <h3 className="text-[1.25rem] text-white">
+                      <Link href={BA_PFAD} className={`group/link py-1 ${rowLink}`}>
+                        <span className="inline-block transition-[transform,color] duration-300 group-hover/link:translate-x-1.5 group-hover/link:text-signal motion-reduce:transition-none">
+                          {BA_NAME}
+                        </span>
+                      </Link>
+                    </h3>
+                    <p className="text-[15.5px] leading-relaxed text-haze">{BA_KURZ}</p>
+                  </li>
+                )}
                 {related.map((o) => (
                   <li
                     key={o.slug}

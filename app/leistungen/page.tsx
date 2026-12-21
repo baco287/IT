@@ -9,7 +9,7 @@ import { btnGhostLightLg, btnSolidLg, container, textLink } from "@/components/u
 import { IT_OFFERS, LEISTUNGEN, LOESUNGEN, offerHref } from "@/lib/offers";
 import { CTA_LABEL } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
-import { SHOPIFY_NAV } from "@/lib/navigation";
+import { BA_NAV, SHOPIFY_NAV } from "@/lib/navigation";
 
 export const metadata: Metadata = pageMeta({
   title: "Leistungen: KI, Automatisierung, Web und Software",
@@ -47,6 +47,14 @@ export default function LeistungenPage() {
               Seite:{" "}
               <Link href={SHOPIFY_NAV.href} className={textLink}>
                 Shopify-Shops entwickeln, optimieren und automatisieren
+              </Link>
+              .
+            </p>
+            <p className="mt-4 max-w-[44rem] text-[17px] leading-relaxed text-muted">
+              Wer Website, Kalender, WhatsApp und Telefon als ein fertiges System möchte, findet es als eigenes
+              Produkt:{" "}
+              <Link href={BA_NAV.href} className={textLink}>
+                QonteX Business AI
               </Link>
               .
             </p>

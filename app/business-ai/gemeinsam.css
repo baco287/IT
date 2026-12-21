@@ -1,0 +1,519 @@
+/* ==================================================================
+   Bausteine von QonteX Business AI, die auch die Startseite zeigt (components/home/Produkt.tsx):
+   Farben, Glasfläche, Hauptknopf, Kennung und die Systemkarte. Alles Weitere der Produktseite
+   steht in business-ai.css. Braucht die Lichtwelt aus app/start.css.
+   ================================================================== */
+.ba {
+  --ba-glas: rgb(9 19 36 / 0.66);
+  --ba-kante: rgb(255 255 255 / 0.14);
+  --ba-kante-hell: rgb(255 255 255 / 0.3);
+  --ba-licht: #4cc9f0;
+  --ba-warn: #ffb86b;
+}
+.ba h1,
+.ba h2 {
+  font-family: "Archivo", "Archivo Titel Ersatz", "Archivo Fallback", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+/* Glasfläche dieser Seite: dunkler als .glas-tafel, damit kleine Schrift darauf sicher lesbar ist */
+.ba-glas {
+  border-radius: 16px;
+  background: var(--ba-glas);
+  box-shadow:
+    inset 0 0 0 1px var(--ba-kante),
+    0 30px 60px -34px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(14px) saturate(1.3);
+}
+
+/* Hauptknopf der Seite: Cyan mit dunkler Schrift, füllt sich beim Überfahren weiß */
+.ba-knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 10px;
+  background: var(--ba-licht);
+  color: var(--color-night);
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: 0 0 44px -10px rgb(76 201 240 / 0.7);
+  transition: box-shadow 300ms var(--ease-out-quart);
+}
+.ba-knopf:hover {
+  box-shadow: 0 0 60px -8px rgb(76 201 240 / 0.9);
+}
+.ba-knopf.btn-fx::before {
+  background: #fff;
+}
+
+
+/* Zweiter Knopf neben dem Hauptknopf: gleiche Höhe */
+.glas-knopf.ba-hoch {
+  min-height: 3.5rem;
+}
+
+/* Kennung des Produkts: Name mit atmendem Lichtpunkt */
+.ba-kennung {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  font-variation-settings: "wdth" 112;
+}
+.ba-kennung::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ba-licht);
+  box-shadow: 0 0 0 4px rgb(76 201 240 / 0.2);
+}
+.motion .ba-kennung::before {
+  animation: ba-atem 2.8s ease-in-out infinite;
+}
+@keyframes ba-atem {
+  50% {
+    box-shadow: 0 0 0 7px rgb(76 201 240 / 0.06);
+  }
+}
+
+/* ------------------------------------------------ Systemkarte: wie die Module miteinander reden */
+.ba-karte {
+  position: relative;
+  height: 36rem;
+  isolation: isolate;
+}
+@media (min-width: 64rem) {
+  .ba-karte {
+    height: min(38rem, max(31rem, 68svh));
+  }
+  .ba-bahn {
+    --d: calc(var(--d-gross));
+  }
+}
+.ba-draht {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ba-draht line {
+  stroke: rgb(255 255 255 / 0.16);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 500ms;
+}
+.ba-draht line.ist-an {
+  stroke: #4cc9f0;
+  filter: drop-shadow(0 0 6px rgb(76 201 240 / 0.8));
+}
+/* Der Lichtpunkt, der eine Anfrage ist. Systemkarte.tsx bewegt ihn entlang der Leitungen. */
+.ba-funke {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 10px 3px rgb(160 226 255 / 0.9),
+    0 0 40px 12px rgb(76 201 240 / 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+.ba-eingaenge {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.5%;
+}
+.ba-eingang {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 5.1rem;
+  padding: 0.75rem 0.6rem 0.7rem 0.7rem;
+  border-radius: 14px;
+  text-align: left;
+  background: var(--ba-glas);
+  box-shadow: inset 0 0 0 1px var(--ba-kante);
+  backdrop-filter: blur(14px) saturate(1.3);
+  transition:
+    box-shadow 400ms,
+    translate 320ms var(--ease-out-quart),
+    background-color 400ms;
+}
+.ba-eingang:hover {
+  translate: 0 -4px;
+  box-shadow: inset 0 0 0 1px var(--ba-kante-hell);
+}
+.ba-eingang.ist-aktiv {
+  background: rgb(13 36 62 / 0.86);
+  box-shadow:
+    inset 0 0 0 1.5px var(--ba-licht),
+    0 0 40px -8px rgb(76 201 240 / 0.6);
+}
+.ba-eingang-name {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #fff;
+}
+.ba-eingang-name svg {
+  flex: none;
+  color: var(--ba-licht);
+}
+.ba-eingang-zeile {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--color-haze);
+}
+.ba-eingang.ist-aktiv .ba-eingang-zeile {
+  color: #fff;
+}
+@media (min-width: 40rem) {
+  .ba-eingang {
+    padding: 0.95rem 1rem 0.9rem;
+  }
+  .ba-eingang-name {
+    gap: 0.5rem;
+    font-size: 15.5px;
+  }
+  .ba-eingang-zeile {
+    font-size: 13.5px;
+  }
+}
+
+/* Umlaufbahnen um den Kern: das System läuft auch, wenn gerade nichts hereinkommt */
+.ba-bahn {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  z-index: -1;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  border-radius: 50%;
+  border: 1px solid rgb(76 201 240 / 0.16);
+  pointer-events: none;
+}
+.ba-bahn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3.5px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #bfe9ff;
+  box-shadow: 0 0 10px 2px rgb(76 201 240 / 0.8);
+}
+.motion .ba-bahn {
+  animation: ba-dreh var(--t) linear infinite;
+}
+.ba-bahn + .ba-bahn {
+  border-color: rgb(76 201 240 / 0.09);
+  animation-direction: reverse;
+}
+
+/* Der Kern */
+.ba-kern {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: 7.4rem;
+  height: 7.4rem;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #173a63, #0b1a30 70%);
+  box-shadow:
+    0 0 0 9px rgb(76 201 240 / 0.05),
+    0 0 90px 10px rgb(47 124 246 / 0.4),
+    inset 0 0 30px rgb(76 201 240 / 0.2);
+}
+.ba-kern::before {
+  /* umlaufende Lichtkante, dieselben Lichter wie am Metall-X der Startseite */
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(from 0deg, #fff, #7fb9e6 8%, #16406e 24%, #0b1c33 46%, #2f7cf6 64%, #bfe9ff 80%, #16406e 92%, #fff);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.motion .ba-kern::before {
+  animation: ba-dreh 14s linear infinite;
+}
+.motion .ba-kern.denkt::before {
+  animation-duration: 2.4s;
+}
+@keyframes ba-dreh {
+  to {
+    rotate: 1turn;
+  }
+}
+.ba-kern::after {
+  /* Welle, wenn der Kern eine Anfrage bearbeitet */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgb(76 201 240 / 0.7);
+  opacity: 0;
+}
+.motion .ba-kern.denkt::after {
+  animation: ba-welle 1.1s var(--ease-out-quart) infinite;
+}
+@keyframes ba-welle {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+.ba-kern-name {
+  position: relative;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #fff;
+  font-variation-settings: "wdth" 110;
+}
+.ba-kern-name small {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ba-licht);
+}
+.ba-meldung {
+  position: absolute;
+  left: 50%;
+  top: 59.5%;
+  translate: -50% -50%;
+  max-width: 100%;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  color: #fff;
+  background: #0d2139;
+  box-shadow: inset 0 0 0 1px rgb(76 201 240 / 0.45);
+}
+@media (min-width: 40rem) {
+  .ba-kern {
+    width: 8.6rem;
+    height: 8.6rem;
+  }
+  .ba-kern-name {
+    font-size: 17px;
+  }
+  .ba-kern-name small {
+    font-size: 12.5px;
+  }
+  .ba-meldung {
+    font-size: 14.5px;
+  }
+}
+
+/* Unten: was im Betrieb ankommt */
+.ba-ausgaenge {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4%;
+  align-items: stretch;
+}
+.ba-ausgang {
+  min-height: 8.6rem;
+  padding: 0.8rem 0.8rem 0.85rem;
+  border-radius: 14px;
+  background: var(--ba-glas);
+  box-shadow: inset 0 0 0 1px var(--ba-kante);
+  backdrop-filter: blur(14px) saturate(1.3);
+  transition: box-shadow 400ms;
+}
+.ba-ausgang.ist-aktiv {
+  box-shadow:
+    inset 0 0 0 1.5px var(--ba-licht),
+    0 0 40px -8px rgb(76 201 240 / 0.6);
+}
+.ba-ausgang-kopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: #fff;
+}
+.ba-ausgang-kopf span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-haze);
+  white-space: nowrap;
+}
+.ba-woche {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 0.6rem;
+}
+.ba-woche b {
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--color-haze);
+}
+.ba-woche i {
+  height: 9px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.07);
+}
+.ba-woche i.ist-belegt {
+  background: rgb(159 173 194 / 0.42);
+}
+.ba-woche i.ist-neu {
+  background: var(--ba-licht);
+  box-shadow: 0 0 12px rgb(76 201 240 / 0.9);
+}
+.motion .ba-woche i.ist-neu {
+  animation: ba-plopp 600ms var(--ease-out-quart);
+}
+@keyframes ba-plopp {
+  from {
+    scale: 2.4;
+    opacity: 0;
+  }
+}
+.ba-ausgang-fuss {
+  margin-top: 0.6rem;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--color-haze);
+}
+.ba-ausgang-fuss strong {
+  font-weight: 600;
+  color: #fff;
+}
+.ba-zahlen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+.ba-zahlen dd {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.ba-zahlen dt {
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--color-haze);
+}
+.ba-zahlen .ist-neu dd {
+  color: var(--ba-licht);
+}
+@media (min-width: 40rem) {
+  .ba-ausgang {
+    min-height: 9.6rem;
+    padding: 1rem 1.1rem 1.05rem;
+  }
+  .ba-ausgang-kopf {
+    font-size: 15.5px;
+  }
+  .ba-ausgang-kopf span,
+  .ba-ausgang-fuss {
+    font-size: 13.5px;
+  }
+  .ba-woche {
+    gap: 5px;
+  }
+  .ba-woche i {
+    height: 11px;
+  }
+  .ba-zahlen dd {
+    font-size: 2.1rem;
+  }
+  .ba-zahlen dt {
+    font-size: 13px;
+  }
+}
+.ba-karte-fuss {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-haze);
+}
+.ba-pause {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--color-haze);
+  transition: color 200ms;
+}
+.ba-pause:hover {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ba-eingang,
+  .ba-knopf,
+  .ba-draht line {
+    transition: none;
+  }
+}
+
+
+/* ------------------------------------------------ Abschnitt auf der Startseite */
+.ba-start::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -14rem;
+  top: 50%;
+  width: 78rem;
+  height: 62rem;
+  translate: 0 -50%;
+  background: radial-gradient(closest-side, #123253 0%, #0c2038 42%, transparent 100%);
+  pointer-events: none;
+}
