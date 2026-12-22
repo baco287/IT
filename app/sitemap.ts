@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const itSupport = new Date("2026-12-15");
   /* Deutschland und Österreich, neue Leistungs- und Lösungsseiten, Branchen, Werkzeuge */
   const now = new Date("2026-12-18");
+  /* Startseite mit eigenem Abschnitt und Produktseite QonteX Business AI, beide am 21.12.2026 */
+  const businessAi = new Date("2026-12-21");
   const standVon = (seiten: Seite[]) =>
     new Date(seiten.map((s) => s.aktualisiert ?? s.veroeffentlicht).sort().at(-1) ?? now);
   const entry = (path: string, priority: number, stand = now): MetadataRoute.Sitemap[number] => ({
@@ -25,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   });
   return [
-    entry("", 1),
+    entry("", 1, businessAi),
     entry("/bremen", 0.8),
     entry("/oesterreich", 0.8),
     entry("/leistungen", 0.9),
@@ -35,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     /* Shopify-Landingpage, neu am 18.12.2026 */
     entry(SHOPIFY_PFAD, 0.9),
     /* Produktseite QonteX Business AI, neu am 21.12.2026 */
-    entry(BA_PFAD, 0.9),
+    entry(BA_PFAD, 0.9, businessAi),
     entry("/branchen", 0.7),
     ...BRANCHEN.map((b) => entry(`/branchen/${b.slug}`, 0.7)),
     entry("/ueber", 0.6),
