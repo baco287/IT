@@ -57,7 +57,7 @@ const organizationJsonLd = {
   "@id": `${COMPANY.url}/#organization`,
   name: COMPANY.brand,
   url: `${COMPANY.url}/`,
-  logo: `${COMPANY.url}/images/logo-mark.png`,
+  logo: `${COMPANY.url}/images/logo-qontex.png`,
   description: SITE_DESCRIPTION,
   email: COMPANY.email,
   telephone: COMPANY.phoneE164,

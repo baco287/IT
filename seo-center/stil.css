@@ -14,6 +14,9 @@ main:focus { outline: none; }
 .rand { max-width: 82rem; margin: 0 auto; padding-inline: 1.25rem; }
 header { background: var(--schwarz); color: #fff; }
 .kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.1rem .4rem; }
+.titel { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+/* Wortmarke: das Q reicht unter die Grundlinie, deshalb der Ausgleich nach unten */
+.wortmarke { position: relative; top: .21rem; height: 1.32rem; width: auto; }
 .kopf h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
 .kopf h1 span, .wer { color: #a9b6c9; font-weight: 500; font-size: 1rem; }
 .wer { font-size: .92rem; }
