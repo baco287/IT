@@ -18,7 +18,7 @@ cp -p "$EINTRAG" "$SICHERUNG"
 
 # add_header wird nicht vererbt, sobald ein Abschnitt eigene setzt. Deshalb ein Schnipsel für alle.
 cat > "$KOPF" <<'CONF'
-add_header Strict-Transport-Security "max-age=15552000" always;
+add_header Strict-Transport-Security "max-age=31536000" always;
 add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header X-Frame-Options "SAMEORIGIN" always;

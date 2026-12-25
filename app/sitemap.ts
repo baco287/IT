@@ -18,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-12-18");
   /* Startseite mit eigenem Abschnitt und Produktseite QonteX Business AI, beide am 21.12.2026 */
   const businessAi = new Date("2026-12-21");
+  /* Über QonteX mit eigenen Fragen und Antworten, 23.12.2026 */
+  const ueberFragen = new Date("2026-12-23");
   const standVon = (seiten: Seite[]) =>
     new Date(seiten.map((s) => s.aktualisiert ?? s.veroeffentlicht).sort().at(-1) ?? now);
   const entry = (path: string, priority: number, stand = now): MetadataRoute.Sitemap[number] => ({
@@ -30,8 +32,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("", 1, businessAi),
     entry("/bremen", 0.8),
     entry("/oesterreich", 0.8),
-    entry("/leistungen", 0.9),
-    entry("/loesungen", 0.9),
+    /* Übersichten mit Verweis auf QonteX Business AI, 21.12.2026 */
+    entry("/leistungen", 0.9, businessAi),
+    entry("/loesungen", 0.9, businessAi),
     ...LEISTUNGEN.map((o) => entry(offerHref(o), 0.8)),
     ...LOESUNGEN.map((o) => entry(offerHref(o), 0.8)),
     /* Shopify-Landingpage, neu am 18.12.2026 */
@@ -40,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(BA_PFAD, 0.9, businessAi),
     entry("/branchen", 0.7),
     ...BRANCHEN.map((b) => entry(`/branchen/${b.slug}`, 0.7)),
-    entry("/ueber", 0.6),
+    entry("/ueber", 0.6, ueberFragen),
     entry("/referenzen", 0.6),
     entry("/referenzen/hairvenly", 0.6, alt),
     entry("/referenzen/finanz-cockpit", 0.7, alt),

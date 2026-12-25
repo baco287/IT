@@ -4,8 +4,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import UeberKopf from "@/components/UeberKopf";
 import Cta from "@/components/Cta";
+import Faq from "@/components/Faq";
 import { SplitSection, container, h2Class, textLink } from "@/components/ui";
-import { COMPANY } from "@/lib/company";
+import { COMPANY, SITE_DESCRIPTION } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
 
 const PROMISES = [
@@ -58,6 +59,58 @@ const PRINCIPLES = [
     text: "Sie erhalten Erklärungen in klarer Sprache und eine Dokumentation, mit der Ihr Team arbeiten kann.",
   },
 ];
+
+/* Fragen zu QonteX selbst: Antworten nur aus lib/company.ts und inhalte/fakten.json („ueber“).
+   Kein Büro in Bremen, keine weiteren Zahlen, Ansprechpartner immer in der Mehrzahl. */
+const FRAGEN = [
+  {
+    q: "Was macht QonteX?",
+    a: "QonteX ist eine IT-Agentur für KI-Agenten, Automatisierung, Websites und individuelle Software. Wir verbinden Software, KI und die Systeme, die ein Betrieb schon nutzt, zu einem Ablauf, der dem Team im Alltag Arbeit abnimmt.",
+  },
+  {
+    q: "Wer steckt hinter QonteX?",
+    a: `In QonteX steckt die praktische Erfahrung von drei Unternehmern und über 100 Projekten. Rechtlich ist QonteX ein Angebot der ${COMPANY.legalName}.`,
+  },
+  {
+    q: "Wo sitzt QonteX, und wo arbeiten Sie?",
+    a: `Firmensitz ist ${COMPANY.city}. Wir arbeiten für Unternehmen in ganz Deutschland und in Österreich, regionaler Schwerpunkt ist Bremen mit einem Umkreis von 150 km. Gespräche finden telefonisch oder per Video statt, Vor-Ort-Einsätze gibt es im IT-Support.`,
+  },
+  {
+    q: "Für welche Unternehmen arbeitet QonteX?",
+    a: "Für kleine und mittelständische Unternehmen aller Branchen. Entscheidend ist nicht die Branche, sondern dass wiederkehrende Abläufe heute Zeit kosten.",
+  },
+  {
+    q: "Wie beginnt eine Zusammenarbeit?",
+    a: "Mit einem unverbindlichen Erstgespräch. Danach folgt eine kurze Analyse, und Sie erhalten ein Angebot mit festem Leistungsumfang. Erst dann beginnt die Umsetzung. Sie haben dabei feste Ansprechpartner, die Ihre Abläufe und Systeme kennen.",
+  },
+];
+
+const url = `${COMPANY.url}/ueber/`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": `${url}#seite`,
+      url,
+      name: "Über QonteX",
+      description: SITE_DESCRIPTION,
+      inLanguage: "de-DE",
+      about: { "@id": `${COMPANY.url}/#organization` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Startseite", item: `${COMPANY.url}/` },
+        { "@type": "ListItem", position: 2, name: "Über QonteX", item: url },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FRAGEN.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
 
 export default function UeberPage() {
   return (
@@ -148,9 +201,15 @@ export default function UeberPage() {
           </div>
         </section>
 
+        <Faq items={FRAGEN} title="Fragen zu QonteX" />
+
         <Cta />
       </main>
       <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
     </>
   );
 }

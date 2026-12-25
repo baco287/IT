@@ -87,12 +87,12 @@ function Aufnahme({ l, spielt }: { l: Leistung; spielt: boolean }) {
     else v.pause();
   }, [spielt]);
   return l.video ? (
-    <video ref={ref} poster={pfad(l.bild)} muted loop playsInline preload="none" aria-hidden tabIndex={-1} className="aufnahme">
+    <video ref={ref} poster={pfad(l.bild)} width={1440} height={900} muted loop playsInline preload="none" aria-hidden tabIndex={-1} className="aufnahme">
       <source src={pfad(`${l.video}.mp4`)} type="video/mp4" />
     </video>
   ) : (
     // eslint-disable-next-line @next/next/no-img-element -- statischer Export, Größe liegt fertig vor
-    <img src={l.bild} alt="" loading="lazy" decoding="async" className="aufnahme" />
+    <img src={l.bild} alt="" width={1440} height={900} loading="lazy" decoding="async" className="aufnahme" />
   );
 }
 
@@ -101,7 +101,7 @@ function Standbild({ l }: { l: Leistung }) {
   return (
     <noscript>
       {/* eslint-disable-next-line @next/next/no-img-element -- wie oben */}
-      <img src={pfad(l.bild)} alt="" loading="lazy" className="aufnahme" />
+      <img src={pfad(l.bild)} alt="" width={1440} height={900} loading="lazy" className="aufnahme" />
     </noscript>
   );
 }

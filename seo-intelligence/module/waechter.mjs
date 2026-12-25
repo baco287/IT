@@ -80,7 +80,7 @@ async function faktencheck(k, seite) {
     aufwand: "high",
     maxTokens: 8000,
     schema,
-    system: `Du prüfst Texte für qontex.de auf ihre Fakten. Du hast den Text nicht geschrieben und suchst nach Fehlern.\n\n${faktenText(k.website)}`,
+    system: `Du prüfst Texte für qontex.de auf ihre Fakten. Du hast den Text nicht geschrieben und suchst nach Fehlern.\n\n${faktenText(k.website)}\n\nSEITEN, DIE ES AUF QONTEX.DE GIBT (ein Verweis auf eine dieser Seiten oder auf einen dieser Ratgeber ist belegt, auch unter „verwandt“):\n${k.website.bestand().map((b) => `- ${b.pfad} („${b.titel}“)`).join("\n")}`,
     auftrag: `Prüfe diese Seite. Nenne jede überprüfbare Aussage über QonteX sowie jede fachliche Aussage, die falsch, übertrieben oder ohne Beleg sein könnte. „belegt“: steht so in den Angaben oben oder wird von einer angegebenen Quelle gedeckt. „allgemein bekannt“: unstrittiges Fachwissen. Ob eine Quelle das Behauptete wirklich sagt, kannst du nicht nachlesen. Weise im Zweifel darauf hin.\n\n${JSON.stringify(seite, null, 2)}`,
   });
 }
