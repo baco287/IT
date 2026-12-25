@@ -1,0 +1,129 @@
+{
+  "suchbegriff": "CRM für kleine Unternehmen",
+  "kategorie": "marketing",
+  "angebot": "/loesungen/crm-automatisierung",
+  "veroeffentlicht": "2026-12-25",
+  "kurz": "CRM für kleine Betriebe",
+  "titel": "CRM für kleine Unternehmen: Was passt und ab wann es sich lohnt",
+  "seitentitel": "CRM für kleine Unternehmen: Was passt?",
+  "beschreibung": "Welches CRM passt zu einem kleinen Unternehmen? Vier Wege im Vergleich, klare Anzeichen, ab wann es sich lohnt, und warum Einführungen scheitern.",
+  "einleitung": "Viele kleine Betriebe verwalten Anfragen in Outlook, Excel und auf Zetteln, und lange geht das gut. Hier lesen Sie, ab wann ein CRM hilft, welcher Weg zu Ihrem Betrieb passt und woran die Einführung häufig scheitert.",
+  "antwort": "Für ein kleines Unternehmen passt meist die einfachste Lösung, die alle Anfragen automatisch erfasst und mit Website, E-Mail und Kalender verbunden ist. Ein CRM lohnt sich, sobald Anfragen verloren gehen, das Nachfassen am Gedächtnis einzelner hängt oder mehrere Personen am selben Kunden arbeiten. Entscheidend ist nicht der Funktionsumfang, sondern ob das System im Alltag gepflegt wird.",
+  "zettel": {
+    "hand": "Fr. Krüger wg. Angebot anrufen!!",
+    "zeile": "Krüger: Angebot nachfassen",
+    "stand": "offen"
+  },
+  "abschnitte": [
+    {
+      "ueberschrift": "Braucht ein kleines Unternehmen überhaupt ein CRM?",
+      "absaetze": [
+        "Ein CRM für kleine Unternehmen ist weniger, als viele erwarten: ein gemeinsamer Ort für Kontakte, Anfragen, Angebote und den nächsten Schritt. Jeder im Team sieht dort, wer sich gemeldet hat, was angeboten wurde und wer sich als Nächstes kümmert.",
+        "Ehrlich gesagt: Bei wenigen Stammkunden und einer Person im Vertrieb reicht eine gut geführte Tabelle oft noch. Interessant wird ein CRM, wenn diese Anzeichen zutreffen:"
+      ],
+      "punkte": [
+        "Anfragen kommen per Telefon, E-Mail, Formular und WhatsApp, aber nirgends zusammen.",
+        "Angebote werden geschrieben, doch niemand fasst nach.",
+        "Bei Urlaub oder Krankheit kennt keiner den Stand beim Kunden.",
+        "Kundenwissen steckt in einem Postfach oder im Kopf einer einzelnen Person."
+      ]
+    },
+    {
+      "ueberschrift": "Vier Wege im Vergleich",
+      "absaetze": [
+        "Ein kleiner Betrieb hat realistisch vier Möglichkeiten. Keine ist grundsätzlich richtig. Entscheidend ist, was Ihr Team tatsächlich pflegt.",
+        "Zum Beispiel ein Händler mit Shop: Für Bestellungen reicht die Kundenverwaltung des Shops, für Großkundenanfragen fehlt die Nachverfolgung. Dann ist eine Anbindung oft sinnvoller als ein Wechsel."
+      ],
+      "punkte": [
+        "Tabelle und Postfach: passt bei wenigen Kontakten und einer zuständigen Person. Grenzen zeigen sich, sobald mehrere gleichzeitig arbeiten oder Wiedervorlagen nötig sind. Die Pflege hängt an der Disziplin Einzelner.",
+        "Kundenverwaltung in vorhandener Software: Branchenprogramm, Shop oder Buchhaltung haben oft schon eine Kundenliste. Der Einstieg ist leicht, weil die Daten da sind. Für Anfragen und Nachfassen reicht sie nicht immer.",
+        "Eigenständiges Standard-CRM: Wiedervorlagen und Zuständigkeiten sind vorgesehen. Es lohnt sich, wenn mehrere Personen an Anfragen arbeiten. Ohne Anbindung an E-Mail und Website wird doppelt erfasst, und Sie binden sich an einen Anbieter.",
+        "Eigenes Tool: sinnvoll, wenn Ihre Abläufe so speziell sind, dass Standardlösungen ständig Umwege erzwingen. Der Anfang ist aufwendiger, dafür passt jedes Feld. Betrieb und Weiterentwicklung müssen geregelt sein."
+      ]
+    },
+    {
+      "ueberschrift": "Was sich im Alltag ändert",
+      "absaetze": [
+        "Zum Beispiel ein Handwerksbetrieb: Eine Anfrage kommt über das Website-Formular, landet im Postfach und wird zum Zettel auf dem Schreibtisch. Ob der Rückruf passiert, hängt davon ab, wer den Zettel findet.",
+        "Mit CRM entsteht aus derselben Anfrage automatisch ein Eintrag mit Name, Anliegen und Kontaktdaten. Er ist einer Person zugewiesen, nach dem Angebot steht eine Wiedervorlage in einer Woche an. Aus dem Zettel wird die Zeile „Krüger: Angebot nachfassen“, Status offen, bis jemand sie erledigt.",
+        "Das Gespräch mit dem Kunden und die Entscheidung über das Angebot bleiben bei Ihrem Team. Das CRM sorgt dafür, dass offene Vorgänge sichtbar bleiben, auch wenn die zuständige Kollegin im Urlaub ist."
+      ]
+    },
+    {
+      "ueberschrift": "Worauf Sie bei der Auswahl achten",
+      "absaetze": [
+        "Vergleichslisten zählen Funktionen. Für einen kleinen Betrieb zählt, ob das System im Alltag gefüllt wird. Wer jede Anfrage abtippen muss, hört oft bald damit auf. Deshalb ist die automatische Erfassung aus Website, E-Mail und Telefon wichtiger als die Frage, welcher Anbieter dahintersteht.",
+        "Zum Datenschutz: Klären Sie vor dem Start, welche Kundendaten gespeichert werden, wo die Verarbeitung stattfindet und wer Zugriff hat. Wie die Vorgaben in Ihrem Fall auszulegen sind, beantwortet ein Anwalt."
+      ]
+    },
+    {
+      "ueberschrift": "Woran CRM-Einführungen in kleinen Betrieben scheitern",
+      "absaetze": [
+        "Die Software ist selten der Grund. Oft bleibt das System nach einigen Monaten weitgehend leer, weil der Alltag es nicht trägt. Typische Ursachen und was dagegen hilft:"
+      ],
+      "punkte": [
+        "Zu viele Felder und Stufen: mit wenigen Pflichtangaben starten und erst erweitern, wenn etwas fehlt.",
+        "Doppelte Erfassung: zuerst die automatische Erfassung einrichten, dann alles andere.",
+        "Unklare Zuständigkeit: feste Regeln, wer welche Anfragen bekommt und wann nachgefasst wird.",
+        "Ungeprüfter Altbestand: Dubletten und veraltete Einträge vor der Übernahme bereinigen.",
+        "Der Chef nutzt es nicht: nach dem Stand im CRM fragen, nicht auf dem Flur.",
+        "Keine Einweisung: eine kurze Schulung mit echten Fällen aus Ihrem Betrieb."
+      ]
+    },
+    {
+      "ueberschrift": "So gehen wir bei der Einführung vor",
+      "absaetze": [
+        "Am Anfang steht ein unverbindliches Erstgespräch. In einer kurzen Analyse sehen wir uns an, über welche Wege Anfragen hereinkommen und welche Programme Sie nutzen. Sie erhalten ein Angebot mit festem Leistungsumfang, erst dann beginnt die Umsetzung.",
+        "Wir prüfen oder wählen das passende CRM, binden alle Anfragekanäle an, legen Regeln für Zuweisung und Erinnerungen fest und gleichen das System mit E-Mail, Kalender und Buchhaltung ab. Vorhandene Kontakte bereinigen und übernehmen wir. Reicht Ihre Tabelle oder Ihr vorhandenes Programm, sagen wir Ihnen das offen.",
+        "Dass Kunden ihre Angaben direkt ins System geben, ist auch die Idee hinter dem automatisierten Kalendersystem, das wir mit der Website für das Reifencenter Bremen umgesetzt haben: Kunden buchen ihre Termine dort selbst.",
+        "Vor dem Start legen wir gemeinsam fest, welche Daten verarbeitet werden, welcher Anbieter zum Einsatz kommt und wo die Verarbeitung stattfindet."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Prüfliste für die CRM-Auswahl",
+    "punkte": [
+      "Kommen alle Anfragekanäle automatisch hinein, ohne Abtippen?",
+      "Gibt es Schnittstellen zu E-Mail, Kalender und Buchhaltung?",
+      "Kommen Mitarbeiter auch unterwegs an die Einträge?",
+      "Wie viele Pflichtfelder braucht ein Eintrag wirklich?",
+      "Lassen sich alle Daten exportieren, falls Sie wechseln?",
+      "Wo werden die Daten verarbeitet, und wer hat Zugriff?",
+      "Wer im Betrieb ist für die Pflege zuständig?"
+    ]
+  },
+  "fragen": [
+    {
+      "frage": "Ab wie vielen Kunden oder Mitarbeitern lohnt sich ein CRM?",
+      "antwort": "Eine feste Grenze gibt es nicht. Entscheidend ist, ob Anfragen verloren gehen, Angebote ohne Nachfassen liegen bleiben oder mehrere Personen am selben Kunden arbeiten. Dann lohnt es sich auch bei drei Mitarbeitern."
+    },
+    {
+      "frage": "Reicht Excel als Kundenverwaltung für einen kleinen Betrieb?",
+      "antwort": "Bei wenigen Stammkunden und einer zuständigen Person oft ja. Schwierig wird es, wenn mehrere gleichzeitig arbeiten, Wiedervorlagen nötig sind oder Anfragen von Hand übertragen werden müssen."
+    },
+    {
+      "frage": "Können wir unser vorhandenes Programm weiter nutzen, statt ein neues CRM einzuführen?",
+      "antwort": "Häufig ja. Manchmal reicht es, die fehlende Nachverfolgung an Ihr Branchenprogramm, Ihren Shop oder Ihre Buchhaltung anzubinden. Ob das bei Ihrer Software geht, prüfen wir vor dem Angebot."
+    },
+    {
+      "frage": "Wie bekommen wir unsere bestehenden Kontakte ins CRM?",
+      "antwort": "Meist per Export aus Outlook, Excel oder Ihrer Software. Vorher sollten Dubletten und veraltete Einträge bereinigt werden. Bereinigung und Übernahme können wir für Sie erledigen."
+    },
+    {
+      "frage": "Wie lange dauert die Einführung eines CRM in einem kleinen Unternehmen?",
+      "antwort": "Das hängt von der Zahl der Anfragekanäle und vom Zustand Ihrer Daten ab, eine pauschale Dauer gibt es deshalb nicht. Was in Ihrem Fall nötig ist, klären wir in der kurzen Analyse vor dem Angebot. Ein kleiner Start mit automatischer Erfassung kommt in der Regel schneller im Alltag an."
+    },
+    {
+      "frage": "Was kostet ein CRM mit Automatisierung?",
+      "antwort": "Das hängt vom Umfang ab: CRM, Kanäle, Anbindungen und übernommene Kontakte. Nach dem Erstgespräch und einer kurzen Analyse erhalten Sie ein Angebot mit festem Leistungsumfang, bevor wir beginnen."
+    }
+  ],
+  "verwandt": [
+    "standardsoftware-oder-eigene-software",
+    "welche-prozesse-automatisieren",
+    "prozessautomatisierung-kosten"
+  ],
+  "slug": "crm-fuer-kleine-unternehmen",
+  "art": "ratgeber",
+  "quelle": "redaktion"
+}
