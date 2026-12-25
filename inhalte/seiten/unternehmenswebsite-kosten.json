@@ -1,0 +1,129 @@
+{
+  "suchbegriff": "Unternehmenswebsite Kosten",
+  "kategorie": "webentwicklung",
+  "angebot": "/leistungen/webentwicklung",
+  "veroeffentlicht": "2026-12-25",
+  "kurz": "Kosten einer Website",
+  "titel": "Unternehmenswebsite: Kosten verstehen und Angebote vergleichen",
+  "seitentitel": "Unternehmenswebsite Kosten: wovon sie abhängen",
+  "beschreibung": "Was kostet eine Unternehmenswebsite? Die fünf Stellschrauben für den Aufwand und eine Prüfliste, mit der Sie Angebote wirklich vergleichen können.",
+  "einleitung": "Zwei Angebote für scheinbar dieselbe Website, und die Endsummen liegen weit auseinander. Das liegt selten an Willkür, sondern daran, dass jedes Angebot andere Annahmen trifft. Hier sehen Sie, welche.",
+  "antwort": "Was eine Unternehmenswebsite kostet, hängt von fünf Stellschrauben ab: Umfang und Struktur, Texte, Bilder, Sonderfunktionen wie Terminbuchung oder Preisrechner und die Pflege nach dem Start. Einen aussagekräftigen Pauschalpreis gibt es deshalb ohne Klärung nicht. Vergleichbar werden Angebote erst, wenn Sie jedes gegen dieselbe Liste prüfen: was einmalig anfällt, was laufend kostet und was nicht enthalten ist.",
+  "zettel": {
+    "hand": "Website neu?? 3 Angebote, alle anders!",
+    "zeile": "Angebotsvergleich Website",
+    "stand": "in Prüfung"
+  },
+  "abschnitte": [
+    {
+      "ueberschrift": "Warum es für eine Unternehmenswebsite keinen Pauschalpreis gibt",
+      "absaetze": [
+        "Wer nach den Kosten einer Unternehmenswebsite fragt, bekommt oft Gegenfragen. Das ist kein Ausweichen. Eine Website ist kein Produkt aus dem Regal, sondern die Summe vieler Entscheidungen: wie viele Seiten, wer schreibt, woher die Bilder kommen, was die Seite außer Informieren können soll und wer sie später pflegt.",
+        "Deshalb können zwei Angebote mit derselben Seitenzahl ganz Verschiedenes enthalten. Das eine rechnet Texte, Fotos und Pflege ein, das andere nur die Gestaltung. Wir gehen die Kostentreiber einzeln durch, jeweils mit der Frage, die Sie vorab für sich beantworten sollten."
+      ]
+    },
+    {
+      "ueberschrift": "Umfang und Struktur: wie viele Seiten und welche Arten",
+      "absaetze": [
+        "Nicht jede Seite macht gleich viel Arbeit. Startseite, Leistungsübersicht und Kontakt haben meist einen eigenen Aufbau und werden einzeln gestaltet. Gleichartige Seiten nach einer Vorlage brauchen pro Seite deutlich weniger Aufwand.",
+        "Zum Beispiel braucht ein Handwerksbetrieb eine Startseite, fünf Leistungsseiten nach gleichem Schema und eine Kontaktseite. Die fünf Leistungsseiten teilen sich ein Gerüst und unterscheiden sich nur im Inhalt. Fünf individuell gestaltete Seiten wären spürbar mehr Arbeit."
+      ],
+      "punkte": [
+        "Eigenes Design oder angepasste Vorlage: Ein eigenes Design braucht mehr Abstimmung, passt dafür genauer zu Ihrem Auftritt.",
+        "Mehrsprachigkeit: Jede weitere Sprache bringt Übersetzung, Pflege und zusätzliche Prüfung mit sich.",
+        "Ihre Frage vorab: Welche Seiten braucht ein Kunde wirklich, um bei Ihnen anzufragen?"
+      ]
+    },
+    {
+      "ueberschrift": "Texte und Bilder: der unterschätzte Teil",
+      "absaetze": [
+        "Ob Sie die Texte selbst schreiben, der Anbieter schreibt oder Sie gemeinsam arbeiten, verändert den Aufwand erheblich. Häufig verzögern fehlende Texte den Start.",
+        "Beispiel: Die Leistungsseite für Dachsanierung ist gestaltet, aber die Beschreibung der Arbeitsschritte liegt seit Wochen beim Chef. Fertig wird die Seite erst mit dem Text. Zwei Angebote, die gleich aussehen, unterscheiden sich oft genau hier: Eines enthält das Schreiben, das andere setzt voraus, dass Sie alles liefern.",
+        "Bei Bildern gibt es drei Wege: vorhandene Fotos, ein eigenes Fotoshooting oder lizenzierte Bilder. Klären Sie früh, wofür Sie welche Bilder nutzen dürfen. Im Angebot sollte stehen, wer welche Texte und Bilder liefert."
+      ]
+    },
+    {
+      "ueberschrift": "Sonderfunktionen: wo der Aufwand deutlich wächst",
+      "absaetze": [
+        "Eine reine Infoseite zeigt Inhalte. Sobald die Website etwas tun soll, wächst der Aufwand deutlich, wie die Beispiele in der Liste zeigen.",
+        "Zwei unserer Projekte machen das greifbar. Beim Reifencenter Bremen gibt es eine Preisliste mit Preisrechner, und die Kunden buchen ihre Termine selbst. Bei den KFZ-Zulassungsprofis wählen Kunden eine Leistung, sehen den Festpreis und starten den Auftrag direkt online.",
+        "Auch kleine Unterschiede zählen. Ein Kontaktformular, das Anfragen nur per E-Mail verschickt, ist schneller umgesetzt als eines, das jede Anfrage geordnet ins CRM überträgt. Faustregel: Jede Verbindung zu einem anderen System braucht Klärung, Umsetzung und Tests."
+      ],
+      "punkte": [
+        "Online-Terminbuchung mit Anbindung an Ihren Kalender",
+        "Preisrechner, der aus den Angaben des Kunden einen Preis ermittelt",
+        "Formulare mit Übergabe per E-Mail oder ins CRM",
+        "Shop mit Warenkorb und Zahlung",
+        "Kundenbereich mit Login",
+        "Auftragsstart mit Festpreis direkt auf der Website"
+      ]
+    },
+    {
+      "ueberschrift": "Nach dem Start: Hosting, Pflege, Updates und Änderungen",
+      "absaetze": [
+        "Trennen Sie in jedem Angebot einmalige Kosten von laufenden. Einmalig sind Konzept, Gestaltung, Umsetzung und Inhalte. Laufend fallen Hosting und Domain an, dazu technische Updates, Datensicherung, Überwachung und kleinere Änderungen.",
+        "Fragen Sie, wie Änderungen später ablaufen. Können Sie Öffnungszeiten, Texte und Bilder selbst anpassen, oder muss jede Kleinigkeit beauftragt werden? Beides kann sinnvoll sein, es sollte nur vorher klar sein.",
+        "Oft erst beim Anbieterwechsel fällt auf: Wem gehören Domain, Zugänge und Inhalte? Sinnvoll ist, dass Domain und Zugänge auf Ihren Betrieb laufen und Sie alle Zugangsdaten erhalten."
+      ]
+    },
+    {
+      "ueberschrift": "Relaunch: was zusätzlich zu bedenken ist",
+      "absaetze": [
+        "Ersetzt die neue Website eine alte, kommt Arbeit hinzu. Alte Inhalte werden gesichtet und übernommen oder bewusst gestrichen. Bisherige Adressen brauchen Weiterleitungen auf die neuen Seiten, sonst landen Besucher auf Fehlerseiten. Dazu kommt eine technische SEO-Prüfung vor und nach dem Umzug.",
+        "Wichtig ist außerdem, dass Inhalte, die bei Google schon gefunden werden, nicht unbedacht wegfallen. Platzierungen kann niemand seriös zusagen, gründliche Vorbereitung senkt aber das Risiko."
+      ]
+    },
+    {
+      "ueberschrift": "Angebote vergleichbar machen: Ihre Prüfliste",
+      "absaetze": [
+        "Legen Sie nicht nur Endsummen nebeneinander. Teilen Sie jedes Angebot in drei Spalten: einmalig, laufend und nicht enthalten. Die dritte Spalte ist oft die aufschlussreichste, denn dort stehen die Lücken, die später zusätzlich anfallen. Danach gehen Sie jedes Angebot mit der Prüfliste durch.",
+        "Bei uns läuft es so: Im unverbindlichen Erstgespräch sprechen wir über Ihr Vorhaben und Ihre Abläufe. Nach einer kurzen Analyse erhalten Sie ein Angebot mit festem Leistungsumfang. Erst dann beginnt die Umsetzung."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Prüfliste für Website-Angebote",
+    "punkte": [
+      "Seitenzahl und Seitentypen sind genannt",
+      "Es steht fest, wer Texte und Bilder liefert",
+      "Die Zahl der Abstimmungsrunden ist festgelegt",
+      "Jede Sonderfunktion ist einzeln beschrieben",
+      "Anbindungen an vorhandene Systeme sind benannt",
+      "Technische SEO und Ladezeit sind berücksichtigt",
+      "Bei Relaunch: Weiterleitungen alter Adressen sind enthalten",
+      "Laufende Kosten sind getrennt ausgewiesen",
+      "Eigentum an Domain, Zugängen und Inhalten ist geklärt",
+      "Was nicht enthalten ist, steht ausdrücklich drin"
+    ]
+  },
+  "fragen": [
+    {
+      "frage": "Warum liegen zwei Angebote für eine Unternehmenswebsite so weit auseinander?",
+      "antwort": "Meist, weil sie Verschiedenes enthalten. Eines rechnet Texte, Bilder, Anbindungen und Pflege ein, das andere nur Gestaltung und Umsetzung. Teilen Sie beide in einmalig, laufend und nicht enthalten auf, dann wird der Unterschied sichtbar."
+    },
+    {
+      "frage": "Ist ein Website-Baukasten für meinen Betrieb ausreichend?",
+      "antwort": "Für einen einfachen Auftritt mit wenigen Seiten kann er reichen, wenn Sie Texte, Bilder und Pflege selbst übernehmen. Soll die Website mit Kalender, CRM oder anderen Programmen zusammenarbeiten oder eigene Funktionen bieten, wird es schwieriger. Das sagen wir Ihnen im Gespräch offen."
+    },
+    {
+      "frage": "Welche laufenden Kosten kommen nach dem Start einer Website dazu?",
+      "antwort": "Typisch sind Hosting, Domain, technische Updates, Datensicherung, Überwachung und kleinere Änderungen. Wie viel davon anfällt, hängt davon ab, was Sie selbst übernehmen. Ein sauberes Angebot weist diese Posten getrennt aus."
+    },
+    {
+      "frage": "Muss ich die Texte für meine Website selbst schreiben?",
+      "antwort": "Nein, aber jemand muss es tun. Sie können selbst schreiben, den Anbieter beauftragen oder Stichpunkte liefern, aus denen Texte entstehen. Wichtig ist, dass im Angebot steht, wer was liefert, und dass Sie die Zeit dafür einplanen."
+    },
+    {
+      "frage": "Wann nennt QonteX einen Preis für eine Website?",
+      "antwort": "Nach dem Erstgespräch und einer kurzen Analyse. Dann wissen wir, welche Seiten, Inhalte und Funktionen Sie brauchen, und Sie erhalten ein Angebot mit festem Leistungsumfang. Pauschalpreise vorab nennen wir nicht, weil sie ohne diese Klärung wenig aussagen."
+    }
+  ],
+  "verwandt": [
+    "website-relaunch-google",
+    "standardsoftware-oder-eigene-software",
+    "in-ki-antworten-gefunden-werden"
+  ],
+  "slug": "unternehmenswebsite-kosten",
+  "art": "ratgeber",
+  "quelle": "redaktion"
+}
