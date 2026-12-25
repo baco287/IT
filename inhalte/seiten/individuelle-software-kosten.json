@@ -1,0 +1,125 @@
+{
+  "suchbegriff": "Individuelle Software Kosten",
+  "kategorie": "softwareentwicklung",
+  "angebot": "/leistungen/softwareentwicklung",
+  "veroeffentlicht": "2026-12-25",
+  "kurz": "Kosten individueller Software",
+  "titel": "Individuelle Software: Was die Kosten wirklich treibt",
+  "seitentitel": "Individuelle Software: Wovon die Kosten abhängen",
+  "beschreibung": "Was kostet individuelle Software? Vier Kostentreiber im Überblick, dazu eine Checkliste, mit der Sie Angebote verschiedener Anbieter fair vergleichen.",
+  "einleitung": "Wer eine eigene Anwendung plant, fragt zuerst nach dem Preis. Die ehrliche Antwort hängt an vier Punkten, die oft unterschätzt werden, weil man sie auf keinem Bildschirmentwurf sieht. Wenn Sie diese kennen, lesen Sie jedes Angebot mit anderen Augen.",
+  "antwort": "Individuelle Software hat keinen Pauschalpreis. Der Aufwand hängt vor allem von Benutzerrechten, Schnittstellen zu vorhandenen Programmen, der Übernahme alter Daten und dem laufenden Betrieb ab, weniger von der Zahl der Bildschirme. Wer diese vier Punkte vorab klärt und mit einer kleinen ersten Fassung beginnt, bekommt vergleichbare Angebote und begrenzt das finanzielle Risiko.",
+  "zettel": {
+    "hand": "Angebot Tool: Schnittstelle drin??",
+    "zeile": "Angebot geprüft, Umfang fest",
+    "stand": "geprüft"
+  },
+  "abschnitte": [
+    {
+      "ueberschrift": "Was individuelle Software kostet: keine seriöse Pauschale",
+      "absaetze": [
+        "Bei individueller Software entstehen die Kosten selten dort, wo man sie vermutet. Die Zahl der Masken sagt allein wenig. Zwei Anwendungen können auf dem Bildschirm fast gleich aussehen und trotzdem sehr unterschiedlich viel Arbeit machen. Entscheidend ist, wer was sehen darf, welche Programme angebunden werden, welche Altdaten mitkommen und wer die Software nach dem Start betreibt.",
+        "Beispiel: Ein Handwerksbetrieb will Aufträge künftig in einer Web-Anwendung statt in Excel erfassen. Ohne Rollen und ohne Anbindung bleibt das überschaubar. Soll das Tool zusätzlich Rechnungsdaten an die Buchhaltung übergeben und der Außendienst nur die eigenen Aufträge sehen, wächst der Aufwand deutlich, obwohl die Oberfläche kaum anders aussieht.",
+        "Deshalb nennen wir keine Pauschalen. Nach einem unverbindlichen Erstgespräch und einer kurzen Analyse erhalten Sie ein Angebot mit festem Leistungsumfang. Erst dann beginnt die Umsetzung."
+      ]
+    },
+    {
+      "ueberschrift": "Benutzerrechte: wer darf was sehen und ändern",
+      "absaetze": [
+        "Sobald verschiedene Personen unterschiedlich viel sehen sollen, braucht die Software Rollen. Der Außendienst sieht nur seine eigenen Aufträge, die Buchhaltung sieht Zahlen, die Geschäftsführung sieht alles. Jede Rolle braucht Regeln, eine Verwaltung und Tests, damit niemand versehentlich die Daten anderer zu sehen bekommt.",
+        "Beispiel: Ein Auftragstool für fünf Personen, die alle dasselbe dürfen, ist eine überschaubare Aufgabe. Dasselbe Tool mit vier Rollen und einem Freigabeschritt, bevor ein Auftrag rausgeht, braucht deutlich mehr Planung und Prüfung.",
+        "Fragen Sie sich vor dem Gespräch: Wie viele unterschiedliche Sichten braucht Ihr Team wirklich am ersten Tag? Oft reichen zum Start wenige, weitere Rollen kommen später dazu."
+      ]
+    },
+    {
+      "ueberschrift": "Schnittstellen: im Angebot oft unterschätzt",
+      "absaetze": [
+        "Soll die neue Anwendung mit Buchhaltung, CRM, Shop, Kalender oder Branchensoftware Daten austauschen, liegt hier oft die größte Unsicherheit. Der Aufwand hängt davon ab, ob das vorhandene Programm eine dokumentierte Schnittstelle bietet, wie zuverlässig sie arbeitet und ob Daten nur in eine Richtung oder in beide Richtungen fließen sollen.",
+        "Ein Angebot, das nur pauschal von einer Anbindung spricht, lässt diese Fragen offen. Wir prüfen vor dem Angebot, ob und wie die Anbindung bei Ihren Programmen funktioniert."
+      ]
+    },
+    {
+      "ueberschrift": "Datenübernahme: alte Excel-Listen und Bestände sauber übernehmen",
+      "absaetze": [
+        "Alte Bestände sind selten so ordentlich, wie sie in der Tabelle wirken. Einträge liegen doppelt vor, Felder fehlen, Datumsangaben stehen mal so und mal anders. Bereinigung, Zuordnung und ein Probeimport kosten Zeit, und diese Zeit gehört ins Angebot.",
+        "Beispiel: Eine Kundenliste mit mehreren Tausend Einträgen führt dieselbe Firma in drei Schreibweisen. Bevor die Liste in die neue Anwendung geht, muss jemand entscheiden, welche Einträge zusammengeführt werden und welche Angaben gelten.",
+        "Legen Sie vorher fest, welche Daten wirklich mitmüssen. Abgeschlossene Vorgänge aus früheren Jahren können oft im Archiv bleiben und belasten die Übernahme dann nicht."
+      ]
+    },
+    {
+      "ueberschrift": "Betrieb nach dem Start: Hosting, Updates, Weiterentwicklung",
+      "absaetze": [
+        "Mit der Übergabe enden die Kosten nicht. Die Anwendung braucht einen Server, Sicherheitsupdates, eine Datensicherung und eine Überwachung, die meldet, wenn etwas nicht läuft. Dazu kommen kleine Änderungen, die sich erst im Alltag zeigen.",
+        "Ein Angebot, das diesen Teil weglässt, wirkt auf den ersten Blick schlanker. Mit einem Angebot, das Hosting und Wartung enthält, ist es aber nicht vergleichbar. Fragen Sie deshalb immer, wer die Software nach dem Start betreibt und aktualisiert. Auf Wunsch übernehmen wir Hosting, Wartung und Weiterentwicklung."
+      ]
+    },
+    {
+      "ueberschrift": "Warum eine kleine erste Fassung das Risiko senkt",
+      "absaetze": [
+        "Statt alles auf einmal zu bauen, beginnen Sie mit dem Teil, der heute die meiste Handarbeit verursacht. Diese erste Fassung läuft im Alltag, Ihr Team arbeitet damit, und erst dann entscheiden Sie über den nächsten Schritt. Das bringt Ihnen drei Vorteile:"
+      ],
+      "punkte": [
+        "Ihr Team gibt früh Rückmeldung, solange Änderungen noch wenig Aufwand machen.",
+        "Sie zahlen seltener für Funktionen, die am Ende niemand nutzt.",
+        "Über Erweiterungen entscheiden Sie auf Grundlage echter Nutzung statt nach Vermutung.",
+        "Beispiel: Ein Betrieb startet mit Erfassungsformular und Auftragsübersicht. Nach einigen Wochen entscheidet er, ob Dashboard und Kundenportal dazukommen.",
+        "Wie eine klar umrissene Anwendung aussieht, zeigt der Packplatz mit Scanner für Hairvenly, auf unserer Website mit Beispieldaten zu sehen: Jeder Artikel wird vor dem Versand gegen die Bestellung gescannt, jedes Paket bekommt ein Beweisfoto."
+      ]
+    },
+    {
+      "ueberschrift": "Angebote vergleichen: Checkliste für Ihr Gespräch",
+      "absaetze": [
+        "Angebote für dieselbe Idee unterscheiden sich oft stark, weil jeder Anbieter etwas anderes darunter versteht. Vergleichbar werden sie erst, wenn alle dieselben Punkte beantworten. Nehmen Sie die Checkliste in jedes Gespräch mit und lassen Sie offene Punkte schriftlich ergänzen.",
+        "Rechte an Code und Daten sollten im Angebot geregelt sein. Wie diese Regelung rechtlich zu bewerten ist, klärt ein Anwalt."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Diese Punkte sollte jedes Angebot beantworten",
+    "punkte": [
+      "Ist der Leistungsumfang fest und verständlich beschrieben?",
+      "Sind Rollen und Benutzerrechte einzeln genannt?",
+      "Welche Schnittstellen sind enthalten, und in welche Richtung fließen die Daten?",
+      "Ist die Übernahme und Bereinigung alter Daten Teil des Angebots?",
+      "Wer betreibt, sichert und aktualisiert die Software nach dem Start?",
+      "Wem gehören Code und Daten, und wie ist das schriftlich geregelt?",
+      "Wie werden Änderungswünsche während des Projekts behandelt?",
+      "Ist festgelegt, welche Daten verarbeitet werden und wo das geschieht?",
+      "Gibt es eine erste Fassung mit eigenem, abgegrenztem Umfang?"
+    ]
+  },
+  "fragen": [
+    {
+      "frage": "Kann ich vor dem Angebot schon grob wissen, was meine Software kostet?",
+      "antwort": "Eine belastbare Aussage gibt es erst nach der Analyse. Sie können den Aufwand aber selbst einordnen: Je mehr Rollen, Schnittstellen und Altdaten im Spiel sind und je mehr Betrieb Sie abgeben wollen, desto größer wird er. Im Erstgespräch sagen wir Ihnen offen, welche Punkte Ihr Vorhaben aufwendig machen."
+    },
+    {
+      "frage": "Ist individuelle Software teurer als eine fertige Standardsoftware?",
+      "antwort": "In der Anschaffung meist ja, denn sie wird eigens für Ihre Abläufe gebaut. Ob sich das rechnet, hängt davon ab, wie gut ein fertiges Programm zu Ihrem Betrieb passt."
+    },
+    {
+      "frage": "Welche laufenden Kosten kommen nach dem Start dazu?",
+      "antwort": "Typisch sind Hosting, Sicherheitsupdates, Datensicherung, Überwachung und kleinere Anpassungen. Wie viel davon anfällt, hängt von Umfang und Betriebsform ab und gehört deshalb ausdrücklich ins Angebot."
+    },
+    {
+      "frage": "Was passiert, wenn sich während des Projekts Anforderungen ändern?",
+      "antwort": "Das kommt in fast jedem Projekt vor. Achten Sie darauf, dass im Angebot steht, wie Änderungen behandelt werden: beschreiben, einschätzen und erst nach Ihrer Zustimmung umsetzen. So bleibt nachvollziehbar, was vereinbart war und was dazukam."
+    },
+    {
+      "frage": "Lohnt sich eine kleine erste Fassung, wenn ich später ohnehin mehr will?",
+      "antwort": "Ja, gerade dann. Die erste Fassung zeigt, welche Erweiterungen Ihr Team wirklich braucht. Wichtig ist, dass die Anwendung von Anfang an so aufgebaut wird, dass spätere Stufen darauf aufsetzen können."
+    },
+    {
+      "frage": "Warum unterscheiden sich Angebote für dieselbe Idee so stark?",
+      "antwort": "Meist beschreiben sie nicht dasselbe. Ein Angebot enthält Datenübernahme und Betrieb, ein anderes nur die Oberfläche. Erst wenn alle Anbieter dieselben Punkte beantworten, sehen Sie, wo die Unterschiede tatsächlich liegen."
+    }
+  ],
+  "verwandt": [
+    "standardsoftware-oder-eigene-software",
+    "was-kostet-ein-ki-agent",
+    "welche-prozesse-automatisieren"
+  ],
+  "slug": "individuelle-software-kosten",
+  "art": "ratgeber",
+  "quelle": "redaktion"
+}
