@@ -19,9 +19,10 @@ Seitenkopf passte sie nicht:
 - In der Pfadzeile genügen ein bis zwei Pixel, damit ein Eintrag in die nächste Reihe rutscht. Er
   springt dann quer über den Bildschirm, das wiegt in der Messung am schwersten.
 
-Gemessen am 26.12.2026 auf der Live-Seite (70 Seiten, 13 Bildschirmbreiten, Schriftdatei um
-0,7 Sekunden verzögert): 14 Seiten lagen an mindestens einer Breite über 0,1, am Handy bis 0,25,
-`/demo/` am Computer bis 0,88.
+Gemessen am 26.12.2026 auf der Live-Seite (13 Bildschirmbreiten, Schriftdatei um 0,7 Sekunden
+verzögert): 13 Seiten lagen an mindestens einer Breite über 0,1, am Handy bis 0,25. Die Seite
+`/demo/` hat am Computer einen eigenen Sprung, der nichts mit der Schrift zu tun hat (siehe „Was
+bleibt“). Sie ist in den Zahlen unten nicht mitgezählt.
 
 **In der lokalen Vorschau sieht man den Sprung nie**, weil die Schrift dort sofort da ist. Er zeigt
 sich nur mit gesperrter oder verzögerter Schriftdatei. Genau das macht das Messskript.
@@ -101,16 +102,20 @@ umbricht als Archivo:
 | Pfadzeile | 29 | 1 | 7 | 2 |
 | Einleitung | 37 | 22 | 56 | 47 |
 
-Sprung mit verzögerter Schrift, 70 Seiten × 13 Breiten = 910 Fälle (vorher live, nachher der neue
-Stand):
+Sprung mit verzögerter Schrift, auf der Live-Seite vor und nach der Änderung gemessen, 69 Seiten
+× 13 Breiten = 897 Fälle (ohne `/demo/`):
 
 | | vorher | nachher |
 |---|---|---|
-| Fälle über 0,1 | 25 | 1 |
-| Seiten, die an irgendeiner Breite über 0,1 liegen | 14 | 1 |
+| Fälle über 0,1 | 18 | 1 |
+| Seiten, die an irgendeiner Breite über 0,1 liegen | 13 | 1 |
+| Fälle über 0,02 | 311 | 45 |
 | höchster Wert am Handy (Seiten mit diesem Kopf) | 0,25 | 0,03, ein Fall 0,15 |
-| höchster Wert am Computer (Seiten mit diesem Kopf) | 0,88 | 0,08 |
-| Mittelwert bei 390 Pixeln | 0,026 | 0,001 |
+| höchster Wert am Computer (Seiten mit diesem Kopf) | 0,11 | 0,08 |
+| Mittelwert bei 390 Pixeln (Seiten mit diesem Kopf) | 0,026 | 0,001 |
+
+Die Umbrüche oben sind nach dem Veröffentlichen auch auf der Live-Seite gezählt, mit demselben
+Ergebnis.
 
 Aussehen: 19 Seiten wurden vor und nach der Änderung am Handy (390 Pixel) und am Computer
 (1.440 Pixel) mit geladener Schrift aufgenommen und Bildpunkt für Bildpunkt verglichen. 37 der
@@ -120,9 +125,16 @@ Aussehen: 19 Seiten wurden vor und nach der Änderung am Handy (390 Pixel) und a
 
 - **`/packplatz-software/` bei genau 360 Pixeln:** Dort passen drei Einträge der Pfadzeile mit
   weniger als einem halben Pixel Luft in eine Reihe. So genau trifft keine Ersatzschrift. Die
-  Pfadzeile ordnet sich beim Laden neu (0,15). Solche Grenzfälle gibt es bei jeder Schrift an
+  Pfadzeile ordnet sich beim Laden neu (0,15). Mit der alten, schmaleren Ersatzschrift brach sie
+  an dieser einen Stelle zufällig richtig um (0,05). Solche Grenzfälle gibt es bei jeder Schrift an
   irgendeiner Breite, mit neuen Seiten können sie wandern. Beheben ließe sich das nur über eine
   Pfadzeile, die am Handy anders umbricht, und das wäre eine Änderung am Aussehen.
+- **`/demo/` am Computer und am Tablet:** Chrome misst dort beim Laden 0,2 bis 0,9, mit und ohne
+  Verzögerung der Schrift, vor und nach dieser Änderung gleich. Ursache ist nicht die Schrift:
+  Sobald die Seite bedienbar ist, ersetzt die Demo ihren Platzhalter
+  (`components/demo/BookingDemo.tsx`). Für Besucher verschiebt sich dabei nichts, der Platzhalter
+  ist so hoch wie die Demo. Chrome zählt den Wechsel trotzdem. Eigener Befund, am 26.12.2026
+  gefunden, noch offen. In der lokalen Vorschau tritt er nicht auf.
 - **Einzelne Zeilen:** In rund 2 bis 3 % der Fälle hat die Überschrift oder die Einleitung mit der
   Ersatzschrift eine Zeile mehr oder weniger. Das ergibt je Fall etwa 0,02 bis 0,03.
 - **Nicht Teil dieser Regeln:** der Seitenkasten „Anwendungsbeispiel“ auf drei Leistungsseiten am
