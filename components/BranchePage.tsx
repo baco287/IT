@@ -6,7 +6,7 @@ import BrowserFrame from "./BrowserFrame";
 import FlowDiagram from "./viz/FlowDiagram";
 import Faq from "./Faq";
 import Cta from "./Cta";
-import { SplitSection, btnGhostLightLg, btnSolidLg, container, rowLink, textLink, textLinkDark } from "./ui";
+import { SplitSection, btnGhostLightLg, btnSolidLg, container, rowLink, textLink, textLinkDark, btnSolid } from "./ui";
 import { AREA_SERVED, COMPANY, CTA_LABEL } from "@/lib/company";
 import { BRANCHEN, type Branche } from "@/lib/branchen";
 import { REFERENZEN } from "@/lib/referenzen";
@@ -113,6 +113,18 @@ export default function BranchePage({ b }: { b: Branche }) {
               </li>
             ))}
           </ul>
+          {/* Statt einzelner Bausteine: das Angebot, das sie verbindet (Business AI oder die Shopify-Seite) */}
+          {b.paket && (
+            <div className="mt-10 rounded-[22px] bg-signal-tint px-6 py-7 sm:px-8 sm:py-8">
+              <h3 className="text-[1.45rem] leading-[1.15] sm:text-[1.6rem]">{b.paket.titel}</h3>
+              <p className="mt-3 max-w-[36rem] text-[16.5px] leading-relaxed text-text">{b.paket.text}</p>
+              <p className="mt-5">
+                <Link href={b.paket.href} className={btnSolid}>
+                  {b.paket.knopf}
+                </Link>
+              </p>
+            </div>
+          )}
         </SplitSection>
 
         {/* Ein Ablauf von Anfang bis Ende */}

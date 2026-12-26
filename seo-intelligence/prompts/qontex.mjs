@@ -2,7 +2,7 @@
    Textfassung dabei, damit später nachvollziehbar ist, womit geschrieben wurde. */
 import { FREMDTEXT_REGEL } from "../kern/ki.mjs";
 
-export const PROMPT_VERSION = "2026-12-18.1";
+export const PROMPT_VERSION = "2026-12-26.1";
 
 export function faktenText({ firma, fakten, angebote, FAQS }) {
   return `FIRMA: ${firma.COMPANY.brand}, ein Angebot der ${firma.COMPANY.legalName}. ${firma.SITE_DESCRIPTION}
@@ -15,7 +15,7 @@ LEISTUNGEN UND LÖSUNGEN (nur diese gibt es; in Klammern der Pfad der Seite auf 
 ${angebote.map((a) => `- ${a.name} (${a.pfad}): ${a.short} Umfang: ${a.scope.join("; ")}.${a.note ? ` Hinweis: ${a.note.text}` : ""}`).join("\n")}
 
 REFERENZEN (nur diese dürfen genannt werden, und nur mit diesen Angaben):
-${fakten.referenzen.map((r) => `- ${r.name}: ${r.was}. ${r.text}`).join("\n")}
+${fakten.referenzen.map((r) => `- ${r.name} (id „${r.id}“): ${r.was}. ${r.text}`).join("\n")}
 
 SO BEANTWORTET QONTEX HÄUFIGE FRAGEN (Haltung übernehmen, nicht wörtlich abschreiben):
 ${FAQS.map((x) => `- ${x.q} ${x.a}`).join("\n")}
@@ -37,7 +37,10 @@ export const regelText = ({ regeln, hoechstensWoerter = 1100 }) => `REGELN (jede
 10. Längen: kurz 6 bis 34 Zeichen, seitentitel 25 bis 50 Zeichen (ohne „| QonteX“), beschreibung 110 bis 158 Zeichen, titel 20 bis 70 Zeichen, einleitung 60 bis 300 Zeichen, antwort 120 bis 480 Zeichen, 3 bis 7 Abschnitte mit je mindestens einem Absatz, 3 bis 6 Fragen, checkliste 3 bis 10 Punkte, insgesamt 500 bis ${hoechstensWoerter} Wörter. Der Suchbegriff gehört sinngemäß in titel, seitentitel, beschreibung und den ersten Abschnitt, natürlich formuliert und nicht öfter als nötig.
 11. antwort: die direkte Antwort auf die Suchfrage in zwei bis drei Sätzen, für sich allein verständlich und ohne Verweis auf „diesen Beitrag“.
 12. zettel: „hand“ (8 bis 50 Zeichen) ist eine handschriftliche Notiz, wie sie heute im Betrieb auf einem Zettel steht, gern knapp und salopp. „zeile“ (6 bis 32 Zeichen) ist dieselbe Sache als ordentlicher Eintrag im System. „stand“ (3 bis 12 Zeichen) ist ein Wort für den Zustand, zum Beispiel „erledigt“ oder „gebucht“. Namen darauf sind erfundene Allerweltsnamen.
-13. verwandt: 1 bis 3 Slugs aus der Liste der vorhandenen Seiten. Nur Slugs, die es gibt.`;
+13. verwandt: 1 bis 3 Slugs aus der Liste der vorhandenen Seiten. Nur Slugs, die es gibt.
+14. Nur Landingpages, beispiel: ein Ablauf in genau 4 Schritten, der zeigt, wie die Lösung im Alltag arbeitet. „titel“ 12 bis 70 Zeichen, „text“ 40 bis 260 Zeichen, je Schritt „system“ (3 bis 24 Zeichen: wo es passiert, zum Beispiel „Website“ oder „Kalender“) und „text“ (20 bis 120 Zeichen: was dort passiert). Der Ablauf ist ein erfundenes Beispiel und wird keinem Kunden zugeschrieben.
+15. Nur Landingpages, referenzen: 1 bis 3 Referenzen aus der Liste oben, die wirklich zum Thema passen, jeweils mit ihrer „id“ und einem eigenen „text“ (40 bis 280 Zeichen). Der Text sagt nur, was oben zu dieser Referenz steht, und warum sie zu dieser Seite passt. Keine Ergebnisse, keine Zahlen, keine Zitate. Passt keine Referenz, bleibt die Liste leer; dann behauptet auch der übrige Text kein Kundenprojekt.
+16. Nur Landingpages, abschluss: die Aufforderung am Seitenende. „titel“ 15 bis 60 Zeichen, „text“ 60 bis 280 Zeichen und sagt, womit das erste Gespräch beginnt und was der Leser dafür mitbringen kann.`;
 
 export const systemText = (w, regeln) =>
   `Du arbeitest in der Redaktion von qontex.de, der Website der IT-Agentur QonteX. Ziel: Inhaber und Entscheider kleiner und mittelständischer Unternehmen in Deutschland und Österreich, die nach einem Thema rund um KI, Automatisierung, Websites, Software oder Digitalisierung suchen, finden eine Seite, die ihre Frage wirklich beantwortet.

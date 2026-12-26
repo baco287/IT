@@ -110,9 +110,7 @@
       "antwort": "Ja, wenn ein Mensch die Fakten prüft und der Text Lesern wirklich hilft. So arbeiten auch wir: Vorbereitung mit KI, Freigabe durch Menschen."
     }
   ],
-  "verwandt": [
-    "website-relaunch-google"
-  ],
+  "verwandt": ["website-fuer-handwerker", "website-relaunch-google"],
   "veroeffentlicht": "2026-12-18",
   "quelle": "redaktion"
 }

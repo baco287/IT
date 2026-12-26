@@ -76,11 +76,11 @@ Begriff „Shopify Agentur“. Keine Unterseite verwendet ihn im Titel oder in d
 | Adresse | Suchabsicht | Hauptbegriff | Nebenbegriffe | Eigener Inhalt, der die Seite trägt |
 |---|---|---|---|---|
 | `/shopify-agentur/` (live) | Anbieter für alles rund um Shopify finden | Shopify Agentur | Shopify Experten, Shopify Dienstleister | Übersicht, Konfigurator |
-| `/shopify-shop-erstellen/` | neuen Shop bauen lassen | Shopify Shop erstellen lassen | Shopify Shop einrichten, Onlineshop mit Shopify | Ablauf vom Sortiment bis zum Start, was der Kunde liefern muss, Theme oder eigene Gestaltung |
+| `/shopify-shop-erstellen/` (fertig seit 26.12.2026) | neuen Shop bauen lassen | Shopify Shop erstellen lassen | Shopify Shop einrichten, Onlineshop mit Shopify | Ablauf vom Sortiment bis zum Start, was der Kunde liefern muss, Theme oder eigene Gestaltung |
 | `/shopify-entwicklung/` | Entwickler für Theme und Funktionen | Shopify Entwicklung | Shopify Entwickler, Liquid, Theme-Anpassung | Beispiele eigener Bausteine, Grenzen des Standards, Arbeitsweise mit Vorschau-Theme |
 | `/shopify-app-entwicklung/` | eigene App | Shopify App entwickeln lassen | Custom App, Shopify Functions | Wann eine App nötig ist und wann Flow reicht, Tarifgrenzen, Betrieb und Wartung |
 | `/shopify-seo/` | besser gefunden werden | Shopify SEO | SEO für Shopify, Shopify SEO Agentur | Besonderheiten von Shopify (Adressen, Kollektionen, doppelte Inhalte), Vorgehen |
-| `/shopify-automatisierung/` | Abläufe im Shop automatisieren | Shopify Automatisierung | Shopify Flow, Bestellungen automatisieren | Konkrete Abläufe mit Schritten, Anbindung von Warenwirtschaft und Buchhaltung |
+| `/shopify-automatisierung/` (fertig seit 26.12.2026) | Abläufe im Shop automatisieren | Shopify Automatisierung | Shopify Flow, Bestellungen automatisieren | Konkrete Abläufe mit Schritten, Anbindung von Warenwirtschaft und Buchhaltung |
 | `/shopify-migration/` | Umzug von einem anderen System | Shopify Migration | zu Shopify wechseln, WooCommerce zu Shopify | Was umzieht und was nicht (Passwörter), Weiterleitungen, Reihenfolge |
 | `/shopify-redesign/` | bestehenden Shop neu gestalten | Shopify Redesign | Shopify Relaunch, Shop optimieren | Vorgehen bei laufendem Shop, was gemessen wird, Vorher/Nachher von Hairvenly nur mit Freigabe |
 | `/shopify-betreuung/` | laufende Pflege | Shopify Betreuung | Shopify Wartung, Shopify Support | Was Betreuung umfasst, wie Aufgaben gemeldet werden; keine Zeiten ohne Sezers Vorgabe |
@@ -114,6 +114,29 @@ Verlinkung: Jeder Ratgeber verweist auf seine Leistungsseite (bis diese steht: a
 Hauptseite) und auf ein bis zwei verwandte Ratgeber. Leistungsseiten verweisen zurück auf die
 Hauptseite und auf ihre Ratgeber.
 
+### Stand 26.12.2026: zwei Unterseiten stehen
+
+`/shopify-shop-erstellen/` und `/shopify-automatisierung/` sind von Hand geschrieben und liegen
+als Landingpages in `inhalte/seiten/`. Das weicht vom Rat weiter unten ab („besser von Hand nach
+dem Muster dieser Seite bauen“), und zwar aus diesem Grund: Die Vorlage der Landingpages kann
+seit 26.12.2026 Beispielablauf, Referenzen und ein „Dach“ ([LANDINGPAGES.md](LANDINGPAGES.md)).
+Damit tragen die Seiten eigenen Inhalt, ohne dass für jede Unterseite neue Bausteine entstehen.
+Die Hauptseite behält ihre eigene dunkle Gestaltung, die Unterseiten sind helle Textseiten.
+
+- Feld `dach: "/shopify-agentur"`: Die Unterseite zeigt die Hauptseite in der Pfadnavigation und
+  unter „Passt dazu“. Die Hauptseite verweist zurück aus den beiden Kacheln zur Shop-Erstellung
+  und zur Automatisierung (`mehr` in `lib/shopify.ts`).
+- Die Regeln dieser Datei gelten auch dort: kein „Shopify Partner“, kein Logo, keine Preise,
+  keine Tarifnamen. „Shopify Agentur“ steht in keinem Titel und in keiner H1 der Unterseiten.
+- Shopify Flow ist auf `/shopify-automatisierung/` mit der Hilfeseite von Shopify als Quelle
+  belegt (abgerufen am 26.12.2026). Beschrieben ist nur das Prinzip Auslöser, Bedingung, Aktion.
+- Referenzen: Hairvenly und die KI-Farbberatung beim Shop, Packplatz, KI-Chatbot und
+  Finanz-Cockpit bei der Automatisierung.
+
+Nächste Kandidaten nach der Tabelle oben: `/shopify-migration/` und `/shopify-redesign/`. Beide
+brauchen Aussagen, die bisher nirgends veröffentlicht sind (ein Umzug, ein Vorher und Nachher),
+und warten deshalb auf Sezers Freigabe.
+
 ### Umsetzung mit dem SEO-Piloten
 
 - Die Hauptseite steht als feste Seite in `inhalte/feste-seiten.json` (Begriffe „Shopify Agentur“,
@@ -144,4 +167,4 @@ vorhanden; Lint, Typen, Build und Seitenprüfung des Piloten.
 - Entscheidung Partnerprogramm (dann Kennzeile und ggf. Logo).
 - Eigener Eingang für Anfragen im Control Center (siehe oben).
 - Eigenes Vorschaubild für soziale Medien (bisher das allgemeine QonteX-Bild).
-- Cluster-Seiten, erst nach Freigabe und mit eigenem Inhalt.
+- Weitere Cluster-Seiten, erst nach Freigabe und mit eigenem Inhalt (zwei stehen seit 26.12.2026).

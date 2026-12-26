@@ -69,4 +69,5 @@ export const pruefkontext = (andere) => ({
   andere,
   angebote: angebote.map((a) => ({ pfad: a.pfad, name: a.name, titel: a.metaTitle })),
   belegt: belegteAdressen(),
+  referenzen: fakten.referenzen.map((r) => r.id).filter(Boolean),
 });

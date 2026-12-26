@@ -87,9 +87,7 @@
       "antwort": "Für einfache Formulare und Listen ja. Bei vielen Sonderregeln, Rechten oder Datenmengen wird er oft mühsamer als eine richtige Anwendung."
     }
   ],
-  "verwandt": [
-    "welche-prozesse-automatisieren"
-  ],
+  "verwandt": ["excel-durch-eigene-software-ersetzen", "welche-prozesse-automatisieren"],
   "veroeffentlicht": "2026-12-18",
   "quelle": "redaktion"
 }

@@ -1,0 +1,134 @@
+{
+  "slug": "website-fuer-kfz-werkstatt",
+  "art": "landingpage",
+  "suchbegriff": "Website für Kfz-Werkstatt",
+  "kurz": "Website für Kfz-Werkstätten",
+  "titel": "Website für Kfz-Werkstatt und Reifenservice, die Termine bringt",
+  "seitentitel": "Website für Kfz-Werkstatt erstellen lassen",
+  "beschreibung": "Leistungen, Preisrechner, Standorte und Online-Termin auf einer Seite: Wir bauen Websites für Kfz-Werkstätten und Reifenservice. Mit Referenz aus Bremen.",
+  "einleitung": "Wer einen Reifenwechsel oder eine Inspektion braucht, will drei Dinge wissen: Was kostet es, wann geht es, wo ist die Werkstatt? Eine gute Werkstatt-Website beantwortet das sofort und führt direkt zum Termin.",
+  "zettel": {
+    "hand": "Golf, Radwechsel, Preis???",
+    "zeile": "Radwechsel Golf, Sa 9:30",
+    "stand": "gebucht"
+  },
+  "angebot": "/leistungen/webentwicklung",
+  "branche": "kfz-werkstaetten",
+  "produkt": "business-ai",
+  "abschnitte": [
+    {
+      "ueberschrift": "Was Kunden auf einer Werkstatt-Website suchen",
+      "absaetze": [
+        "Viele Besucher kommen vom Handy, oft direkt aus der Google-Suche oder aus der Kartenansicht. Sie lesen keine Firmengeschichte. Sie suchen die Leistung, den Preis, den nächsten freien Termin und die Adresse.",
+        "Findet jemand das nicht auf den ersten Blick, ruft er an oder wählt die nächste Werkstatt in der Trefferliste. Beides kostet: Der Anruf unterbricht die Arbeit an der Bühne, der andere Kunde ist weg."
+      ]
+    },
+    {
+      "ueberschrift": "Was wir für Werkstätten bauen",
+      "absaetze": [
+        "Jede Werkstatt-Website entsteht bei uns von Grund auf, ohne Baukasten und ohne fertige Vorlage. Diese Bausteine gehören für uns dazu:"
+      ],
+      "punkte": [
+        "Eine eigene Seite je Leistung, vom Radwechsel bis zur Achsvermessung, mit dem, was Kunden dazu fragen",
+        "Die Preisliste online, wo es passt mit einem Rechner, der den Preis nach den Angaben des Kunden zeigt",
+        "Jeder Standort mit Adresse, Öffnungszeiten, Telefon und Anfahrt",
+        "Am Handy bleiben Anrufen und Termin immer in Reichweite des Daumens",
+        "Online-Terminbuchung, die direkt in den Kalender der Werkstatt schreibt",
+        "Angaben für Suchmaschinen im Hintergrund: Leistungen, Standorte, Öffnungszeiten"
+      ]
+    },
+    {
+      "ueberschrift": "Baukasten oder eigene Website?",
+      "absaetze": [
+        "Für eine Visitenkarte im Netz reicht ein Baukasten: Adresse, Telefon, drei Fotos. Wer nur gefunden werden will, um angerufen zu werden, braucht keine Agentur.",
+        "Eine eigene Website lohnt sich, wenn sie Arbeit abnehmen soll: Preise selbst ausrechnen, Termine annehmen, mehrere Standorte führen, für jede Leistung bei Google eine eigene Seite haben. Das sind die Stellen, an denen Vorlagen an ihre Grenzen kommen und an denen eine Website Anrufe ersetzen kann."
+      ]
+    },
+    {
+      "ueberschrift": "Bei Google, auf der Karte und in KI-Antworten",
+      "absaetze": [
+        "Gesucht wird selten nach dem Namen einer Werkstatt, sondern nach Leistung und Ort: Reifenwechsel, Ölwechsel, Bremsen, dazu der Stadtteil. Deshalb bekommt jede Leistung ihre eigene Seite mit eigenem Text, statt einer langen Liste auf der Startseite.",
+        "Dazu gehören saubere Angaben im Hintergrund, kurze Ladezeiten am Handy und ein gepflegtes Unternehmensprofil bei Google. Eine Platzierung versprechen wir nicht. Wir sorgen dafür, dass Suchmaschinen und KI-Assistenten Ihre Leistungen, Preise und Zeiten eindeutig lesen können."
+      ]
+    },
+    {
+      "ueberschrift": "Wenn die Website auch Termine annimmt",
+      "absaetze": [
+        "Am meisten Arbeit nimmt eine Werkstatt-Website ab, wenn sie Termine annimmt. Kunden buchen abends und am Wochenende, wenn in der Werkstatt niemand ans Telefon geht. Die Buchung kennt die Dauer jeder Leistung und zeigt nur Zeiten an, die wirklich frei sind.",
+        "Die Terminbuchung lässt sich gleich mitbauen oder später ergänzen. Wer dazu WhatsApp und Telefon von einem KI-Assistenten beantworten lassen möchte, bekommt alles zusammen als ein System."
+      ]
+    },
+    {
+      "ueberschrift": "Was Sie liefern und wie es abläuft",
+      "absaetze": [
+        "Von Ihnen brauchen wir die Leistungen mit Preisen, die Öffnungszeiten, Fotos aus der Werkstatt und die Zugänge zu Domain und Google-Profil. Texte schreiben wir auf dieser Grundlage und stimmen sie mit Ihnen ab.",
+        "Nach dem Erstgespräch bekommen Sie ein Angebot mit festem Leistungsumfang. Dann folgen Entwurf, Umsetzung und ein Test auf dem Handy, bevor die neue Seite die alte ablöst. Alte Adressen leiten wir um, damit vorhandene Treffer bei Google weiter ans Ziel führen."
+      ]
+    }
+  ],
+  "beispiel": {
+    "titel": "Vom Suchtreffer zum Termin in der Werkstatt",
+    "text": "So kann der Weg eines Kunden aussehen, der abends am Handy einen Reifenwechsel sucht. Kein Anruf, keine Rückfrage.",
+    "schritte": [
+      {
+        "system": "Suche",
+        "text": "Der Kunde sucht Reifenwechsel und seinen Stadtteil und landet auf der Seite zu dieser Leistung."
+      },
+      {
+        "system": "Website",
+        "text": "Er gibt die Reifengröße ein und sieht den Preis. Standort und Öffnungszeiten stehen daneben."
+      },
+      {
+        "system": "Buchung",
+        "text": "Er wählt einen freien Termin und bekommt die Bestätigung per E-Mail."
+      },
+      {
+        "system": "Werkstatt",
+        "text": "Der Termin steht mit Kennzeichen und Leistung im Kalender. Niemand musste ans Telefon."
+      }
+    ]
+  },
+  "referenzen": [
+    {
+      "id": "reifencenter",
+      "text": "Die Website haben wir entworfen und programmiert, seit November 2026 ist sie online. Mit Preisliste und Rechner für die Reifenmontage, beiden Standorten und Online-Buchung: Der Termin steht sofort im Kalender der Werkstatt."
+    },
+    {
+      "id": "kfz-zulassungsprofis",
+      "text": "Ein Zulassungsdienst, der online arbeitet: Kunden wählen die Leistung, sehen den Festpreis und starten den Auftrag direkt auf der Website. Betreut wird per WhatsApp, E-Mail und Telefon."
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Können wir unsere bisherige Domain behalten?",
+      "antwort": "Ja. Die neue Website läuft unter Ihrer bisherigen Adresse. Alte Unterseiten leiten wir auf die neuen um."
+    },
+    {
+      "frage": "Kann die Terminbuchung später dazukommen?",
+      "antwort": "Ja. Die Website ist so aufgebaut, dass sich Buchung, Preisrechner oder weitere Standorte später ergänzen lassen, ohne von vorn zu beginnen."
+    },
+    {
+      "frage": "Wer schreibt die Texte und woher kommen die Fotos?",
+      "antwort": "Die Texte schreiben wir nach einem Gespräch mit Ihnen. Fotos sollten aus Ihrer Werkstatt stammen. Bilder aus dem Katalog erkennt jeder, und sie sagen nichts über Ihren Betrieb."
+    },
+    {
+      "frage": "Was ist mit unserem Unternehmensprofil bei Google?",
+      "antwort": "Es gehört dazu. Wir gleichen Adresse, Zeiten und Leistungen zwischen Profil und Website ab, damit überall dasselbe steht. Das Profil selbst bleibt in Ihrer Hand."
+    },
+    {
+      "frage": "Passt das auch für eine freie Werkstatt ohne Reifenservice?",
+      "antwort": "Ja. Der Aufbau richtet sich nach Ihren Leistungen. Ob ein Preisrechner sinnvoll ist, hängt davon ab, ob sich Ihre Preise aus wenigen Angaben berechnen lassen."
+    },
+    {
+      "frage": "Können wir Preise und Zeiten selbst ändern?",
+      "antwort": "Das legen wir vor dem Bau fest: Entweder pflegen Sie Preise und Zeiten selbst in einer einfachen Maske, oder Sie geben uns die Änderung durch."
+    }
+  ],
+  "abschluss": {
+    "titel": "Was soll Ihre Website der Werkstatt abnehmen?",
+    "text": "Erzählen Sie uns, welche Fragen am Telefon am häufigsten kommen. Daraus ergibt sich, was Ihre neue Website als Erstes beantworten und annehmen sollte."
+  },
+  "verwandt": ["online-terminbuchung-kfz-werkstatt", "online-rechner-programmieren-lassen", "unternehmenswebsite-kosten", "website-relaunch-google"],
+  "veroeffentlicht": "2026-12-26",
+  "quelle": "redaktion"
+}

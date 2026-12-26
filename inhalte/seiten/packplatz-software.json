@@ -1,0 +1,125 @@
+{
+  "slug": "packplatz-software",
+  "art": "landingpage",
+  "suchbegriff": "Packplatz Software",
+  "kurz": "Packplatz-Software",
+  "titel": "Packplatz-Software mit Scanner: Packfehler vor dem Versand stoppen",
+  "seitentitel": "Packplatz-Software mit Scanner für Shops",
+  "beschreibung": "Jeder Artikel wird am Packtisch gegen die Bestellung gescannt, der Versandschein kommt erst, wenn alles stimmt. Eigene Packplatz-Software, mit Live-Demo.",
+  "einleitung": "Die falsche Variante im Paket kostet doppelt: Ersatz, Rückversand und einen verärgerten Kunden. Eine Packplatz-Software prüft jeden Artikel per Scan gegen die Bestellung, bevor der Versandschein gedruckt wird.",
+  "zettel": {
+    "hand": "Fr. Lang: falsche Farbe im Paket!",
+    "zeile": "Scan passt, Foto gespeichert",
+    "stand": "geprüft"
+  },
+  "angebot": "/leistungen/prozessautomatisierung",
+  "branche": "online-shops",
+  "abschnitte": [
+    {
+      "ueberschrift": "Warum Packfehler so teuer sind",
+      "absaetze": [
+        "Ein Shop-System weiß, was bestellt wurde. Es prüft nicht, was im Paket liegt. Zwischen Regal und Karton entscheidet ein Mensch unter Zeitdruck, oft bei Artikeln, die sich nur in Farbe, Länge oder Größe unterscheiden.",
+        "Liegt das Falsche im Paket, folgt eine Kette: Die Kundin meldet sich, der Service sucht die Bestellung heraus, Ersatz geht raus, die falsche Ware kommt zurück oder auch nicht. Und wenn jemand sagt, es habe etwas gefehlt, steht Aussage gegen Aussage."
+      ]
+    },
+    {
+      "ueberschrift": "So arbeitet ein Packplatz mit Scanner",
+      "absaetze": [
+        "Der Packplatz dreht die Reihenfolge um: erst prüfen, dann frankieren."
+      ],
+      "punkte": [
+        "Der Code auf dem Lieferschein öffnet die Bestellung am Bildschirm",
+        "Jeder Artikel wird gescannt, mit dem Handscanner oder der Kamera eines Handys",
+        "Grün und ein Ton beim richtigen Artikel, Rot und ein Warnton bei falschem Artikel, falscher Variante oder zu großer Menge",
+        "Ein Foto von Ware und Rechnung wird zur Bestellung gelegt",
+        "Den Versandschein gibt es erst, wenn alles gescannt ist",
+        "Der Shop erhält die Sendungsnummer und meldet der Kundin den Versand"
+      ]
+    },
+    {
+      "ueberschrift": "Was es am Packtisch braucht",
+      "absaetze": [
+        "Die Ausstattung ist überschaubar: ein Bildschirm, ein Handscanner oder ein Handy, ein Etikettendrucker. Die Software läuft im Browser, auf den Rechnern muss nichts eingerichtet werden.",
+        "Voraussetzung ist, dass Ihre Artikel einen Strichcode tragen. Fehlen Codes, lassen sie sich als eigene Etiketten erzeugen und drucken. Das klären wir vor dem Start, denn daran hängt der ganze Ablauf."
+      ]
+    },
+    {
+      "ueberschrift": "Fertige App oder eigene Packplatz-Software?",
+      "absaetze": [
+        "Für Shopify gibt es fertige Apps zum Scannen am Packtisch. Wenn eine davon zu Ihrem Ablauf passt, ist sie der schnellere Weg, und wir sagen Ihnen das.",
+        "Eine eigene Software lohnt sich, wenn Ihr Versand Besonderheiten hat: Bestellungen mit Vorkasse, die erst nach Zahlungseingang gepackt werden, ein Beweisfoto zu jedem Paket, Sammeldruck der Lieferscheine, eigene Auswertungen oder Rollen für Aushilfen. Dann richtet sich das Programm nach Ihrem Packtisch und nicht umgekehrt."
+      ]
+    },
+    {
+      "ueberschrift": "Was die Auswertung zeigt",
+      "absaetze": [
+        "Weil jeder Scan mitgeschrieben wird, entstehen die Zahlen von selbst: Pakete pro Tag und pro Person, die Zeit je Paket und die Fehler, die der Scanner abgefangen hat.",
+        "Damit sehen Sie, bei welchen Artikeln es häufig hakt, etwa weil zwei Varianten im Regal nebeneinanderliegen. Und Sie können zeigen, was in einem Paket war, wenn es später eine Rückfrage gibt."
+      ]
+    },
+    {
+      "ueberschrift": "Einführung im laufenden Betrieb",
+      "absaetze": [
+        "Der Versand kann nicht stillstehen. Deshalb beginnt die Einführung an einem einzelnen Packtisch, neben dem bisherigen Ablauf. Erst wenn dort alles sauber läuft, wird umgestellt.",
+        "Die Bedienung ist auf wenige Handgriffe begrenzt, damit auch neue Mitarbeiter schnell damit arbeiten können. Für den Fall, dass ein Scanner ausfällt, legen wir einen Weg von Hand fest, der im Protokoll sichtbar bleibt."
+      ]
+    }
+  ],
+  "beispiel": {
+    "titel": "Ein Paket, vier Kontrollen bis zum Versand",
+    "text": "So kann der Weg eines Pakets über den Packtisch aussehen, vom Lieferschein bis zur Sendungsnummer.",
+    "schritte": [
+      {
+        "system": "Lieferschein",
+        "text": "Der Code auf dem Lieferschein wird gescannt. Die Bestellung erscheint am Bildschirm."
+      },
+      {
+        "system": "Scan",
+        "text": "Jeder Artikel geht über den Scanner. Bei der falschen Variante bleibt der Ablauf stehen."
+      },
+      {
+        "system": "Foto",
+        "text": "Ein Bild von Ware und Rechnung wird aufgenommen und bei der Bestellung gespeichert."
+      },
+      {
+        "system": "Versandschein",
+        "text": "Erst jetzt wird der Versandschein gedruckt. Der Shop gibt die Sendungsnummer weiter."
+      }
+    ]
+  },
+  "referenzen": [
+    {
+      "id": "packplatz",
+      "text": "Gebaut für den Versand des Online-Shops Hairvenly, als Teil des internen Dashboards mit Rollen. Fertige Apps passten nicht zu den Abläufen dort. In der Live-Demo klicken Sie den Ablauf selbst durch, mit den Daten einer erfundenen Beispielfirma."
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Funktioniert das nur mit Shopify?",
+      "antwort": "Gebaut haben wir den Packplatz für einen Shopify-Shop. Mit anderen Shop-Systemen geht es, wenn sie Bestellungen über eine Schnittstelle bereitstellen und Rückmeldungen annehmen. Das prüfen wir vorab."
+    },
+    {
+      "frage": "Unsere Artikel haben keine Strichcodes. Was nun?",
+      "antwort": "Dann beginnt das Projekt dort. Codes lassen sich aus den Artikelnummern erzeugen und als Etiketten drucken. Ohne eindeutigen Code je Variante kann kein Scanner den Unterschied erkennen."
+    },
+    {
+      "frage": "Brauchen wir besondere Scanner?",
+      "antwort": "Nein. Handelsübliche Handscanner reichen aus, und für den Anfang genügt die Kamera eines Handys. Welche Geräte zu Ihrem Packtisch passen, besprechen wir vor dem Kauf."
+    },
+    {
+      "frage": "Kostet das Scannen nicht mehr Zeit, als es spart?",
+      "antwort": "Der einzelne Scan dauert einen Augenblick. Ob sich das rechnet, hängt davon ab, wie oft bei Ihnen heute etwas Falsches rausgeht und was ein solcher Fall kostet. Das rechnen wir im Gespräch mit Ihren Zahlen durch."
+    },
+    {
+      "frage": "Kann ich den Packplatz vorher ausprobieren?",
+      "antwort": "Ja. Auf dieser Website gibt es eine Live-Demo mit Beispieldaten, in der Sie den Ablauf selbst durchklicken können. Den Verweis finden Sie weiter oben bei der Referenz."
+    }
+  ],
+  "abschluss": {
+    "titel": "Wie oft geht bei Ihnen das Falsche raus?",
+    "text": "Erzählen Sie uns, wie Ihr Versand heute läuft und wo die Fehler entstehen. Wir sagen Ihnen, ob eine fertige App reicht oder ob sich ein eigener Packplatz für Ihren Shop lohnt."
+  },
+  "verwandt": ["shopify-automatisierung", "ki-chatbot-fuer-online-shops", "welche-prozesse-automatisieren"],
+  "veroeffentlicht": "2026-12-26",
+  "quelle": "redaktion"
+}

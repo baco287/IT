@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Faktenblatt für den SEO-Agenten. Zusammen mit lib/company.ts, lib/offers.ts und lib/faqs.ts ist das alles, was Claude über QonteX behaupten darf. Neue Referenz auf der Website? Dann auch hier eintragen. Was hier nicht steht, darf der Agent nicht behaupten.",
+  "_hinweis": "Faktenblatt für den SEO-Agenten. Zusammen mit lib/company.ts, lib/offers.ts und lib/faqs.ts ist das alles, was Claude über QonteX behaupten darf. Neue Referenz auf der Website? Dann auch hier eintragen, mit derselben id wie in lib/referenzen.ts (Landingpages verweisen über die id auf eine Referenz). Was hier nicht steht, darf der Agent nicht behaupten. Das Feld leistungen nennt die Seiten der Website, auf denen die Referenz oder ihre Live-Demo schon gezeigt wird; der Agent bewertet damit, ob es zu einem Thema einen Beleg gibt.",
   "ueber": [
     "QonteX ist eine IT-Agentur für KI-Agenten, Automatisierung, Websites und individuelle Software.",
     "In QonteX steckt die praktische Erfahrung von drei Unternehmern und über 100 Projekten (Angabe von Sezer Karakus, so auch im Markenfilm). Nur genau so verwenden, nicht ausschmücken.",
@@ -13,44 +13,81 @@
   ],
   "referenzen": [
     {
+      "id": "reifencenter",
       "name": "Reifencenter Bremen",
       "was": "Website und automatisiertes Kalendersystem für einen Reifenservice in Bremen",
-      "text": "Leistungen, Preisliste mit Preisrechner, beide Standorte mit Zeiten. Kunden buchen ihre Termine selbst."
+      "text": "Leistungen, Preisliste mit Preisrechner, beide Standorte mit Zeiten. Kunden buchen ihre Termine selbst.",
+      "leistungen": [
+        "/leistungen/webentwicklung",
+        "/loesungen/termin-buchungssysteme"
+      ]
     },
     {
+      "id": "hairvenly",
       "name": "Hairvenly",
       "was": "Website mit Online-Shop für Echthaar-Extensions aus Bremen",
-      "text": "Shop mit Farbauswahl aus echten Fotos, Methoden-Finder, Aktionen mit Countdown und Beratung per WhatsApp."
+      "text": "Shop mit Farbauswahl aus echten Fotos, Methoden-Finder, Aktionen mit Countdown und Beratung per WhatsApp.",
+      "leistungen": [
+        "/leistungen/webentwicklung"
+      ]
     },
     {
+      "id": "greenfix",
       "name": "Greenfix Service",
       "was": "Website für iPhone-, MacBook- und iPad-Reparatur in Bremen",
-      "text": "Reparatur auswählen, Gerät einschicken oder vorbeikommen, dazu der Verkauf von Geräten."
+      "text": "Reparatur auswählen, Gerät einschicken oder vorbeikommen, dazu der Verkauf von Geräten.",
+      "leistungen": [
+        "/leistungen/webentwicklung"
+      ]
     },
     {
+      "id": "kfz-zulassungsprofis",
       "name": "KFZ-Zulassungsprofis",
       "was": "Website und Automatisierung für einen Online-Zulassungsdienst",
-      "text": "Leistung auswählen, Festpreis sehen und den Auftrag direkt online starten."
+      "text": "Leistung auswählen, Festpreis sehen und den Auftrag direkt online starten.",
+      "leistungen": [
+        "/leistungen/webentwicklung",
+        "/leistungen/prozessautomatisierung"
+      ]
     },
     {
+      "id": "ki-chatbot",
       "name": "KI-Chatbot für Instagram und WhatsApp (für Hairvenly)",
       "was": "Software, auf der Website mit Beispieldaten gezeigt",
-      "text": "Beantwortet Kundenfragen, empfiehlt Produkte, findet Bestellungen und bucht Termine. Heikle Fälle landen mit fertigem Entwurf beim Team."
+      "text": "Beantwortet Kundenfragen, empfiehlt Produkte, findet Bestellungen und bucht Termine. Heikle Fälle landen mit fertigem Entwurf beim Team.",
+      "leistungen": [
+        "/loesungen/ki-chatbots",
+        "/loesungen/ki-agenten",
+        "/loesungen/whatsapp-automatisierung"
+      ]
     },
     {
+      "id": "ki-farbberatung",
       "name": "KI-Farbberatung per Foto (für Hairvenly)",
       "was": "Software, auf der Website mit Beispieldaten gezeigt",
-      "text": "Kundinnen laden ein Foto hoch, die KI empfiehlt die passenden Extensions und lernt aus den Korrekturen von Friseurinnen."
+      "text": "Kundinnen laden ein Foto hoch, die KI empfiehlt die passenden Extensions und lernt aus den Korrekturen von Friseurinnen.",
+      "leistungen": [
+        "/leistungen/ki-entwicklung"
+      ]
     },
     {
+      "id": "packplatz",
       "name": "Packplatz mit Scanner (für Hairvenly)",
       "was": "Software, auf der Website mit Beispieldaten gezeigt",
-      "text": "Jeder Artikel wird vor dem Versand gegen die Bestellung gescannt, jedes Paket bekommt ein Beweisfoto."
+      "text": "Jeder Artikel wird vor dem Versand gegen die Bestellung gescannt, jedes Paket bekommt ein Beweisfoto.",
+      "leistungen": [
+        "/leistungen/prozessautomatisierung"
+      ]
     },
     {
+      "id": "finanz-cockpit",
       "name": "Finanz-Cockpit mit Liquiditätsvorschau (für Hairvenly)",
       "was": "Software, auf der Website mit Beispieldaten gezeigt",
-      "text": "Kontostand der nächsten Monate mit allen Zahlungen und Steuerterminen."
+      "text": "Kontostand der nächsten Monate mit allen Zahlungen und Steuerterminen.",
+      "leistungen": [
+        "/leistungen/softwareentwicklung",
+        "/loesungen/business-tools"
+      ]
     }
   ],
   "nicht_behaupten": [

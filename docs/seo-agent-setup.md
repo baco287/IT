@@ -20,6 +20,16 @@ Idee → Recherche → Briefing → In Bearbeitung → Qualitätsprüfung → Be
 
 Eine Freigabe gilt für genau eine Textfassung. Wird der Text danach geändert, ist sie hinfällig. Die Regeln aus `lib/seiten-regeln.ts` gelten im Agenten und noch einmal im Build der Website.
 
+## Wie Suchbegriffe bewertet werden
+
+Sieben Teile, Gewichte in `seo-intelligence/einstellungen.json` (zusammen 100): Kaufabsicht 25, Passt zu QonteX 20, Nachfrage 20, Lücke auf der Website 12, **Referenz vorhanden 10**, Wettbewerb 8, Aufwand 5. Fehlt ein Messwert, steht „unbekannt“ und der Teil zählt nicht mit.
+
+„Referenz vorhanden“ gibt es seit 26.12.2026: Ein Thema zählt mehr, wenn es zu seiner Leistung ein veröffentlichtes Projekt gibt. Die Zuordnung steht in `inhalte/fakten.json` im Feld `leistungen` jeder Referenz. Eine Referenz ergibt 70 von 100, zwei oder mehr die volle Punktzahl, keine ergibt 0. Kommt eine Referenz auf die Website, wird sie dort eingetragen, sonst rechnet der Agent weiter ohne sie.
+
+## Landingpages mit Beispiel und Referenz
+
+Seit der Anweisung `2026-12-26.1` (`seo-intelligence/prompts/qontex.mjs`) schreibt der Agent bei Landingpages auch einen Beispielablauf in vier Schritten, ein bis drei Referenzen und einen eigenen Schluss. Übernommen wird nur, was vollständig und belegt ist: Ein Ablauf mit weniger als vier Schritten fällt ganz weg, eine Referenz ohne `id` aus dem Faktenblatt ebenfalls. Ratgeber bekommen diese Teile nie. Aufbau und Grenzen: [LANDINGPAGES.md](LANDINGPAGES.md).
+
 ## Befehle
 
 ```bash
@@ -111,3 +121,5 @@ Die Datenbank wird jede Nacht gesichert, je Wochentag eine Datei.
 - Kritische Fehler stehen im Dashboard und im Protokoll. Eine E-Mail schickt nur die GitHub-Prüfung.
 - Ohne bezahlte Datenquelle gibt es kein Suchvolumen. Der Agent schreibt dann „unbekannt“ und schätzt nicht.
 - Die Indexing API von Google wird nicht benutzt. Sie ist für Stellenanzeigen und Live-Übertragungen gedacht.
+- Der Wächter vergleicht Suchbegriffe nur nach ihren Wörtern. Ein Ratgeber wie „Was ist ein KI-Agent“ gilt ihm deshalb als dieselbe Suche wie die Leistungsseite „KI-Agenten“, obwohl der eine erklärt und die andere anbietet. Betroffen sind vier ältere Seiten (Liste in [LANDINGPAGES.md](LANDINGPAGES.md) unter „Offen“). Eine Überarbeitung dieser Seiten durch den Agenten bleibt an der Prüfung hängen und braucht eine Entscheidung von Hand.
+- Der Server holt den Stand von `main` beim täglichen Neustart um 04:30 Uhr. Änderungen an `seo-intelligence/`, `inhalte/themen.json`, `inhalte/fakten.json` und `inhalte/feste-seiten.json` wirken dort also spätestens am nächsten Morgen.

@@ -13,6 +13,7 @@
     "stand": "bestätigt"
   },
   "angebot": "/loesungen/whatsapp-automatisierung",
+  "produkt": "business-ai",
   "abschnitte": [
     {
       "ueberschrift": "Wenn die Anfrage kommt, ist niemand am Handy",
@@ -76,10 +77,7 @@
     }
   ],
   "branche": "handwerk",
-  "verwandt": [
-    "whatsapp-business-regeln",
-    "was-ist-ein-ki-agent"
-  ],
+  "verwandt": ["website-fuer-handwerker", "whatsapp-business-regeln", "was-ist-ein-ki-agent"],
   "veroeffentlicht": "2026-12-09",
   "quelle": "redaktion"
 }

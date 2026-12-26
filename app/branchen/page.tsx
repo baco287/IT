@@ -8,6 +8,7 @@ import { SplitSection, btnSolidLg, container, rowLink, textLink } from "@/compon
 import { CTA_LABEL } from "@/lib/company";
 import { BRANCHEN } from "@/lib/branchen";
 import { pageMeta } from "@/lib/seo";
+import { BA_NAME, BA_PFAD } from "@/lib/business-ai";
 
 /* Übersicht der Branchen. Nur Branchen mit eigener, konkreter Seite (lib/branchen.ts). */
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = pageMeta({
 /* Aufgaben, die in vielen Branchen gleich sind, mit der passenden Seite */
 const ANDERE = [
   { wer: "Praxen und Therapie", was: "Anrufe annehmen und Termine vergeben", href: "/loesungen/telefon-ki" },
-  { wer: "Friseure und Kosmetik", was: "Online buchen, erinnern, umbuchen", href: "/loesungen/termin-buchungssysteme" },
+  { wer: "Friseure und Kosmetik", was: "Termine per WhatsApp buchen, erinnern, umbuchen", href: "/terminbuchung-whatsapp-friseur" },
   { wer: "Gastronomie", was: "Reservierungen und Fragen per WhatsApp", href: "/loesungen/whatsapp-automatisierung" },
   { wer: "Agenturen und Beratung", was: "Anfragen im CRM erfassen und nachfassen", href: "/loesungen/crm-automatisierung" },
   { wer: "Immobilien und Verwaltung", was: "Anliegen von Mietern sortieren und zuordnen", href: "/loesungen/ki-agenten" },
@@ -98,6 +99,14 @@ export default function BranchenPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 max-w-[40rem] text-[16.5px] leading-relaxed text-muted">
+            Für Betriebe mit Terminen und vielen Anfragen gibt es Website, Kalender, WhatsApp-Agent und Telefonassistent auch als ein
+            System:{" "}
+            <Link href={BA_PFAD} className={textLink}>
+              {BA_NAME}
+            </Link>
+            .
+          </p>
         </SplitSection>
 
         <Cta title="Sprechen wir über Ihren Betrieb." />

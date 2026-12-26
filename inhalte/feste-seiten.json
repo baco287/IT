@@ -10,8 +10,8 @@
     { "pfad": "/shopify-agentur/", "titel": "Shopify Agentur für Entwicklung & Automatisierung", "begriffe": ["Shopify Agentur", "Shopify Experten", "Shopify Dienstleister"] },
     { "pfad": "/branchen/", "titel": "Branchen", "begriffe": ["KI nach Branchen"] },
     { "pfad": "/branchen/handwerk/", "titel": "Digitalisierung und KI im Handwerk", "begriffe": ["Digitalisierung Handwerk", "KI im Handwerk", "Software für Handwerksbetriebe"] },
-    { "pfad": "/branchen/kfz-werkstaetten/", "titel": "Software und KI für Werkstatt und Reifenservice", "begriffe": ["Online Terminbuchung Werkstatt", "Software Kfz-Werkstatt", "Software Reifenservice"] },
-    { "pfad": "/branchen/online-shops/", "titel": "Automatisierung und KI für Online-Shops", "begriffe": ["KI Chatbot Online-Shop", "E-Commerce Automatisierung", "Online-Shop automatisieren"] },
+    { "pfad": "/branchen/kfz-werkstaetten/", "titel": "Software und KI für Werkstatt und Reifenservice", "begriffe": ["Software Kfz-Werkstatt", "Software Reifenservice", "Digitalisierung Kfz-Werkstatt"] },
+    { "pfad": "/branchen/online-shops/", "titel": "Automatisierung und KI für Online-Shops", "begriffe": ["E-Commerce Automatisierung", "Online-Shop automatisieren", "Software für Online-Shops"] },
     { "pfad": "/tools/automatisierungsrechner/", "titel": "Automatisierungsrechner", "begriffe": ["Automatisierungsrechner", "ROI Automatisierung berechnen"] },
     { "pfad": "/tools/digitalisierungscheck/", "titel": "Digitalisierungscheck", "begriffe": ["Digitalisierungscheck", "Digitalisierungsgrad ermitteln"] }
   ]

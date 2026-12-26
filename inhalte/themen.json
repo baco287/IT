@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Startvorrat an Themen für den SEO-Agenten. Er liest die Liste beim Wochenlauf ein, bewertet jedes Thema mit Punkten und legt nur einen Teil davon als Idee an. Nichts davon geht ohne Freigabe online. absicht: kauf, vergleich oder information. Reihenfolge und Begründung stehen im Themenplan (docs/content-roadmap.md, nur auf dem Mac).",
+  "_hinweis": "Startvorrat an Themen für den SEO-Agenten. Er liest die Liste beim Wochenlauf ein, bewertet jedes Thema mit Punkten und legt nur einen Teil davon als Idee an. Nichts davon geht ohne Freigabe online. absicht: kauf, vergleich oder information. Reihenfolge und Begründung stehen im Themenplan (docs/content-roadmap.md, nur auf dem Mac). Themen, zu denen es schon eine Seite gibt, stehen nicht mehr hier. Shopify-Themen stehen bewusst nicht hier, sie entstehen von Hand (docs/SHOPIFY-SEITE.md).",
   "themen": [
     {
       "slug": "seo-automatisieren-was-geht",
@@ -29,33 +29,6 @@
       "hinweis": "Typische Ursachen der Reihe nach prüfen: kommt niemand auf die Seite, versteht niemand das Angebot, oder klappt die Anfrage am Handy nicht? Mit kleiner Selbstprüfung."
     },
     {
-      "slug": "was-kostet-prozessautomatisierung",
-      "art": "ratgeber",
-      "suchbegriff": "Prozessautomatisierung Kosten",
-      "angebot": "/leistungen/prozessautomatisierung",
-      "kategorie": "automatisierung",
-      "absicht": "vergleich",
-      "hinweis": "Wovon der Aufwand abhängt, laufende Kosten, wie man den Nutzen ehrlich rechnet. Auf den Automatisierungsrechner kann der Text Bezug nehmen. Keine Beträge."
-    },
-    {
-      "slug": "was-kostet-eine-unternehmenswebsite",
-      "art": "ratgeber",
-      "suchbegriff": "Unternehmenswebsite Kosten",
-      "angebot": "/leistungen/webentwicklung",
-      "kategorie": "webentwicklung",
-      "absicht": "vergleich",
-      "hinweis": "Was den Aufwand einer Website bestimmt: Seitenzahl, Texte, Bilder, Sonderfunktionen, Pflege. Angebote vergleichbar machen. Keine Beträge, keine Spannen."
-    },
-    {
-      "slug": "crm-fuer-kleine-unternehmen",
-      "art": "ratgeber",
-      "suchbegriff": "CRM für kleine Unternehmen",
-      "angebot": "/loesungen/crm-automatisierung",
-      "kategorie": "marketing",
-      "absicht": "vergleich",
-      "hinweis": "Ab wann sich eine Kundenverwaltung lohnt, was sie im Alltag ändert und woran Einführungen scheitern. Keine Produktempfehlungen, keine Preise."
-    },
-    {
       "slug": "ki-in-bestehende-software-integrieren",
       "art": "ratgeber",
       "suchbegriff": "KI in bestehende Software integrieren",
@@ -72,22 +45,6 @@
       "kategorie": "digitalisierung",
       "absicht": "information",
       "hinweis": "Reihenfolge statt Großprojekt: sichern, Eingang ordnen, doppelte Eingaben abschaffen, dann ausbauen. Auf den Digitalisierungscheck Bezug nehmen."
-    },
-    {
-      "slug": "excel-durch-eigene-software-ersetzen",
-      "art": "landingpage",
-      "suchbegriff": "Excel durch Software ersetzen",
-      "angebot": "/loesungen/business-tools",
-      "absicht": "kauf",
-      "hinweis": "Woran man merkt, dass eine Excel-Liste an ihre Grenze kommt (mehrere Bearbeiter, Versionen, Fehler beim Abtippen) und wie daraus eine eigene Anwendung wird."
-    },
-    {
-      "slug": "website-fuer-handwerker",
-      "art": "landingpage",
-      "suchbegriff": "Website für Handwerker erstellen lassen",
-      "angebot": "/leistungen/webentwicklung",
-      "absicht": "kauf",
-      "hinweis": "Was eine Website für einen Handwerksbetrieb leisten muss: Leistungen klar, Einsatzgebiet, Anfrage in wenigen Schritten mit Foto, am Handy gut bedienbar, schnell. Keine Aussagen zu Platzierungen. Nicht wiederholen, was auf der Branchenseite Handwerk steht."
     },
     {
       "slug": "kundenportal-entwickeln-lassen",
@@ -123,15 +80,6 @@
       "kategorie": "webentwicklung",
       "absicht": "vergleich",
       "hinweis": "Sachlicher Vergleich nach Pflege, Sicherheit, Freiheit im Aufbau und Abhängigkeit. Beide Seiten fair, keine Aussagen zu Preisen fremder Produkte."
-    },
-    {
-      "slug": "kosten-individuelle-software",
-      "art": "ratgeber",
-      "suchbegriff": "Individuelle Software Kosten",
-      "angebot": "/leistungen/softwareentwicklung",
-      "kategorie": "softwareentwicklung",
-      "absicht": "vergleich",
-      "hinweis": "Was den Aufwand bestimmt: Rechte, Schnittstellen, Datenübernahme, Betrieb. Warum eine kleine erste Fassung das Risiko senkt. Keine Beträge."
     },
     {
       "slug": "software-ueber-schnittstellen-verbinden",
@@ -170,14 +118,6 @@
       "hinweis": "Vom Besucher zur Anfrage: klares Angebot, Beleg, einfacher Weg, schnelle Antwort, Nachfassen. Mit Checkliste."
     },
     {
-      "slug": "whatsapp-terminbuchung-fuer-friseure",
-      "art": "landingpage",
-      "suchbegriff": "Terminbuchung WhatsApp Friseur",
-      "angebot": "/loesungen/termin-buchungssysteme",
-      "absicht": "kauf",
-      "hinweis": "Salons: buchen, verschieben und absagen per WhatsApp, während im Salon gearbeitet wird. Erinnerungen vor dem Termin. Keine erfundenen Zahlen zu Ausfällen."
-    },
-    {
       "slug": "webagentur-auswaehlen",
       "art": "ratgeber",
       "suchbegriff": "Webagentur auswählen",
@@ -212,6 +152,15 @@
       "kategorie": "digitalisierung",
       "absicht": "information",
       "hinweis": "Welche Rollen ein kleiner Betrieb trotzdem braucht: jemand entscheidet, jemand kennt den Ablauf, jemand ist erreichbar, wenn es klemmt."
+    },
+    {
+      "slug": "packfehler-im-versand-vermeiden",
+      "art": "ratgeber",
+      "suchbegriff": "Packfehler vermeiden",
+      "angebot": "/leistungen/prozessautomatisierung",
+      "kategorie": "automatisierung",
+      "absicht": "information",
+      "hinweis": "Woher Packfehler im Versand kommen (ähnliche Varianten, Zeitdruck, Packzettel auf Papier) und was zuerst hilft: klare Lagerplätze, eindeutige Etiketten, eine zweite Kontrolle. Erst danach die Kontrolle mit Scanner. Erklärt das Wie; das Angebot steht auf der Landingpage Packplatz-Software, deshalb dort nichts wiederholen und im Feld verwandt auf packplatz-software verweisen. Keine Fehlerquoten, keine Zahlen zu Einsparungen."
     }
   ]
 }

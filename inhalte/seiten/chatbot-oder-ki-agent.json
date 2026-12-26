@@ -92,9 +92,7 @@
       "antwort": "Dort, wo Ihre Kunden sich heute schon melden. Die Regeln und Antworten bleiben gleich, nur der Kanal ändert sich."
     }
   ],
-  "verwandt": [
-    "was-ist-ein-ki-agent"
-  ],
+  "verwandt": ["ki-chatbot-fuer-online-shops", "was-ist-ein-ki-agent"],
   "veroeffentlicht": "2026-12-18",
   "quelle": "redaktion"
 }

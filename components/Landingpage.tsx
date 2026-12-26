@@ -5,15 +5,24 @@ import Footer from "./Footer";
 import PageHeader, { type Crumb } from "./PageHeader";
 import Faq from "./Faq";
 import Cta from "./Cta";
-import { btnGhostLightLg, btnSolidLg, container, rowLink, textLink, textLinkDark } from "./ui";
+import BrowserFrame from "./BrowserFrame";
+import FlowDiagram from "./viz/FlowDiagram";
+import { btnGhostLightLg, btnSolid, btnSolidLg, container, rowLink, textLink, textLinkDark } from "./ui";
 import { AREA_SERVED, COMPANY, CTA_LABEL } from "@/lib/company";
 import { OG_IMAGE } from "@/lib/seo";
 import { firstSentence, offerByPath, offerHref, type Offer } from "@/lib/offers";
 import { KATEGORIEN, alleSeiten, hatBereichsseite, seitenPfad, type Kategorie, type Seite } from "@/lib/seiten";
+import { DAECHER } from "@/lib/seiten-regeln";
+import { beleg, type Beleg } from "@/lib/referenzen";
+import { brancheBySlug } from "@/lib/branchen";
+import { BA_ANKER, BA_KURZ, BA_NAME, BA_PFAD } from "@/lib/business-ai";
 
 /* Vorlage für alle Seiten des SEO-Piloten (inhalte/seiten/*.json): Ratgeber unter
    /ratgeber/<slug>/ und Landingpages unter /<slug>/. Der Text kommt aus der Datei,
-   Kontakt, Leistungen und Aufbau aus der Website. Anleitung: docs/SEO-PILOT.md */
+   Kontakt, Leistungen und Aufbau aus der Website. Landingpages können zusätzlich einen
+   Beispielablauf, echte Referenzen mit Bild, einen Verweis auf Business AI und einen eigenen
+   Schluss tragen (Felder „beispiel“, „referenzen“, „produkt“, „abschluss“).
+   Anleitung: docs/SEO-PILOT.md, Themenaufbau: docs/LANDINGPAGES.md */
 
 const datum = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
@@ -50,6 +59,7 @@ function pfadnavigation(s: Seite, angebot?: Offer): Crumb[] {
         : []),
       { label: s.kurz },
     ];
+  if (s.dach) return [{ href: s.dach, label: DAECHER[s.dach] }, { label: s.kurz }];
   if (!angebot) return [{ href: "/loesungen", label: "Lösungen" }, { label: s.kurz }];
   return [BEREICH[angebot.kind], { href: offerHref(angebot), label: angebot.name }, { label: s.kurz }];
 }
@@ -129,11 +139,17 @@ function strukturierteDaten(s: Seite, krumen: Crumb[]) {
 /* Werkzeug zum Ausprobieren, passend zum Bereich */
 const RECHNER = { href: "/tools/automatisierungsrechner", name: "Automatisierungsrechner", text: "Stunden, Personalkosten und laufende Kosten eintragen und sehen, ob sich der Aufwand trägt." };
 const CHECK = { href: "/tools/digitalisierungscheck", name: "Digitalisierungscheck", text: "Zwölf Fragen zum Betrieb, danach wissen Sie, welche Baustelle zuerst dran ist." };
+const WERKZEUG_NACH_NAME = { automatisierungsrechner: RECHNER, digitalisierungscheck: CHECK };
 const WERKZEUG: Partial<Record<Kategorie, typeof RECHNER>> = {
   "kuenstliche-intelligenz": RECHNER,
   automatisierung: RECHNER,
   digitalisierung: CHECK,
   softwareentwicklung: CHECK,
+};
+
+/* Ein Satz zur Dachseite für die Liste „Passt dazu“ */
+const DACH_TEXT: Record<keyof typeof DAECHER, string> = {
+  "/shopify-agentur": "Die Übersicht: Shop erstellen, weiterentwickeln, automatisieren und betreuen, mit Konfigurator für Ihre Anfrage.",
 };
 
 /* Was unten unter „Passt dazu“ steht: erst die von Hand gewählten Seiten, dann Beiträge aus
@@ -163,10 +179,22 @@ function AngebotHinweis({ angebot, className = "" }: { angebot: Offer; className
 export function Landingpage({ s }: { s: Seite }) {
   const angebot = s.angebot ? offerByPath(ohneSchraegstrich(s.angebot)) : undefined;
   const krumen = pfadnavigation(s, angebot);
-  const werkzeug = s.kategorie && WERKZEUG[s.kategorie];
+  /* Werkzeuge: von Hand gewählt (Feld „werkzeuge“), sonst das zum Bereich des Ratgebers */
+  const werkzeuge = s.werkzeuge?.length
+    ? s.werkzeuge.map((w) => WERKZEUG_NACH_NAME[w])
+    : s.kategorie && WERKZEUG[s.kategorie]
+      ? [WERKZEUG[s.kategorie]!]
+      : [];
+  const branche = s.branche ? brancheBySlug(s.branche) : undefined;
+  const belege = (s.referenzen ?? [])
+    .map((r) => ({ text: r.text, b: beleg(r.id) }))
+    .filter((x): x is { text: string; b: Beleg } => Boolean(x.b));
+  /* Unten stehen zuerst die Seiten, zu denen diese gehört (Dach, Branche), dann Verwandtes */
   const weiter = [
+    ...(s.dach ? [{ href: s.dach, name: DAECHER[s.dach], text: DACH_TEXT[s.dach] }] : []),
+    ...(branche ? [{ href: `/branchen/${branche.slug}`, name: `Branche: ${branche.name}`, text: branche.short }] : []),
     ...passendeSeiten(s).map((v) => ({ href: ohneSchraegstrich(seitenPfad(v)), name: v.kurz, text: firstSentence(v.einleitung) })),
-    ...(werkzeug ? [werkzeug] : []),
+    ...werkzeuge,
   ];
   const erster = anker(s.abschnitte[0].ueberschrift);
   /* Verzeichnis: am Handy zugeklappt über dem Text, am Bildschirm links stehend */
@@ -175,6 +203,8 @@ export function Landingpage({ s }: { s: Seite }) {
       {[
         ...s.abschnitte.map((a) => ({ href: `#${anker(a.ueberschrift)}`, text: a.ueberschrift })),
         ...(s.checkliste ? [{ href: "#checkliste", text: s.checkliste.titel }] : []),
+        ...(s.beispiel ? [{ href: "#beispiel", text: s.beispiel.titel }] : []),
+        ...(belege.length ? [{ href: "#referenzen", text: "Dafür haben wir schon gebaut" }] : []),
         { href: "#faq", text: "Häufige Fragen" },
       ].map((eintrag) => (
         <li key={eintrag.href} className="border-b border-rule">
@@ -202,8 +232,8 @@ export function Landingpage({ s }: { s: Seite }) {
             <Link href="/kontakt" className={btnSolidLg}>
               {CTA_LABEL}
             </Link>
-            <a href={`#${erster}`} className={btnGhostLightLg}>
-              {s.art === "ratgeber" ? "Zum Beitrag" : "Weiterlesen"}
+            <a href={belege.length ? "#referenzen" : `#${erster}`} className={btnGhostLightLg}>
+              {s.art === "ratgeber" ? "Zum Beitrag" : belege.length ? (belege.length > 1 ? "Referenzen ansehen" : "Referenz ansehen") : "Weiterlesen"}
             </a>
           </div>
         </PageHeader>
@@ -316,6 +346,90 @@ export function Landingpage({ s }: { s: Seite }) {
           </div>
         </section>
 
+        {/* Beispielablauf in vier Schritten, wie auf den Branchenseiten. Der Satz darunter sagt
+            ausdrücklich, dass es ein Beispiel ist: Was ein Kunde wirklich bekommen hat, steht
+            nur im Abschnitt „Dafür haben wir schon gebaut“. */}
+        {s.beispiel && (
+          <section id="beispiel" aria-labelledby="beispiel-heading" className="on-dark scroll-mt-6 bg-night text-haze">
+            <div className={`${container} py-20 lg:py-28`}>
+              <h2 id="beispiel-heading" className="max-w-[44rem] text-[clamp(1.85rem,6vw,2.2rem)] text-white sm:text-[2.5rem] lg:text-[2.8rem]">
+                {s.beispiel.titel}
+              </h2>
+              <p className="mb-12 mt-4 max-w-[38rem] text-[1.125rem] leading-relaxed">{s.beispiel.text}</p>
+              <FlowDiagram steps={s.beispiel.schritte} />
+              <p className="mt-10 max-w-[38rem] border-t border-edge pt-5 text-[15px] leading-relaxed text-haze">
+                Der Ablauf ist ein Beispiel. Welche Schritte bei Ihnen sinnvoll sind, klären wir im ersten Gespräch.
+              </p>
+            </div>
+          </section>
+        )}
+
+        {/* Echte Referenzen mit Bild: Websites verlinken auf die Live-Seite, Software auf Projektseite und Demo */}
+        {belege.length > 0 && (
+          <section id="referenzen" aria-labelledby="referenzen-heading" className="scroll-mt-6 bg-white">
+            <div className={`${container} py-20 lg:py-28`}>
+              <h2 id="referenzen-heading" className="max-w-[44rem] text-[clamp(1.85rem,6vw,2.2rem)] sm:text-[2.5rem] lg:text-[2.8rem]">
+                Dafür haben wir schon gebaut
+              </h2>
+              <ul className="mt-10 border-t border-ink/80">
+                {belege.map(({ b, text }) => (
+                  <li
+                    key={b.id}
+                    className="grid gap-x-14 gap-y-6 border-b border-rule py-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:py-12"
+                  >
+                    <BrowserFrame src={b.image} address={b.address} href={b.url} />
+                    <div>
+                      <h3 className="text-[clamp(1.5rem,5vw,1.85rem)] leading-[1.12]">{b.name}</h3>
+                      <p className="mt-2 text-[15.5px] font-medium text-signal-ink">{b.what}</p>
+                      <p className="mt-4 max-w-[36rem] text-[17px] leading-relaxed text-text">{text}</p>
+                      <p className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-[16px]">
+                        <Link href={ohneSchraegstrich(b.seite)} className={`inline-flex min-h-11 items-center ${textLink}`}>
+                          Mehr zum Projekt
+                        </Link>
+                        {b.demo && (
+                          <Link href={ohneSchraegstrich(b.demo)} className={`inline-flex min-h-11 items-center ${textLink}`}>
+                            Live-Demo ausprobieren
+                          </Link>
+                        )}
+                        {b.url && (
+                          <a href={b.url} target="_blank" rel="noopener" className={`inline-flex min-h-11 items-center ${textLink}`}>
+                            {b.address} ansehen
+                            <span className="sr-only"> (öffnet in neuem Tab)</span>
+                          </a>
+                        )}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* Das Produkt, das die Bausteine dieser Seite zu einem System bündelt */}
+        {s.produkt === "business-ai" && (
+          <section aria-labelledby="produkt-heading" className="bg-white">
+            <div className={`${container} pb-20 lg:pb-28 ${belege.length ? "" : "pt-20 lg:pt-28"}`}>
+              <div className="grid gap-x-14 gap-y-6 rounded-[22px] bg-signal-tint px-6 py-9 sm:px-10 sm:py-11 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
+                <div>
+                  <h2 id="produkt-heading" className="text-[clamp(1.6rem,5.4vw,1.9rem)] leading-[1.12] sm:text-[2.15rem]">
+                    Als fertiges System: {BA_NAME}
+                  </h2>
+                  <p className="mt-4 max-w-[36rem] text-[17px] leading-relaxed text-text">{BA_KURZ}</p>
+                </div>
+                <p className="flex flex-col gap-x-8 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center lg:justify-end">
+                  <Link href={BA_PFAD} className={btnSolid}>
+                    Business AI ansehen
+                  </Link>
+                  <Link href={`${BA_PFAD}#${BA_ANKER.demo}`} className={`inline-flex min-h-11 items-center text-[16px] ${textLink}`}>
+                    Simulation ausprobieren
+                  </Link>
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
+
         <Faq items={s.fragen.map((f) => ({ q: f.frage, a: f.antwort }))} title="Häufige Fragen" />
 
         {/* Weiterlesen: verwandte Seiten des Piloten, als Zeilen wie auf den Leistungsseiten */}
@@ -351,7 +465,7 @@ export function Landingpage({ s }: { s: Seite }) {
           </section>
         )}
 
-        <Cta title="Sprechen wir über Ihr Vorhaben." />
+        <Cta title={s.abschluss?.titel ?? "Sprechen wir über Ihr Vorhaben."} text={s.abschluss?.text} />
       </main>
       <Footer />
       <script

@@ -1,0 +1,159 @@
+{
+  "slug": "shopify-automatisierung",
+  "art": "landingpage",
+  "suchbegriff": "Shopify Automatisierung",
+  "kurz": "Shopify-Automatisierung",
+  "titel": "Shopify-Automatisierung: Abläufe im Shop, die von selbst laufen",
+  "seitentitel": "Shopify-Automatisierung für Online-Shops",
+  "beschreibung": "Bestellungen prüfen, Versand anstoßen, Kundenfragen beantworten, Zahlen zusammenführen: Wir automatisieren die Abläufe hinter Ihrem Shopify-Shop.",
+  "einleitung": "Der Shop verkauft, aber dahinter wird kopiert, abgehakt und nachgefragt. Wir automatisieren die Abläufe rund um Bestellung, Versand, Kundenservice und Zahlen: mit Shopify Flow, Schnittstellen und eigener Software.",
+  "zettel": {
+    "hand": "Best. 4812: Vorkasse da??",
+    "zeile": "4812 bezahlt, gepackt",
+    "stand": "versendet"
+  },
+  "dach": "/shopify-agentur",
+  "angebot": "/leistungen/prozessautomatisierung",
+  "branche": "online-shops",
+  "abschnitte": [
+    {
+      "ueberschrift": "Wo im Shop-Alltag die Handarbeit hängen bleibt",
+      "absaetze": [
+        "Ein Shopify-Shop nimmt Bestellungen von selbst an. Die Arbeit beginnt danach: Zahlung zuordnen, Adresse prüfen, Lieferschein drucken, Ware packen, Versandschein erzeugen, Sendungsnummer melden, Rückfragen beantworten.",
+        "Solange es zehn Bestellungen am Tag sind, geht das nebenher. Wächst der Shop, wachsen diese Handgriffe mit. Dann fehlt die Zeit für Sortiment und Marketing, und Fehler häufen sich genau dort, wo jemand etwas abtippt oder aus dem Kopf entscheidet."
+      ]
+    },
+    {
+      "ueberschrift": "Was Shopify Flow kann und wo mehr nötig ist",
+      "absaetze": [
+        "Shopify bringt mit Shopify Flow ein eigenes Werkzeug für Abläufe mit. Ein Ablauf besteht dort aus einem Auslöser, einer Bedingung und einer Aktion. Ein Beispiel: Geht eine Bestellung über einem bestimmten Wert ein, bekommt sie eine Markierung und das Team eine Nachricht.",
+        "Für viele einfache Regeln reicht das, und dafür brauchen Sie keine Agentur. Aufwendiger wird es, sobald ein Ablauf über den Shop hinausreicht: wenn Warenwirtschaft, Buchhaltung, Versanddienst oder ein Chat mitspielen sollen, wenn eine KI Texte verstehen muss oder wenn Mitarbeiter eine eigene Oberfläche brauchen, zum Beispiel am Packtisch.",
+        "Dann kommen Schnittstellen, ein Werkzeug für Abläufe über mehrere Systeme oder eigene Software dazu. Welcher Weg passt, hängt vom Ablauf ab und nicht von der Technik, die gerade im Gespräch ist."
+      ]
+    },
+    {
+      "ueberschrift": "Abläufe, die wir für Shops automatisieren",
+      "absaetze": [
+        "Wir fangen bei dem Ablauf an, der Ihr Team am meisten Zeit kostet oder die teuersten Fehler erzeugt. Typische Kandidaten sind diese:"
+      ],
+      "punkte": [
+        "Bestellungen prüfen: auffällige Adressen, Sonderwünsche und Vorkasse erkennen und markieren",
+        "Versand: Lieferscheine gesammelt drucken, Artikel am Packtisch scannen, Versandschein und Sendungsnummer erst nach der Kontrolle",
+        "Kundenservice: Fragen zu Bestellstatus, Lieferzeit und Produkten im Chat beantworten und heikle Fälle an das Team übergeben",
+        "Zahlen: Umsätze aus dem Shop und Buchungen vom Konto zusammenführen, statt sie jeden Monat von Hand abzugleichen",
+        "Produktdaten: Merkmale in einer Tabelle pflegen und von dort in den Shop übertragen",
+        "Anbindungen: Bestellungen an Warenwirtschaft oder Buchhaltung weitergeben, wenn diese Programme eine Schnittstelle haben"
+      ]
+    },
+    {
+      "ueberschrift": "Welche Technik wir dafür einsetzen",
+      "absaetze": [
+        "Wir nehmen das einfachste Mittel, das den Ablauf zuverlässig trägt. Reicht eine Regel in Shopify Flow, richten wir sie dort ein. Müssen mehrere Systeme zusammenarbeiten, verbinden wir sie über die Schnittstellen von Shopify und ein Werkzeug für Abläufe wie n8n.",
+        "Braucht Ihr Team eine eigene Oberfläche, etwa einen Packplatz, ein Postfach für Kundenanfragen oder eine Auswertung, entwickeln wir dafür eine Anwendung, die mit dem Shop verbunden ist. KI setzen wir dort ein, wo Sprache oder Bilder verstanden werden müssen, und sonst nicht.",
+        "Jeder Ablauf schreibt mit, was er getan hat, und lässt sich von einem Menschen anhalten. Wer was sehen und auslösen darf, regeln Rollen."
+      ]
+    },
+    {
+      "ueberschrift": "Wann sich das lohnt und wann nicht",
+      "absaetze": [
+        "Eine Automatisierung lohnt sich, wenn ein Ablauf oft vorkommt, immer ähnlich abläuft und Fehler darin Geld oder Kunden kosten. Der Versand ist dafür das klassische Beispiel.",
+        "Sie lohnt sich nicht für seltene Sonderfälle, für Abläufe, die sich gerade noch ändern, oder wenn eine fertige App aus dem Shopify App Store dieselbe Aufgabe schon gut erledigt. Dann sagen wir das, und Sie sparen sich das Projekt."
+      ]
+    },
+    {
+      "ueberschrift": "So läuft ein Projekt ab",
+      "absaetze": [
+        "Am Anfang steht ein unverbindliches Erstgespräch, in dem Sie uns den Ablauf zeigen, wie er heute ist. Danach folgt eine kurze Analyse: Welche Systeme sind beteiligt, welche Schnittstellen gibt es, wo liegen die Sonderfälle?",
+        "Sie bekommen ein Angebot mit festem Leistungsumfang. Umgesetzt wird zuerst ein einzelner Ablauf, geprüft mit Testbestellungen und danach mit echten Bestellungen unter Aufsicht. Erst wenn er stabil läuft, folgt der nächste."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Das hilft uns im ersten Gespräch über Ihren Shop",
+    "punkte": [
+      "Wie viele Bestellungen an einem normalen und an einem starken Tag eingehen",
+      "Welche Schritte zwischen Bestellung und Versand heute von Hand passieren",
+      "Welche Programme neben Shopify im Einsatz sind, zum Beispiel Warenwirtschaft, Buchhaltung oder Versanddienst",
+      "An welcher Stelle zuletzt Fehler passiert sind",
+      "Welche Apps und Regeln im Shop schon laufen"
+    ]
+  },
+  "quellen": [
+    {
+      "titel": "Shopify Flow",
+      "herausgeber": "Shopify Help Center",
+      "url": "https://help.shopify.com/de/manual/shopify-flow",
+      "abgerufen": "2026-12-26"
+    }
+  ],
+  "beispiel": {
+    "titel": "Eine Bestellung, vier Schritte ohne Abtippen",
+    "text": "So kann der Weg einer Bestellung aussehen, wenn Prüfung, Packtisch und Versand zusammenarbeiten. Was heute schon gut läuft, bleibt, wie es ist.",
+    "schritte": [
+      {
+        "system": "Shopify",
+        "text": "Die Bestellung geht ein. Eine Regel prüft Zahlung und Adresse und markiert, was auffällt."
+      },
+      {
+        "system": "Packtisch",
+        "text": "Der Lieferschein öffnet die Bestellung. Jeder Artikel wird gescannt, falsche Ware fällt sofort auf."
+      },
+      {
+        "system": "Versand",
+        "text": "Erst wenn alles stimmt, entsteht der Versandschein. Der Shop erhält die Sendungsnummer."
+      },
+      {
+        "system": "Auswertung",
+        "text": "Am Abend steht fest, wie viele Pakete rausgingen und an welcher Stelle es gehakt hat."
+      }
+    ]
+  },
+  "referenzen": [
+    {
+      "id": "packplatz",
+      "text": "Für den Versand von Hairvenly gebaut: Jeder Artikel wird gegen die Shopify-Bestellung gescannt. Den Versandschein gibt es erst, wenn alles stimmt, danach meldet das Programm die Sendung an den Shop zurück."
+    },
+    {
+      "id": "ki-chatbot",
+      "text": "Beantwortet Kundenfragen auf Instagram und WhatsApp mit den Daten aus dem Shop: Produkte, Lagerbestand und Bestellungen. Reklamationen und andere heikle Fälle gehen mit fertigem Entwurf an das Team."
+    },
+    {
+      "id": "finanz-cockpit",
+      "text": "Führt Kontoumsätze von der Bank und Umsätze aus Shopify zusammen und zeigt den Kontostand der nächsten Monate, mit Lieferantenraten, Gehältern und Steuerterminen."
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Reicht Shopify Flow für unseren Shop nicht aus?",
+      "antwort": "Für einfache Regeln im Shop oft ja, und dann empfehlen wir genau das. Eigene Abläufe oder eigene Software kommen erst ins Spiel, wenn weitere Systeme, eine KI oder eine Oberfläche für Ihr Team dazugehören."
+    },
+    {
+      "frage": "Funktioniert das mit unserer Warenwirtschaft und Buchhaltung?",
+      "antwort": "Das hängt davon ab, ob diese Programme eine Schnittstelle haben und was sie darüber erlauben. Wir prüfen das in der Analyse, bevor wir etwas zusagen."
+    },
+    {
+      "frage": "Was passiert, wenn ein Ablauf einen Fehler macht?",
+      "antwort": "Jeder Lauf wird mitgeschrieben. Kann ein Schritt nicht ausgeführt werden, bleibt die Bestellung stehen und Ihr Team bekommt eine Nachricht. So läuft nichts Falsches unbemerkt weiter."
+    },
+    {
+      "frage": "Können Sie auf unseren vorhandenen Apps aufbauen?",
+      "antwort": "Ja. Was gut läuft, bleibt. Wir sehen uns zuerst an, welche Apps und Regeln es in Ihrem Shop schon gibt, und ergänzen nur, was fehlt."
+    },
+    {
+      "frage": "Kann ich mir so einen Ablauf vorher ansehen?",
+      "antwort": "Ja. Den Packplatz, den Chatbot und das Finanz-Cockpit können Sie auf dieser Website als Live-Demo mit Beispieldaten ausprobieren. Die Verweise stehen weiter oben bei den Referenzen."
+    },
+    {
+      "frage": "Wie lange dauert ein solches Projekt?",
+      "antwort": "Das hängt vom Ablauf und von den beteiligten Programmen ab. Den Zeitrahmen nennen wir im Angebot, nachdem wir den Ablauf gesehen haben."
+    }
+  ],
+  "abschluss": {
+    "titel": "Welcher Ablauf kostet Ihr Team die meiste Zeit?",
+    "text": "Zeigen Sie uns den einen Ablauf in Ihrem Shop, der am häufigsten von Hand erledigt wird. Im ersten Gespräch sagen wir Ihnen, ob er sich automatisieren lässt und ob sich das für Sie rechnet."
+  },
+  "werkzeuge": ["automatisierungsrechner"],
+  "verwandt": ["packplatz-software", "ki-chatbot-fuer-online-shops", "shopify-shop-erstellen", "welche-prozesse-automatisieren"],
+  "veroeffentlicht": "2026-12-26",
+  "quelle": "redaktion"
+}

@@ -13,9 +13,9 @@ import { frageKi, fremderText } from "../kern/ki.mjs";
 import { ladeSchluessel } from "../kern/umgebung.mjs";
 import { SchonBelegt, ohneGeheimnisse, sperreNehmen, starteLauf } from "../kern/lauf.mjs";
 import { feste } from "../module/waechter.mjs";
-import { bewerten } from "../module/strategie.mjs";
+import { belegeJeLeistung, bewerten } from "../module/strategie.mjs";
 import { zuSeite } from "../module/schreiber.mjs";
-import { testKi, testKontext, text } from "./hilfe.mjs";
+import { BEGRIFF, testKi, testKontext, text } from "./hilfe.mjs";
 
 const ausfuehren = promisify(execFile);
 const schema = z.object({ ok: z.boolean() });
@@ -136,13 +136,60 @@ test("Suchbegriffe: gleiche Suche wird erkannt, Absicht nach Regeln", () => {
 test("Bewertung: Unbekanntes bleibt unbekannt und zählt nicht", async () => {
   const k = await testKontext();
   const kw = { begriff: "völlig neues thema beauftragen", absicht: "kauf", angebot: "/leistungen/prozessautomatisierung", ziel_art: "ratgeber" };
-  const ohne = bewerten(kw, { messwerte: [], bestand: [], gewichte: k.einstellungen.gewichte });
+  const belege = belegeJeLeistung(k.website.fakten.referenzen);
+  const ohne = bewerten(kw, { messwerte: [], bestand: [], gewichte: k.einstellungen.gewichte, belege });
   assert.equal(ohne.teile.nachfrage.wert, null);
   assert.equal(ohne.teile.wettbewerb.wert, null);
-  assert.equal(ohne.datenlage, 71);
-  const mit = bewerten(kw, { messwerte: [{ art: "suchvolumen", wert: 0, markt: "DE", quelle: "DataForSEO" }], bestand: [], gewichte: k.einstellungen.gewichte });
+  assert.equal(ohne.datenlage, 72);
+  const mit = bewerten(kw, { messwerte: [{ art: "suchvolumen", wert: 0, markt: "DE", quelle: "DataForSEO" }], bestand: [], gewichte: k.einstellungen.gewichte, belege });
   assert.equal(mit.teile.nachfrage.wert, 0, "gemessene Null ist etwas anderes als unbekannt");
   assert.ok(mit.punkte < ohne.punkte);
+  assert.equal(Object.values(k.einstellungen.gewichte).reduce((a, b) => a + b, 0), 100, "die Gewichte ergeben zusammen 100");
+});
+
+test("Bewertung: ein Thema mit veröffentlichter Referenz steht vor einem ohne", async () => {
+  const k = await testKontext();
+  const belege = belegeJeLeistung(k.website.fakten.referenzen);
+  const mitBeleg = { begriff: "abläufe im versand automatisieren lassen", absicht: "kauf", angebot: "/leistungen/prozessautomatisierung", ziel_art: "landingpage" };
+  const ohneBeleg = { ...mitBeleg, angebot: "/loesungen/telefon-ki" };
+  const a = bewerten(mitBeleg, { messwerte: [], bestand: [], gewichte: k.einstellungen.gewichte, belege });
+  const b = bewerten(ohneBeleg, { messwerte: [], bestand: [], gewichte: k.einstellungen.gewichte, belege });
+  assert.equal(a.teile.beleg.wert, 1, "zwei Referenzen zur Prozessautomatisierung");
+  assert.match(a.teile.beleg.text, /Packplatz/);
+  assert.equal(b.teile.beleg.wert, 0);
+  assert.match(b.teile.beleg.text, /keine veröffentlichte Referenz/);
+  assert.ok(a.punkte > b.punkte);
+  /* Jede Leistung im Faktenblatt gibt es auch auf der Website */
+  for (const pfad of Object.keys(belege)) assert.ok(k.website.angebote.some((x) => x.pfad === pfad), pfad);
+  /* Ohne geladene Referenzen bleibt der Teil unbekannt und zählt nicht mit */
+  const blind = bewerten(mitBeleg, { messwerte: [], bestand: [], gewichte: k.einstellungen.gewichte });
+  assert.equal(blind.teile.beleg.wert, null);
+  assert.equal(blind.datenlage, 62);
+});
+
+test("Schreiber: Landingpages bekommen Beispiel, Referenzen und Schluss, aber nur vollständig und belegt", async () => {
+  const { website: w } = await testKontext();
+  const i = { slug: "test-landingpage", art: "landingpage", angebot: "/leistungen/prozessautomatisierung" };
+  const zusatz = {
+    beispiel: { titel: "So läuft ein Angebot durch", text: "Ein Beispiel aus einem Malerbetrieb mit vier Schritten vom Aufmaß bis zum Versand.", schritte: ["Aufmaß", "Vorlage", "Prüfung", "Versand"].map((s) => ({ system: s, text: `${s}: Die Angaben liegen an einem Ort.` })) },
+    referenzen: [
+      { id: "packplatz", text: "Für Hairvenly prüft der Packplatz jeden Artikel vor dem Versand gegen die Bestellung." },
+      { id: "packplatz", text: "Doppelt genannt." },
+      { id: "erfundener-kunde", text: "Diese Referenz steht nicht im Faktenblatt und darf nicht erscheinen." },
+    ],
+    abschluss: { titel: "Zeigen Sie uns ein Angebot.", text: "Im ersten Gespräch gehen wir ein Angebot von Anfang bis Ende durch und sehen, wo die Zeit bleibt." },
+  };
+  const s = zuSeite(i, BEGRIFF, text(zusatz), w);
+  assert.equal(s.beispiel.schritte.length, 4);
+  assert.deepEqual(s.referenzen.map((r) => r.id), ["packplatz"], "unbekannte und doppelte Referenzen fallen weg");
+  assert.equal(s.abschluss.titel, "Zeigen Sie uns ein Angebot.");
+  assert.deepEqual(w.regeln.pruefeSeite(s, w.pruefkontext(w.seiten())).filter((f) => /beispiel|referenzen|abschluss/i.test(f)), []);
+  /* Ein unvollständiger Ablauf fällt ganz weg, statt die Prüfung zu reißen */
+  const halb = zuSeite(i, BEGRIFF, text({ ...zusatz, beispiel: { ...zusatz.beispiel, schritte: zusatz.beispiel.schritte.slice(0, 3) } }), w);
+  assert.equal(halb.beispiel, undefined);
+  /* Ratgeber bekommen die Zusätze nie, auch wenn Claude sie füllt */
+  const ratgeber = zuSeite({ ...i, art: "ratgeber", kategorie: "automatisierung" }, BEGRIFF, text(zusatz), w);
+  assert.equal(ratgeber.beispiel ?? ratgeber.referenzen ?? ratgeber.abschluss, undefined);
 });
 
 test("Wächter: erfundene Aussagen, fehlende Quellen, Überschneidung, gestopfter Text", async () => {

@@ -24,6 +24,22 @@ in „Passt dazu“ auf zehn Angebotsseiten und in der Sitemap.
 Reihenfolge der Seite: Kopf → Was heute liegen bleibt → Module → Leitsatz → Simulation →
 Rechner → Modelle → Fragen → Abschluss mit Demo-Anfrage.
 
+## Wo die Seite verlinkt ist
+
+Seit 26.12.2026 führt nicht nur das Menü zum Produkt:
+
+| Von | Wie | Gesteuert durch |
+|---|---|---|
+| Branchenseiten Handwerk und Kfz-Werkstätten | Kasten „Alles zusammen: QonteX Business AI“ | `paket` in `lib/branchen.ts` |
+| Übersicht `/branchen/` | Satz unter „Ihre Branche ist nicht dabei?“ | `app/branchen/page.tsx` |
+| Landingpages mit Terminen und Anfragen | Band „Als fertiges System: QonteX Business AI“ | Feld `produkt: "business-ai"` in `inhalte/seiten/<slug>.json` |
+| Beide Werkzeuge unter `/tools/` | Zeile unter „Passt dazu“ | `components/tools/ToolRahmen.tsx` |
+| Zehn Angebotsseiten | „Passt dazu“ | `BA_VERWANDT` in `lib/business-ai.ts` |
+
+In die andere Richtung nennt die Produktseite unter den Fragen drei Seiten mit Beispielen aus
+einer Branche (`BA_BRANCHEN` in `lib/business-ai.ts`). Dort stehen nur Seiten, die es gibt.
+Seiten für Online-Shops verweisen nicht auf das Produkt, sondern auf die Shopify-Seite.
+
 ## Regeln für Inhalte
 
 1. **Du-Form nur auf dieser Seite** (Vorgabe aus dem Auftrag, Überschriften wörtlich übernommen).

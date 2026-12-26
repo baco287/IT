@@ -15,11 +15,12 @@
   "abrufe": { "mindestabstandMs": 1500, "zeitlimitMs": 20000, "maxGroesseBytes": 2000000 },
   "gewichte": {
     "kaufabsicht": 25,
-    "relevanz": 25,
+    "relevanz": 20,
     "nachfrage": 20,
     "luecke": 12,
-    "wettbewerb": 9,
-    "aufwand": 9
+    "beleg": 10,
+    "wettbewerb": 8,
+    "aufwand": 5
   },
   "zeitplan": {
     "zeitzone": "Europe/Berlin",

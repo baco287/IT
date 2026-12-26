@@ -5,8 +5,10 @@ import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import OfferRows from "@/components/OfferRows";
 import Cta from "@/components/Cta";
+import Anwendungsfaelle from "@/components/Anwendungsfaelle";
 import { btnSolidLg, container, textLink } from "@/components/ui";
 import { LOESUNGEN } from "@/lib/offers";
+import { alleSeiten } from "@/lib/seiten";
 import { CTA_LABEL } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
 import { BA_PFAD } from "@/lib/business-ai";
@@ -19,6 +21,8 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function LoesungenPage() {
+  /* Landingpages des SEO-Piloten: je ein bestimmter Anwendungsfall (inhalte/seiten/, Art „landingpage“) */
+  const faelle = alleSeiten().filter((s) => s.art === "landingpage");
   return (
     <>
       <Navbar />
@@ -55,6 +59,12 @@ export default function LoesungenPage() {
             </p>
           </div>
         </section>
+
+        <Anwendungsfaelle
+          seiten={faelle}
+          tone="fog"
+          text="Eine Aufgabe, eine Seite: jeweils mit Beispielablauf, Referenz und ehrlicher Einschätzung, wann sich die Lösung lohnt."
+        />
 
         <Cta />
       </main>

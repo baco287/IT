@@ -1,0 +1,128 @@
+{
+  "slug": "online-rechner-programmieren-lassen",
+  "art": "landingpage",
+  "suchbegriff": "Online-Rechner programmieren lassen",
+  "kurz": "Online-Rechner",
+  "titel": "Online-Rechner programmieren lassen: vom Preis zur Anfrage",
+  "seitentitel": "Online-Rechner programmieren lassen",
+  "beschreibung": "Preisrechner, Konfigurator oder Selbstcheck für Ihre Website: Wir programmieren Online-Rechner nach Ihren Regeln, die Besucher zur Anfrage führen.",
+  "einleitung": "Die häufigste Frage an einen Betrieb lautet: Was kostet das bei mir? Ein Online-Rechner beantwortet sie sofort, nach Ihren eigenen Regeln, und macht aus einem neugierigen Besucher eine Anfrage mit allen Angaben.",
+  "zettel": {
+    "hand": "Was kostet das ca.? Bitte Rückruf",
+    "zeile": "Anfrage mit Maßen und Preis",
+    "stand": "eingegangen"
+  },
+  "angebot": "/leistungen/webentwicklung",
+  "abschnitte": [
+    {
+      "ueberschrift": "Was ein Rechner auf der Website leistet",
+      "absaetze": [
+        "Wer auf einer Website keine Vorstellung vom Preis bekommt, sucht oft weiter. Anrufen möchten viele dafür noch nicht. Ein Rechner gibt ihnen diese Vorstellung in kurzer Zeit, ohne dass jemand im Büro den Hörer abnimmt.",
+        "Für Sie hat das eine zweite Wirkung: Wer danach anfragt, hat seine Angaben schon gemacht. Maße, Mengen, Fahrzeug oder Wunschleistung stehen in der Anfrage, und das erste Gespräch beginnt nicht bei null."
+      ]
+    },
+    {
+      "ueberschrift": "Welche Rechner wir programmieren",
+      "absaetze": [
+        "Der Aufbau richtet sich danach, was Ihre Kunden wissen wollen und wie Ihre Preise entstehen."
+      ],
+      "punkte": [
+        "Preisrechner: Preis oder Preisspanne aus wenigen Angaben, etwa Größe, Menge oder Ausführung",
+        "Konfigurator: eine Leistung Schritt für Schritt zusammenstellen und als Anfrage abschicken",
+        "Zeit- und Ersparnisrechner: zeigen, was ein Angebot im Alltag verändert",
+        "Selbstcheck: einige Fragen, danach eine Auswertung mit Empfehlung",
+        "Mengen- und Bedarfsrechner: wie viel Material, wie viele Termine, welche Größe"
+      ]
+    },
+    {
+      "ueberschrift": "Baukasten, Plugin oder eigene Programmierung?",
+      "absaetze": [
+        "Für eine einfache Formel reicht oft ein Formular-Baukasten oder ein Plugin. Wenn Ihr Preis aus zwei Zahlen entsteht und die Gestaltung keine Rolle spielt, sparen Sie sich die Programmierung.",
+        "Eine eigene Programmierung lohnt sich, wenn die Regeln verschachtelt sind, wenn der Rechner aussehen soll wie Ihre Website, wenn er schnell laden und am Handy gut bedienbar sein muss oder wenn das Ergebnis in Ihre eigenen Programme weiterlaufen soll, zum Beispiel in den Kalender oder in die Kundenverwaltung."
+      ]
+    },
+    {
+      "ueberschrift": "Was im Hintergrund stimmen muss",
+      "absaetze": [
+        "Ein Rechner ist nur so gut wie seine Regeln. Wir nehmen Ihre Preisliste oder Ihre Kalkulation aus der Tabelle und bilden sie mit allen Staffeln, Zuschlägen und Grenzen nach. Jede Regel prüfen wir mit Fällen aus Ihrem Alltag, deren Ergebnis Sie kennen.",
+        "Preise ändern sich. Deshalb liegen die Werte getrennt von der Programmierung an einer Stelle, an der sie sich ohne Umbau anpassen lassen. Und der Rechner sagt offen, was er ist: eine erste Orientierung und kein verbindliches Angebot, wenn der Einzelfall eine Besichtigung braucht."
+      ]
+    },
+    {
+      "ueberschrift": "Vom Ergebnis zur Anfrage",
+      "absaetze": [
+        "Das Ergebnis allein bringt noch keinen Auftrag. Entscheidend ist der Schritt danach: ein Knopf, der das Ergebnis mit den Angaben als Anfrage abschickt, oder die direkte Buchung eines Termins.",
+        "Welche Daten dabei abgefragt werden, halten wir knapp. Solange niemand absendet, bleiben die Eingaben im Browser des Besuchers. Was nach dem Absenden gespeichert wird und wo, legen wir vor dem Start mit Ihnen fest."
+      ]
+    },
+    {
+      "ueberschrift": "So entsteht Ihr Rechner",
+      "absaetze": [
+        "Im Erstgespräch gehen wir Ihre Preislogik durch und klären, was der Rechner zeigen soll: einen festen Preis, eine Spanne oder eine Empfehlung. Danach erhalten Sie ein Angebot, in dem der Umfang feststeht.",
+        "Der fertige Rechner wird in Ihre bestehende Website eingebaut oder entsteht zusammen mit einer neuen. Zwei Rechner von uns können Sie gleich ausprobieren: den Automatisierungsrechner und den Digitalisierungscheck auf dieser Website."
+      ]
+    }
+  ],
+  "beispiel": {
+    "titel": "Vom Preis im Kopf zur Anfrage im Postfach",
+    "text": "So kann ein Preisrechner arbeiten, der Besuchern sofort eine Zahl nennt und Ihnen eine vollständige Anfrage liefert.",
+    "schritte": [
+      {
+        "system": "Website",
+        "text": "Der Besucher wählt die Leistung und macht zwei, drei Angaben, etwa Größe und Menge."
+      },
+      {
+        "system": "Rechner",
+        "text": "Der Rechner wendet Ihre Staffeln und Zuschläge an und zeigt sofort Preis oder Spanne."
+      },
+      {
+        "system": "Anfrage",
+        "text": "Mit einem Klick geht das Ergebnis samt Angaben und Kontakt als Anfrage raus."
+      },
+      {
+        "system": "Ihr Postfach",
+        "text": "Sie sehen, was gewünscht ist und was der Rechner genannt hat, und rufen vorbereitet zurück."
+      }
+    ]
+  },
+  "referenzen": [
+    {
+      "id": "reifencenter",
+      "text": "Die ganze Preisliste steht online, dazu ein Rechner für die Reifenmontage inklusive Wuchten. Den Termin buchen Kunden danach selbst auf der Website."
+    },
+    {
+      "id": "kfz-zulassungsprofis",
+      "text": "Kunden wählen die Leistung, sehen sofort den Festpreis und starten den Auftrag direkt online. Aus der Preisfrage wird ohne Umweg ein Auftrag."
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Lässt sich der Rechner in unsere bestehende Website einbauen?",
+      "antwort": "In den meisten Fällen ja. Wir sehen uns vorher an, womit Ihre Website gebaut ist, und sagen Ihnen, ob der Einbau dort sinnvoll ist oder eine eigene Unterseite die bessere Lösung wäre."
+    },
+    {
+      "frage": "Können wir die Preise später selbst ändern?",
+      "antwort": "Ja, wenn das gewünscht ist. Dann liegen die Werte in einer Tabelle oder einer einfachen Maske, und Sie passen sie ohne uns an. Die Regeln dahinter bleiben, wie sie sind."
+    },
+    {
+      "frage": "Muss der Rechner einen festen Preis zeigen?",
+      "antwort": "Nein. Wo der Einzelfall zählt, zeigt er eine Spanne oder einen Startwert und sagt dazu, wovon der endgültige Preis abhängt. Das ist ehrlicher als eine Zahl, die später nicht stimmt."
+    },
+    {
+      "frage": "Was passiert mit den Angaben der Besucher?",
+      "antwort": "Gerechnet wird im Browser. Gespeichert wird erst, wenn jemand eine Anfrage abschickt, und dann nur das, was Sie für die Bearbeitung brauchen. Die Einzelheiten legen wir vor dem Start gemeinsam fest."
+    },
+    {
+      "frage": "Eignet sich ein Rechner für jedes Angebot?",
+      "antwort": "Nein. Wenn jeder Auftrag anders ist und der Preis erst nach einer Besichtigung feststeht, hilft ein Selbstcheck oder ein gutes Anfrageformular mehr als ein Rechner. Das sagen wir Ihnen im ersten Gespräch."
+    }
+  ],
+  "abschluss": {
+    "titel": "Wie entsteht bei Ihnen ein Preis?",
+    "text": "Bringen Sie Ihre Preisliste oder Ihre Kalkulationstabelle mit. Wir sagen Ihnen, ob sich daraus ein Rechner bauen lässt, der Besuchern hilft und Ihnen Rückfragen erspart."
+  },
+  "werkzeuge": ["automatisierungsrechner", "digitalisierungscheck"],
+  "verwandt": ["website-fuer-kfz-werkstatt", "online-terminbuchung-kfz-werkstatt", "unternehmenswebsite-kosten"],
+  "veroeffentlicht": "2026-12-26",
+  "quelle": "redaktion"
+}

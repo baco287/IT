@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { container } from "../ui";
 import { SHOP_LEISTUNGEN, type ShopLeistung } from "@/lib/shopify";
 import shopWaren from "@/public/images/shopify/shop-waren.webp";
@@ -138,6 +139,11 @@ export default function Leistungen() {
                 <div className="sf-kachel-text">
                   <h3>{l.titel}</h3>
                   <p>{l.nutzen}</p>
+                  {l.mehr && (
+                    <Link href={l.mehr.href} className="sf-kachel-mehr">
+                      {l.mehr.label}
+                    </Link>
+                  )}
                 </div>
                 <div aria-hidden className="sf-kachel-bild">
                   <Bild />

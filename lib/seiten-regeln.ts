@@ -36,6 +36,26 @@ export const KATEGORIEN = {
 export type Kategorie = keyof typeof KATEGORIEN;
 export const istKategorie = (k: unknown): k is Kategorie => typeof k === "string" && Object.hasOwn(KATEGORIEN, k);
 
+/* Feste Seiten, unter denen eine Seite hängen darf: Pfad → Name in der Pfadnavigation.
+   Die Seite steht dann unter diesem Dach und verweist dorthin zurück. */
+export const DAECHER = {
+  "/shopify-agentur": "Shopify-Agentur",
+} as const;
+export type Dach = keyof typeof DAECHER;
+export const istDach = (d: unknown): d is Dach => typeof d === "string" && Object.hasOwn(DAECHER, d);
+
+/* Produkte von QonteX, auf die eine Landingpage verweisen darf (Texte dazu: lib/business-ai.ts) */
+export const PRODUKTE = ["business-ai"] as const;
+export type Produkt = (typeof PRODUKTE)[number];
+
+/* Werkzeuge der Website zum Ausprobieren, auf die eine Seite unten verweisen darf
+   (Namen und Texte dazu: components/Landingpage.tsx) */
+export const WERKZEUGE = ["automatisierungsrechner", "digitalisierungscheck"] as const;
+export type Werkzeug = (typeof WERKZEUGE)[number];
+
+/* Ein Schritt im Beispielablauf: wo es passiert und was passiert */
+export type Schritt = { system: string; text: string };
+
 export type Seite = {
   /* Adresse: art „landingpage“ → /<slug>/, art „ratgeber“ → /ratgeber/<slug>/ */
   slug: string;
@@ -67,6 +87,22 @@ export type Seite = {
   angebot?: string;
   /* Branche aus lib/branchen.ts (slug). Die Branchenseite verlinkt dann auf diese Seite. */
   branche?: string;
+  /* Feste Seite, zu der diese Seite gehört (Schlüssel aus DAECHER), z. B. "/shopify-agentur" */
+  dach?: Dach;
+  /* Die folgenden vier Felder gibt es nur auf Landingpages.
+     beispiel: ein durchgespielter Ablauf in genau vier Schritten. Die Seite beschriftet ihn als
+     Beispiel, er beschreibt kein Kundenprojekt. Namen von Kunden gehören in „referenzen“. */
+  beispiel?: { titel: string; text: string; schritte: Schritt[] };
+  /* Echte Referenzen: id aus lib/referenzen.ts (steht auch in inhalte/fakten.json) und ein, zwei
+     Sätze, was daran zu dieser Seite passt. Nur Angaben, die im Faktenblatt stehen. */
+  referenzen?: { id: string; text: string }[];
+  /* Produkt von QonteX, das die Bausteine dieser Seite bündelt */
+  produkt?: Produkt;
+  /* Eigener Schluss über dem Kontaktbereich statt des allgemeinen Textes */
+  abschluss?: { titel: string; text: string };
+  /* Werkzeuge der Website, die unten unter „Passt dazu“ stehen sollen (Schlüssel aus WERKZEUGE).
+     Ratgeber bekommen ihr Werkzeug sonst über die Kategorie. */
+  werkzeuge?: Werkzeug[];
   /* Slugs anderer Seiten des Piloten, die unten verlinkt werden */
   verwandt: string[];
   /* JJJJ-MM-TT */
@@ -91,6 +127,9 @@ export function alleTexte(s: Seite) {
     ...s.abschnitte.flatMap((a) => [a.ueberschrift, ...a.absaetze, ...(a.punkte ?? [])]),
     ...(s.checkliste ? [s.checkliste.titel, ...s.checkliste.punkte] : []),
     ...s.fragen.flatMap((f) => [f.frage, f.antwort]),
+    ...(s.beispiel ? [s.beispiel.titel, s.beispiel.text, ...s.beispiel.schritte.flatMap((x) => [x.system, x.text])] : []),
+    ...(s.referenzen ?? []).map((r) => r.text),
+    ...(s.abschluss ? [s.abschluss.titel, s.abschluss.text] : []),
   ];
 }
 
@@ -157,6 +196,8 @@ export type Pruefkontext = {
   angebote: Angebot[];
   /* Erste Ebene der Website, die schon vergeben ist (Ordner in app/, z. B. „kontakt“) */
   belegt: string[];
+  /* ids der Referenzen aus inhalte/fakten.json. Ohne Liste darf keine Seite eine Referenz nennen. */
+  referenzen?: string[];
 };
 
 const satzzeichen = /[„“”"'()\[\],;:!?/]/g;
@@ -223,6 +264,41 @@ export function pruefeSeite(s: Seite, k: Pruefkontext): string[] {
     if (!q.titel?.trim() || !q.herausgeber?.trim()) f.push("Eine Quelle braucht Titel und Herausgeber.");
     if (!/^https:\/\/[^\s<>"{}]+$/.test(q.url ?? "")) f.push(`Quelle „${anfang(q.titel ?? "")}“ braucht eine Adresse mit https.`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(q.abgerufen ?? "")) f.push(`Quelle „${anfang(q.titel ?? "")}“ braucht ein Abrufdatum (JJJJ-MM-TT).`);
+  }
+  /* Zusätze der Landingpages: Dach, Beispielablauf, Referenzen, Produkt, eigener Schluss */
+  if (s.dach !== undefined && !istDach(s.dach)) f.push(`Dach „${s.dach}“ gibt es nicht (${Object.keys(DAECHER).join(", ")}).`);
+  if (s.art !== "landingpage" && (s.beispiel || s.referenzen || s.produkt || s.abschluss))
+    f.push("„beispiel“, „referenzen“, „produkt“ und „abschluss“ gibt es nur auf Landingpages.");
+  if (s.produkt !== undefined && !(PRODUKTE as readonly string[]).includes(s.produkt)) f.push(`Produkt „${s.produkt}“ gibt es nicht.`);
+  for (const w of s.werkzeuge ?? [])
+    if (!(WERKZEUGE as readonly string[]).includes(w)) f.push(`Werkzeug „${w}“ gibt es nicht (${WERKZEUGE.join(", ")}).`);
+  const istObjekt = (x: unknown) => Boolean(x) && typeof x === "object";
+  const zusaetzeLesbar =
+    (s.beispiel === undefined || (istObjekt(s.beispiel) && Array.isArray(s.beispiel.schritte) && s.beispiel.schritte.every(istObjekt))) &&
+    (s.referenzen === undefined || (Array.isArray(s.referenzen) && s.referenzen.every(istObjekt))) &&
+    (s.abschluss === undefined || istObjekt(s.abschluss));
+  if (!zusaetzeLesbar) return [...f, "Feld „beispiel“, „referenzen“ oder „abschluss“ ist falsch aufgebaut."];
+  if (s.beispiel) {
+    laenge(f, "Titel des Beispiels", s.beispiel.titel, 12, 70);
+    laenge(f, "Text zum Beispiel", s.beispiel.text, 40, 260);
+    if (s.beispiel.schritte.length !== 4) f.push("Ein Beispiel braucht genau vier Schritte.");
+    for (const x of s.beispiel.schritte) {
+      laenge(f, "Ort eines Beispielschritts", x.system, 3, 24);
+      laenge(f, "Text eines Beispielschritts", x.text, 20, 120);
+    }
+  }
+  if (s.referenzen) {
+    if (s.referenzen.length < 1 || s.referenzen.length > 3) f.push("1 bis 3 Referenzen nötig.");
+    for (const r of s.referenzen) {
+      if (!(k.referenzen ?? []).includes(r.id))
+        f.push(`Referenz „${r.id}“ gibt es nicht. Erlaubt sind nur die Referenzen aus inhalte/fakten.json.`);
+      laenge(f, `Text zur Referenz „${r.id}“`, r.text, 40, 280);
+    }
+    if (new Set(s.referenzen.map((r) => r.id)).size !== s.referenzen.length) f.push("Eine Referenz steht doppelt.");
+  }
+  if (s.abschluss) {
+    laenge(f, "Titel des Schlusses", s.abschluss.titel, 15, 60);
+    laenge(f, "Text des Schlusses", s.abschluss.text, 60, 280);
   }
   if (!Array.isArray(s.abschnitte) || s.abschnitte.length < 3 || s.abschnitte.length > 7)
     f.push("3 bis 7 Abschnitte nötig.");

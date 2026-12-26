@@ -1,0 +1,129 @@
+{
+  "slug": "excel-durch-eigene-software-ersetzen",
+  "art": "landingpage",
+  "suchbegriff": "Excel durch Software ersetzen",
+  "kurz": "Excel durch Software ersetzen",
+  "titel": "Excel durch eigene Software ersetzen: wann sich der Schritt lohnt",
+  "seitentitel": "Excel durch eigene Software ersetzen",
+  "beschreibung": "Wenn die Excel-Liste zum Engpass wird: Wir bauen daraus ein eigenes Programm mit Rechten, Protokoll und Auswertung. Und sagen, wann Excel weiter reicht.",
+  "einleitung": "Fast jeder Betrieb läuft irgendwo auf einer Excel-Liste. Das ist in Ordnung, bis mehrere Leute gleichzeitig darin arbeiten, Formeln brechen und niemand mehr weiß, welche Fassung stimmt. Dann wird aus der Liste ein Programm.",
+  "zettel": {
+    "hand": "Liste_final_NEU_v7 ??? welche",
+    "zeile": "Auftrag 218: geliefert",
+    "stand": "aktuell"
+  },
+  "angebot": "/loesungen/business-tools",
+  "abschnitte": [
+    {
+      "ueberschrift": "Woran Sie merken, dass die Liste zu klein geworden ist",
+      "absaetze": [
+        "Excel ist ein gutes Werkzeug für einen Menschen und eine Aufgabe. Schwierig wird es, wenn die Liste zum gemeinsamen Arbeitsmittel eines Teams wird. Typische Anzeichen:"
+      ],
+      "punkte": [
+        "Zwei Personen wollen gleichzeitig etwas eintragen, und eine muss warten",
+        "Die Datei geht per E-Mail hin und her, und es gibt mehrere Fassungen",
+        "Formeln und Makros versteht nur noch die Person, die sie gebaut hat",
+        "Niemand kann sagen, wer einen Wert wann geändert hat",
+        "Dieselben Angaben werden in zwei Listen oder zusätzlich in einem anderen Programm gepflegt",
+        "Jeder darf alles sehen und ändern, auch das, was ihn nichts angeht"
+      ]
+    },
+    {
+      "ueberschrift": "Was Excel weiter gut kann",
+      "absaetze": [
+        "Nicht jede Tabelle muss ersetzt werden. Für einmalige Auswertungen, schnelle Kalkulationen und alles, was eine Person für sich allein rechnet, bleibt Excel die richtige Wahl.",
+        "Ersetzt wird die Liste, an der täglich mehrere Menschen arbeiten und von der Abläufe abhängen: Aufträge, Bestände, Termine, Kundendaten. Eine eigene Software kann ihre Daten außerdem weiter als Tabelle ausgeben, für alle, die dort auswerten wollen."
+      ]
+    },
+    {
+      "ueberschrift": "Fertiges Programm oder eigene Software?",
+      "absaetze": [
+        "Bevor wir etwas bauen, prüfen wir, ob es für Ihre Aufgabe ein fertiges Programm gibt. Für Buchhaltung, Zeiterfassung oder Kundenverwaltung ist das oft so, und dann raten wir dazu.",
+        "Eigene Software lohnt sich für das, was Ihren Betrieb besonders macht: Abläufe, die kein Standardprogramm abbildet und die deshalb in Excel gelandet sind. Oft ist es ein kleines Programm mit drei Masken und einer Auswertung, das sich mit den vorhandenen Programmen verbindet."
+      ]
+    },
+    {
+      "ueberschrift": "So wird aus der Liste ein Programm",
+      "absaetze": [
+        "Die Liste ist die Vorlage. In ihren Spalten, Farben und Kommentaren steckt, wie Ihr Betrieb wirklich arbeitet. Wir gehen sie mit den Menschen durch, die täglich damit umgehen, und halten fest, was jede Spalte bedeutet und welche Regeln nur in den Köpfen stehen.",
+        "Daraus entsteht eine Datenbank mit einer Oberfläche im Browser: Masken für die häufigsten Handgriffe, Pflichtfelder, wo früher Lücken waren, Rechte je Rolle und ein Protokoll, das jede Änderung festhält. Auswertungen, die bisher jemand von Hand gebaut hat, stehen auf Knopfdruck bereit."
+      ]
+    },
+    {
+      "ueberschrift": "Was mit den vorhandenen Daten geschieht",
+      "absaetze": [
+        "Die Daten aus der Liste ziehen mit um. Vorher bereinigen wir sie gemeinsam: doppelte Einträge, unterschiedliche Schreibweisen, Felder, in denen zwei Angaben stehen. Dieser Schritt wird oft unterschätzt und entscheidet darüber, ob das neue Programm vom ersten Tag an verlässlich ist.",
+        "Für eine Übergangszeit kann die alte Liste neben dem neuen Programm weiterlaufen. Erst wenn alle damit arbeiten und die Zahlen übereinstimmen, wird sie abgelöst."
+      ]
+    },
+    {
+      "ueberschrift": "Klein anfangen, dann erweitern",
+      "absaetze": [
+        "Wir bauen zuerst den Kern: die eine Liste, die am meisten Ärger macht. Der Umfang steht im Angebot fest. Was danach dazukommt, entscheiden Sie mit der Erfahrung aus dem Alltag und nicht am grünen Tisch.",
+        "So bleibt das Projekt überschaubar, und Sie sehen früh, ob das Programm Ihrem Team die Arbeit wirklich abnimmt."
+      ]
+    }
+  ],
+  "beispiel": {
+    "titel": "Aus der Auftragsliste wird ein kleines Programm",
+    "text": "So kann der Umstieg aussehen, wenn ein Team seine Aufträge bisher in einer gemeinsamen Tabelle führt.",
+    "schritte": [
+      {
+        "system": "Excel-Liste",
+        "text": "Spalten, Formeln und die ungeschriebenen Regeln der Liste werden aufgenommen."
+      },
+      {
+        "system": "Datenbank",
+        "text": "Die Daten ziehen einmal um. Doppelte Einträge und Schreibweisen werden bereinigt."
+      },
+      {
+        "system": "Oberfläche",
+        "text": "Masken für die häufigsten Handgriffe entstehen, mit Rechten je Rolle."
+      },
+      {
+        "system": "Alltag",
+        "text": "Alle arbeiten gleichzeitig im selben Stand. Die Auswertung steht auf Knopfdruck."
+      }
+    ]
+  },
+  "referenzen": [
+    {
+      "id": "finanz-cockpit",
+      "text": "Für Hairvenly gebaut: Kontostand der nächsten Monate, Umsatzsteuer je Monat und Steuer-Hochrechnung in einer Ansicht. Vorher mussten die Zahlen von Hand zusammengetragen werden. Heute kommen sie von der Bank und aus dem Shop."
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Ab wann lohnt sich eigene Software statt Excel?",
+      "antwort": "Wenn mehrere Menschen täglich an derselben Liste arbeiten, wenn Fehler darin Geld kosten und wenn kein fertiges Programm den Ablauf abbildet. Trifft nur eines davon zu, reicht oft eine besser aufgebaute Tabelle."
+    },
+    {
+      "frage": "Können wir weiter mit Excel auswerten?",
+      "antwort": "Ja. Das Programm kann seine Daten als Tabelle ausgeben. Excel bleibt dann das Werkzeug für Auswertungen, das Programm das für die tägliche Eingabe."
+    },
+    {
+      "frage": "Gilt das auch für Online-Tabellen, in denen alle gleichzeitig arbeiten?",
+      "antwort": "Ja. Online-Tabellen lösen das gleichzeitige Arbeiten, aber nicht Rechte, Pflichtfelder, Protokoll und feste Abläufe. Die Anzeichen sind dieselben, sie zeigen sich nur später."
+    },
+    {
+      "frage": "Wer betreut das Programm nach dem Start?",
+      "antwort": "Sie haben feste Ansprechpartner, die Ihr Programm und Ihre Abläufe kennen. Änderungen und Erweiterungen besprechen wir mit Ihnen, bevor wir sie umsetzen."
+    },
+    {
+      "frage": "Läuft das Programm auch auf dem Handy?",
+      "antwort": "Ja. Die Oberfläche läuft im Browser und passt sich an Rechner, Tablet und Handy an. Was davon Ihr Team wirklich braucht, klären wir am Anfang."
+    },
+    {
+      "frage": "Wo liegen unsere Daten?",
+      "antwort": "Das legen wir vor dem Start gemeinsam fest: welcher Anbieter die Datenbank betreibt, wo die Daten liegen und wer Zugriff hat. Sicherungen gehören von Anfang an dazu."
+    }
+  ],
+  "abschluss": {
+    "titel": "Welche Liste macht bei Ihnen den meisten Ärger?",
+    "text": "Zeigen Sie uns die Tabelle, an der Ihr Team täglich arbeitet. Wir sagen Ihnen, ob ein fertiges Programm sie ersetzen kann oder ob sich eine eigene Lösung für Ihren Betrieb lohnt."
+  },
+  "werkzeuge": ["digitalisierungscheck"],
+  "verwandt": ["standardsoftware-oder-eigene-software", "individuelle-software-kosten", "welche-prozesse-automatisieren"],
+  "veroeffentlicht": "2026-12-26",
+  "quelle": "redaktion"
+}

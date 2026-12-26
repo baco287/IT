@@ -31,6 +31,7 @@ export const text = (aenderung = {}) => ({
     { frage: "Wer haftet für Rechenfehler?", antwort: "Das klärt der Betrieb vor dem Start. Deshalb liest immer ein Mensch das fertige Angebot." },
     { frage: "Lohnt sich das für wenige Angebote?", antwort: "Bei wenigen Angeboten im Monat meist nicht. Dann genügt eine gute Vorlage." },
   ],
+  beispiel: { titel: "", text: "", schritte: [] }, referenzen: [], abschluss: { titel: "", text: "" },
   verwandt: ["was-ist-ein-ki-agent"], quellenNummern: [],
   ...aenderung,
 });

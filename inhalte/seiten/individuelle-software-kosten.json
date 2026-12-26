@@ -114,11 +114,7 @@
       "antwort": "Meist beschreiben sie nicht dasselbe. Ein Angebot enthält Datenübernahme und Betrieb, ein anderes nur die Oberfläche. Erst wenn alle Anbieter dieselben Punkte beantworten, sehen Sie, wo die Unterschiede tatsächlich liegen."
     }
   ],
-  "verwandt": [
-    "standardsoftware-oder-eigene-software",
-    "was-kostet-ein-ki-agent",
-    "welche-prozesse-automatisieren"
-  ],
+  "verwandt": ["excel-durch-eigene-software-ersetzen", "standardsoftware-oder-eigene-software", "was-kostet-ein-ki-agent", "welche-prozesse-automatisieren"],
   "slug": "individuelle-software-kosten",
   "art": "ratgeber",
   "quelle": "redaktion"

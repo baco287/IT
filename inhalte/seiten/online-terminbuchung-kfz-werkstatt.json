@@ -1,0 +1,142 @@
+{
+  "slug": "online-terminbuchung-kfz-werkstatt",
+  "art": "landingpage",
+  "suchbegriff": "Online-Terminbuchung Kfz-Werkstatt",
+  "kurz": "Terminbuchung für Werkstätten",
+  "titel": "Online-Terminbuchung für Kfz-Werkstatt und Reifenservice",
+  "seitentitel": "Online-Terminbuchung für die Kfz-Werkstatt",
+  "beschreibung": "Kunden buchen Radwechsel, Inspektion oder Reifenmontage selbst, der Termin steht sofort im Werkstattkalender. Wann ein eigenes Buchungssystem lohnt.",
+  "einleitung": "In der Reifensaison klingelt das Telefon, während alle Hände an der Bühne gebraucht werden. Mit einer Online-Terminbuchung tragen sich Kunden selbst ein, mit der richtigen Dauer und am richtigen Standort.",
+  "zettel": {
+    "hand": "Rückruf Meier wg. Termin!!",
+    "zeile": "Meier, Radwechsel, Di 14:15",
+    "stand": "bestätigt"
+  },
+  "angebot": "/loesungen/termin-buchungssysteme",
+  "branche": "kfz-werkstaetten",
+  "produkt": "business-ai",
+  "abschnitte": [
+    {
+      "ueberschrift": "Warum das Telefon in der Saison nicht reicht",
+      "absaetze": [
+        "Im Frühjahr und im Herbst wollen alle gleichzeitig einen Termin. Wer anruft, erreicht oft niemanden, weil das Team an den Fahrzeugen steht. Wer auf den Anrufbeantworter spricht, wartet auf einen Rückruf, der zwischen zwei Fahrzeugen untergeht.",
+        "Viele Kunden kümmern sich abends oder am Wochenende um ihr Auto. Eine Buchung auf der Website nimmt Termine genau dann an und trägt sie ohne Zutun in den Kalender ein."
+      ]
+    },
+    {
+      "ueberschrift": "Fertiges Buchungswerkzeug oder eigenes System?",
+      "absaetze": [
+        "Es gibt gute fertige Buchungswerkzeuge im Abonnement. Für eine Werkstatt mit einer Bühne, festen Zeiten und wenigen Leistungen reicht so ein Werkzeug meist aus, und wir raten dann auch dazu.",
+        "Ein eigenes System lohnt sich, wenn Ihre Regeln nicht in ein Formular von der Stange passen:"
+      ],
+      "punkte": [
+        "Die Dauer hängt von der Leistung ab, zum Beispiel von der Anzahl der Reifen",
+        "Mehrere Standorte oder Bühnen laufen in einem Kalender zusammen",
+        "Gebucht wird auch per WhatsApp oder über einen Telefonassistenten, nicht nur auf der Website",
+        "Bestimmte Fälle brauchen einen Rückruf, etwa wenn der Kunde noch Reifen benötigt",
+        "Termine und Kundendaten sollen in einem eigenen System liegen, das zu Ihren übrigen Programmen passt"
+      ]
+    },
+    {
+      "ueberschrift": "Was die Buchung für den Kunden können muss",
+      "absaetze": [
+        "Eine Buchung, die Kunden abbrechen, bringt nichts. Deshalb halten wir sie kurz: Leistung, Standort, Termin, Kontakt. Ein Kundenkonto ist nicht nötig."
+      ],
+      "punkte": [
+        "Nur freie Zeiten anzeigen, passend zur Dauer der gewählten Leistung",
+        "Pflichtangaben auf das Nötige begrenzen, etwa Kennzeichen, Telefon und E-Mail",
+        "Bestätigung sofort per E-Mail, mit der Adresse des Standorts",
+        "Umbuchen und Absagen über einen Verweis in der Bestätigung",
+        "Am Handy mit einer Hand bedienbar"
+      ]
+    },
+    {
+      "ueberschrift": "Was das Team im Kalender sieht",
+      "absaetze": [
+        "Die Werkstatt arbeitet in einem eigenen Kalender, am Rechner im Büro und am Handy in der Halle. Jeder Termin zeigt Leistung, Kennzeichen, Kontakt und die Angaben des Kunden. Termine vom Telefon oder vom Tresen tragen Mitarbeiter selbst ein.",
+        "Auf Wunsch meldet sich der Kalender mit einer Mitteilung auf dem Handy, sobald jemand bucht, umbucht oder absagt. Betriebsferien, Feiertage und gesperrte Zeiten pflegen Sie selbst."
+      ]
+    },
+    {
+      "ueberschrift": "Ein Kalender für Website, WhatsApp und Telefon",
+      "absaetze": [
+        "Kunden buchen nicht nur auf der Website. Manche schreiben eine WhatsApp, andere rufen an. Ein eigenes Buchungssystem kann alle drei Wege bedienen: Ein KI-Assistent bucht im Chat oder am Telefon in denselben Kalender wie die Website, nach denselben Regeln.",
+        "So gibt es keine doppelt vergebenen Zeiten und keine zweite Liste neben dem Kalender. Wo der Assistent unsicher ist, übergibt er an Ihr Team."
+      ]
+    },
+    {
+      "ueberschrift": "Was vor dem Start zu klären ist",
+      "absaetze": [
+        "Vor der Umsetzung legen wir mit Ihnen die Grundlagen fest: welche Leistungen online buchbar sind und wie lange sie dauern, welche Öffnungszeiten und Pausen gelten, wie viele Fahrzeuge gleichzeitig möglich sind und welche Angaben der Kunde machen muss.",
+        "Dazu gehört auch der Datenschutz: Wir halten gemeinsam fest, welche Daten verarbeitet werden, bei welchem Anbieter das System läuft und wann Termindaten gelöscht werden."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Diese Angaben brauchen wir für Ihr Buchungssystem",
+    "punkte": [
+      "Liste der Leistungen, die online buchbar sein sollen, mit Dauer",
+      "Öffnungszeiten, Pausen und Betriebsferien je Standort",
+      "Anzahl der Bühnen oder Arbeitsplätze, die gleichzeitig belegt werden können",
+      "Angaben, die Sie vom Kunden vor dem Termin brauchen",
+      "Wer im Team Termine eintragen, verschieben und sperren darf"
+    ]
+  },
+  "beispiel": {
+    "titel": "Sonntagabend gebucht, Montag früh im Kalender",
+    "text": "So kann eine Buchung ablaufen, wenn die Dauer von der Leistung abhängt und zwei Standorte zur Wahl stehen.",
+    "schritte": [
+      {
+        "system": "Website",
+        "text": "Der Kunde wählt Reifenmontage, den Standort und die Anzahl der Reifen."
+      },
+      {
+        "system": "Kalender",
+        "text": "Das System rechnet die Dauer aus und zeigt nur Zeiten, in die der Termin wirklich passt."
+      },
+      {
+        "system": "Kunde",
+        "text": "Er gibt Kennzeichen und Kontakt an und erhält die Bestätigung mit Adresse und Uhrzeit."
+      },
+      {
+        "system": "Werkstatt",
+        "text": "Am Montag steht der Termin am richtigen Standort im Kalender, mit allen Angaben."
+      }
+    ]
+  },
+  "referenzen": [
+    {
+      "id": "reifencenter",
+      "text": "Kunden buchen ihren Termin auf der Website selbst, er steht sofort im Kalender der Werkstatt. Beide Standorte, Überseestadt und Gröpelingen, laufen über dasselbe System."
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Wir nutzen schon ein Buchungswerkzeug. Lohnt sich der Wechsel?",
+      "antwort": "Oft nicht. Wenn Ihr Werkzeug die Dauer Ihrer Leistungen, Ihre Standorte und Ihre Sonderfälle abbildet, bleiben Sie dabei. Ein eigenes System lohnt sich erst, wenn Sie regelmäßig von Hand nacharbeiten müssen."
+    },
+    {
+      "frage": "Brauchen Kunden ein Konto oder eine App?",
+      "antwort": "Nein. Die Buchung läuft im Browser, auf dem Handy wie am Rechner. Name, Kontakt und Kennzeichen reichen aus."
+    },
+    {
+      "frage": "Lässt sich das an unsere Werkstattsoftware anbinden?",
+      "antwort": "Das hängt davon ab, ob Ihr Programm eine Schnittstelle hat. Das prüfen wir in der Analyse. Ohne Schnittstelle läuft der Kalender eigenständig neben der Werkstattsoftware."
+    },
+    {
+      "frage": "Was passiert, wenn ein Kunde nicht erscheint?",
+      "antwort": "Das System kann vor dem Termin eine Erinnerung schicken, und wer absagt, gibt die Zeit sofort wieder frei. Ganz verhindern lässt sich ein versäumter Termin damit nicht."
+    },
+    {
+      "frage": "Können wir bestimmte Zeiten nur für Stammkunden freihalten?",
+      "antwort": "Ja. Eigene Regeln sind der Hauptgrund für ein eigenes System: gesperrte Zeiten, Kontingente je Leistung oder Zeiten, die nur das Team vergeben darf."
+    }
+  ],
+  "abschluss": {
+    "titel": "Wie kommen Ihre Kunden heute an einen Termin?",
+    "text": "Schildern Sie uns, wie Termine bei Ihnen entstehen und wo es in der Saison hakt. Wir sagen Ihnen offen, ob ein fertiges Werkzeug reicht oder ein eigenes System sinnvoll ist."
+  },
+  "verwandt": ["website-fuer-kfz-werkstatt", "online-rechner-programmieren-lassen"],
+  "veroeffentlicht": "2026-12-26",
+  "quelle": "redaktion"
+}

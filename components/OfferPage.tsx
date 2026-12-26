@@ -6,6 +6,7 @@ import Cta from "./Cta";
 import Referenz from "./Referenz";
 import OfferDemo, { hatDemo } from "./OfferDemo";
 import Faq from "./Faq";
+import Anwendungsfaelle from "./Anwendungsfaelle";
 import FlowDiagram from "./viz/FlowDiagram";
 import { CheckList, DefRows, Note, NumberedColumns, SplitSection, btnGhostLightLg, btnSolidLg, container, rowLink, textLinkDark } from "./ui";
 import { EXAMPLES } from "@/lib/examples";
@@ -63,8 +64,12 @@ export default function OfferPage({ offer }: { offer: Offer }) {
   const related = offer.related.map((p) => offerByPath(p)).filter((o): o is Offer => Boolean(o));
   /* Das Produkt, das diese Leistung mit den anderen zu einem System verbindet (lib/business-ai.ts) */
   const imPaket = BA_VERWANDT.includes(href);
-  /* Ratgeber und Landingpages des SEO-Piloten, die zu dieser Seite gehören (docs/SEO-PILOT.md) */
-  const beitraege = seitenZuAngebot(href).slice(0, 3); // die drei neuesten, der Rest steht im Ratgeber
+  /* Seiten des SEO-Piloten, die zu dieser Seite gehören (docs/SEO-PILOT.md). Landingpages zeigen
+     einen bestimmten Anwendungsfall und stehen alle hier, weil sie sonst nirgends aufgelistet sind.
+     Von den Ratgebern die drei neuesten, der Rest steht im Ratgeber. */
+  const zugehoerig = seitenZuAngebot(href);
+  const faelle = zugehoerig.filter((s) => s.art === "landingpage");
+  const beitraege = zugehoerig.filter((s) => s.art === "ratgeber").slice(0, 3);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -208,6 +213,12 @@ export default function OfferPage({ offer }: { offer: Offer }) {
             <Faq items={d.faqs} title="Was Betriebe dazu fragen" />
           </>
         )}
+
+        {/* Anwendungsfälle: die Landingpages zu dieser Leistung, je ein bestimmter Fall mit Beispiel und Referenz */}
+        <Anwendungsfaelle
+          seiten={faelle}
+          text="So sieht diese Leistung in einem bestimmten Fall aus, mit Beispielablauf und Referenz."
+        />
 
         {/* Verwandte Seiten */}
         {(imPaket || related.length + beitraege.length > 0) && (

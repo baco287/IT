@@ -16,8 +16,12 @@ export type Branche = {
   note: { hand: string; row: string; status: string };
   /** Der heutige Alltag, aus Sicht des Betriebs */
   alltag: { title: string; text: string }[];
-  /** Was wir dafür bauen, jeweils mit der passenden Seite */
+  /** Was wir dafür bauen, jeweils mit der passenden Seite. Gibt es für den Fall dieser Branche
+      eine eigene Landingpage (inhalte/seiten/), zeigt der Verweis dorthin, sonst auf die Leistung. */
   loesungen: { title: string; text: string; href: string }[];
+  /** Das Angebot, das die einzelnen Bausteine dieser Branche verbindet: QonteX Business AI für
+      Betriebe mit Terminen und Anfragen, die Shopify-Seite für Online-Shops */
+  paket?: { titel: string; text: string; href: string; knopf: string };
   ablaufTitel: string;
   ablaufText: string;
   ablauf: FlowStep[];
@@ -51,8 +55,14 @@ export const BRANCHEN: Branche[] = [
       { title: "Anrufe auffangen", text: "Ist niemand frei, nimmt der Telefonassistent das Anliegen auf. Sie rufen mit allen Angaben zurück.", href: "/loesungen/telefon-ki" },
       { title: "Einsätze am Handy erfassen", text: "Zeiten, Material, Fotos und Unterschrift vor Ort. Das Büro sieht den Einsatz am selben Tag.", href: "/loesungen/business-tools" },
       { title: "Angebot und Rechnung vorbereiten", text: "Aus Einsatz oder Besichtigung entsteht ein Entwurf in Ihrem Programm. Prüfen, abschicken, fertig.", href: "/leistungen/prozessautomatisierung" },
-      { title: "Website, die Anfragen bringt", text: "Leistungen, Einsatzgebiet und ein kurzes Formular mit Foto, gut bedienbar am Handy.", href: "/leistungen/webentwicklung" },
+      { title: "Website, die Anfragen bringt", text: "Leistungen, Einsatzgebiet und ein kurzes Formular mit Foto, gut bedienbar am Handy.", href: "/website-fuer-handwerker" },
     ],
+    paket: {
+      titel: "Alles zusammen: QonteX Business AI",
+      text: "Website, Sichtbarkeit bei Google, Kalender, WhatsApp-Agent und Telefonassistent als ein System. Für Betriebe, die Anfragen und Termine nicht mehr nebenher auf der Baustelle erledigen wollen.",
+      href: "/business-ai",
+      knopf: "Business AI ansehen",
+    },
     ablaufTitel: "Vom tropfenden Hahn zur Rechnung",
     ablaufText: "Ein erfundenes Beispiel, so wie es in einem kleinen Sanitärbetrieb laufen könnte.",
     ablauf: [
@@ -92,12 +102,18 @@ export const BRANCHEN: Branche[] = [
       { title: "Räder im Lager", text: "Welcher Satz gehört wem, wo steht er, und wird er überhaupt noch abgeholt?" },
     ],
     loesungen: [
-      { title: "Online-Termin mit richtiger Dauer", text: "Leistung, Fahrzeug und Anzahl der Reifen bestimmen, wie lange die Bühne belegt ist.", href: "/loesungen/termin-buchungssysteme" },
+      { title: "Online-Termin mit richtiger Dauer", text: "Leistung, Fahrzeug und Anzahl der Reifen bestimmen, wie lange die Bühne belegt ist.", href: "/online-terminbuchung-kfz-werkstatt" },
       { title: "WhatsApp-Assistent", text: "Beantwortet Fragen zu Zeiten und Leistungen, bucht, verschiebt und sagt ab. Sonderfälle gehen an die Werkstatt.", href: "/loesungen/whatsapp-automatisierung" },
       { title: "Einlagerung im Griff", text: "Jeder Radsatz mit Foto, Platz und Etikett, zu finden in Sekunden statt im Ordner.", href: "/loesungen/business-tools" },
-      { title: "Website mit Preisrechner", text: "Reifengröße wählen, Preis sehen, Termin buchen. Wer das online klärt, muss nicht anrufen.", href: "/leistungen/webentwicklung" },
+      { title: "Website mit Preisrechner", text: "Reifengröße wählen, Preis sehen, Termin buchen. Wer das online klärt, muss nicht anrufen.", href: "/website-fuer-kfz-werkstatt" },
       { title: "Telefonassistent für Stoßzeiten", text: "Ist die Leitung besetzt, nimmt die KI Kennzeichen, Anliegen und Rückrufnummer auf.", href: "/loesungen/telefon-ki" },
     ],
+    paket: {
+      titel: "Alles zusammen: QonteX Business AI",
+      text: "Online-Termin, WhatsApp-Agent, Telefonassistent und Website arbeiten mit einem Kalender. Dazu kommen die Sichtbarkeit bei Google und ein Dashboard für die Werkstatt.",
+      href: "/business-ai",
+      knopf: "Business AI ansehen",
+    },
     ablaufTitel: "Ein Radwechsel ohne Anruf",
     ablaufText: "So kann ein Termin laufen, wenn Buchung und Kalender zusammenarbeiten.",
     ablauf: [
@@ -146,12 +162,18 @@ export const BRANCHEN: Branche[] = [
       { title: "Umsatz ist nicht Kontostand", text: "Zahlungsanbieter, Wareneinkauf und Steuern laufen zeitversetzt. Ob im März Geld da ist, weiß die Tabelle nicht." },
     ],
     loesungen: [
-      { title: "Chatbot für Fragen und Bestellungen", text: "Antwortet aus Produktdaten und Lagerbestand, findet Bestellungen, holt bei Reklamationen das Team.", href: "/loesungen/ki-chatbots" },
-      { title: "Versand mit Scanner", text: "Jeder Artikel wird gegen die Bestellung geprüft, bevor das Paket zugeht.", href: "/leistungen/prozessautomatisierung" },
-      { title: "Beratung per Foto", text: "Kunden laden ein Bild hoch, die KI schlägt den passenden Artikel vor.", href: "/leistungen/ki-entwicklung" },
+      { title: "Chatbot für Fragen und Bestellungen", text: "Antwortet aus Produktdaten und Lagerbestand, findet Bestellungen, holt bei Reklamationen das Team.", href: "/ki-chatbot-fuer-online-shops" },
+      { title: "Versand mit Scanner", text: "Jeder Artikel wird gegen die Bestellung geprüft, bevor das Paket zugeht.", href: "/packplatz-software" },
+      { title: "Beratung per Foto", text: "Kunden laden ein Bild hoch, die KI schlägt den passenden Artikel vor.", href: "/ki-produktberater" },
       { title: "Liquidität und Steuern", text: "Alle Zahlungen der nächsten Monate in einer Ansicht, damit der Wareneinkauf passt.", href: "/leistungen/softwareentwicklung" },
-      { title: "Der Shop selbst", text: "Schnell, am Handy gut bedienbar und mit den Filtern, nach denen Ihre Kunden wirklich suchen.", href: "/leistungen/webentwicklung" },
+      { title: "Der Shop selbst", text: "Schnell, am Handy gut bedienbar und mit den Filtern, nach denen Ihre Kunden wirklich suchen.", href: "/shopify-shop-erstellen" },
     ],
+    paket: {
+      titel: "Rund um den Shop: unsere Shopify-Seite",
+      text: "Shop erstellen, neu gestalten, weiterentwickeln und automatisieren. Der Konfigurator dort bereitet Ihre Anfrage in sechs Schritten vor.",
+      href: "/shopify-agentur",
+      knopf: "Zur Shopify-Seite",
+    },
     ablaufTitel: "Eine Bestellung, die sich selbst erklärt",
     ablaufText: "Ein Beispiel mit Werkzeugen, die Sie in unseren Demos ausprobieren können.",
     ablauf: [

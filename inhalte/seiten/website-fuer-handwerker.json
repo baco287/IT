@@ -1,0 +1,130 @@
+{
+  "slug": "website-fuer-handwerker",
+  "art": "landingpage",
+  "suchbegriff": "Website für Handwerker",
+  "kurz": "Website für Handwerker",
+  "titel": "Website für Handwerker erstellen lassen, die Anfragen bringt",
+  "seitentitel": "Website für Handwerker erstellen lassen",
+  "beschreibung": "Eine Website für Ihren Handwerksbetrieb: Leistungen, Einsatzgebiet, echte Fotos und eine Anfrage mit allen Angaben. Lesbar für Google und KI-Assistenten.",
+  "einleitung": "Wer einen Handwerker sucht, sucht heute am Handy: nach Leistung, Ort und einem Eindruck von der Arbeit. Wir bauen Websites, die genau das zeigen und aus Besuchern Anfragen mit allen nötigen Angaben machen.",
+  "zettel": {
+    "hand": "Bad Fam. Öztürk, Fotos fehlen",
+    "zeile": "Badumbau, Ort, 3 Fotos",
+    "stand": "vollständig"
+  },
+  "angebot": "/leistungen/webentwicklung",
+  "branche": "handwerk",
+  "produkt": "business-ai",
+  "abschnitte": [
+    {
+      "ueberschrift": "Was Kunden von einer Handwerker-Website wissen wollen",
+      "absaetze": [
+        "Wer einen Betrieb sucht, hat meist ein konkretes Anliegen: ein neues Bad, ein undichtes Dach, eine Wallbox. Auf der Website sucht er vier Antworten: Macht der Betrieb das, arbeitet er in meinem Ort, wie sieht seine Arbeit aus, und wie erreiche ich ihn?",
+        "Viele Seiten beantworten das nicht. Sie zeigen ein Foto vom Firmenwagen, eine Liste mit zwanzig Stichworten und ein Kontaktformular mit einem leeren Textfeld. Der Besucher ruft an, während Sie auf der Baustelle stehen, oder er klickt weiter."
+      ]
+    },
+    {
+      "ueberschrift": "Was wir für Handwerksbetriebe bauen",
+      "absaetze": [
+        "Jede Seite entsteht für den einzelnen Betrieb. Diese Teile gehören fast immer dazu:"
+      ],
+      "punkte": [
+        "Eine eigene Seite je Leistung, mit Ablauf, typischen Fragen und Fotos echter Arbeiten",
+        "Das Einsatzgebiet klar benannt, damit Anfragen aus dem richtigen Umkreis kommen",
+        "Ein Anfrageformular, das nach Ort, Anliegen, Wunschtermin und Fotos fragt",
+        "Anrufen und WhatsApp am Handy mit einem Fingertipp",
+        "Angaben für Suchmaschinen im Hintergrund: Betrieb, Leistungen, Gebiet, Öffnungszeiten",
+        "Kurze Ladezeit am Handy, weil viele Besucher unterwegs suchen"
+      ]
+    },
+    {
+      "ueberschrift": "Wann ein Baukasten reicht",
+      "absaetze": [
+        "Ein Baukasten reicht, wenn die Website nur bestätigen soll, dass es Ihren Betrieb gibt: Name, Leistungen in Stichworten, Telefonnummer. Wer seine Aufträge über Empfehlungen bekommt und nicht wachsen will, muss nicht mehr ausgeben.",
+        "Eine eigene Website lohnt sich, wenn Sie bestimmte Aufträge häufiger haben möchten, wenn Sie Fachkräfte suchen oder wenn Anfragen so ankommen sollen, dass Sie ohne Rückruf ein Angebot vorbereiten können."
+      ]
+    },
+    {
+      "ueberschrift": "Gefunden werden bei Google und in KI-Antworten",
+      "absaetze": [
+        "Gesucht wird nach Leistung und Ort, immer öfter als ganze Frage an einen KI-Assistenten. Damit Ihr Betrieb in solchen Antworten vorkommen kann, braucht die Website klare Aussagen: was Sie machen, wo Sie arbeiten, wie ein Auftrag abläuft.",
+        "Wir schreiben dafür eigene Texte je Leistung, hinterlegen die Angaben zum Betrieb in maschinenlesbarer Form und gleichen sie mit Ihrem Unternehmensprofil bei Google ab. Eine bestimmte Platzierung sagen wir nicht zu. Wir schaffen die Voraussetzungen, auf die Suchmaschinen und KI-Assistenten angewiesen sind."
+      ]
+    },
+    {
+      "ueberschrift": "Anfragen, die schon alles enthalten",
+      "absaetze": [
+        "Viel Zeit geht nicht für die Anfrage selbst drauf, sondern für die Rückfragen danach: Wo genau, wie groß, wie dringend, gibt es ein Foto? Ein gutes Formular stellt diese Fragen vorab und lässt Bilder hochladen.",
+        "Wer möchte, geht einen Schritt weiter: Ein KI-Assistent nimmt Anfragen per WhatsApp oder am Telefon an, fragt nach, was fehlt, und trägt Terminwünsche ein. Website, WhatsApp, Telefon und Kalender arbeiten dann als ein System."
+      ]
+    },
+    {
+      "ueberschrift": "Was Sie beisteuern und wie es abläuft",
+      "absaetze": [
+        "Von Ihnen brauchen wir vor allem Fotos echter Arbeiten und ein Gespräch über Ihre Leistungen. Die Texte schreiben wir und stimmen sie mit Ihnen ab. Fotos aus dem Katalog verwenden wir nicht, weil sie nichts über Ihren Betrieb sagen.",
+        "Auf das erste Gespräch folgt ein Angebot, in dem der Leistungsumfang feststeht. Danach kommen Entwurf, Umsetzung und der Start unter Ihrer Adresse. Hatten Sie schon eine Website, leiten wir die alten Unterseiten um."
+      ]
+    }
+  ],
+  "beispiel": {
+    "titel": "Vom tropfenden Rohr zur fertigen Anfrage",
+    "text": "So kann der Weg eines Kunden aussehen, der abends einen Betrieb sucht, während Ihr Team längst Feierabend hat.",
+    "schritte": [
+      {
+        "system": "Suche",
+        "text": "Der Kunde sucht einen Installateur in seinem Ort und landet auf Ihrer Leistungsseite."
+      },
+      {
+        "system": "Website",
+        "text": "Er sieht Einsatzgebiet, Ablauf und Fotos ähnlicher Arbeiten und weiß: Der Betrieb passt."
+      },
+      {
+        "system": "Anfrage",
+        "text": "Das Formular fragt Ort, Anliegen und Wunschtermin ab. Zwei Fotos kommen dazu."
+      },
+      {
+        "system": "Büro",
+        "text": "Am Morgen liegt die Anfrage vollständig vor. Sie rufen vorbereitet zurück."
+      }
+    ]
+  },
+  "referenzen": [
+    {
+      "id": "reifencenter",
+      "text": "Ein Betrieb mit Werkstatt und Kundenverkehr: Die Website zeigt Leistungen, Preisliste mit Rechner und beide Standorte. Am Handy bleiben Anrufen und Termin immer unten erreichbar."
+    },
+    {
+      "id": "greenfix",
+      "text": "Ein Reparaturbetrieb aus Bremen: Kunden wählen die Reparatur aus und entscheiden, ob sie das Gerät einschicken oder vorbeibringen. Eine Website für ein Bau- oder Ausbaugewerk zeigen wir hier noch nicht."
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Haben Sie schon Websites für Handwerksbetriebe gebaut?",
+      "antwort": "Unsere veröffentlichten Referenzen sind Betriebe mit Werkstatt und Kundenverkehr, etwa ein Reifenservice und ein Reparaturbetrieb. Ein Bau- oder Ausbaugewerk ist noch nicht darunter. Was sich übertragen lässt, zeigen wir Ihnen im Gespräch an diesen Beispielen."
+    },
+    {
+      "frage": "Wir haben kaum gute Fotos. Was nun?",
+      "antwort": "Dann beginnen wir damit. Bilder vom Handy reichen oft, wenn sie bei Tageslicht und nach dem Aufräumen entstehen. Wir sagen Ihnen, welche Motive die Seite braucht, und bauen sie so, dass neue Fotos später leicht dazukommen."
+    },
+    {
+      "frage": "Kann die Website auch bei der Suche nach Mitarbeitern helfen?",
+      "antwort": "Ja. Eine eigene Seite für offene Stellen mit einem kurzen Bewerbungsweg planen wir auf Wunsch mit ein. Sie zeigt, wie es ist, bei Ihnen zu arbeiten, und nicht nur, wen Sie suchen."
+    },
+    {
+      "frage": "Was bringt mir die Website, wenn ich ausgelastet bin?",
+      "antwort": "Dann kann sie filtern, statt mehr Anfragen zu bringen: bestimmte Leistungen hervorheben, das Einsatzgebiet eingrenzen und Anfragen so abfragen, dass Sie schnell sehen, welche sich lohnen."
+    },
+    {
+      "frage": "Können wir Texte und Bilder später selbst ändern?",
+      "antwort": "Das legen wir vor dem Bau fest. Entweder bekommen Sie eine einfache Pflegemaske für Fotos und Texte, oder Sie schicken uns die Änderung, und wir setzen sie um."
+    }
+  ],
+  "abschluss": {
+    "titel": "Welche Aufträge möchten Sie häufiger bekommen?",
+    "text": "Erzählen Sie uns, welche Arbeiten Sie am liebsten machen und aus welchem Umkreis die Anfragen kommen sollen. Daraus ergibt sich, was Ihre Website zeigen und abfragen muss."
+  },
+  "verwandt": ["whatsapp-ki-fuer-handwerker", "in-ki-antworten-gefunden-werden", "unternehmenswebsite-kosten"],
+  "veroeffentlicht": "2026-12-26",
+  "quelle": "redaktion"
+}

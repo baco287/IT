@@ -4,11 +4,12 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import PageHeader from "./PageHeader";
 import BeitragZeilen from "./BeitragZeilen";
+import Anwendungsfaelle from "./Anwendungsfaelle";
 import Cta from "./Cta";
 import { container, textLink } from "./ui";
 import { COMPANY } from "@/lib/company";
 import { pageMeta } from "@/lib/seo";
-import { KATEGORIEN, beitraegeIn, seitenPfad, type Kategorie } from "@/lib/seiten";
+import { KATEGORIEN, alleSeiten, beitraegeIn, seitenPfad, type Kategorie } from "@/lib/seiten";
 
 /* Seite eines Ratgeber-Bereichs, z. B. /ratgeber/kuenstliche-intelligenz/. Entsteht von selbst,
    sobald ein Bereich drei Beiträge hat (hatBereichsseite in lib/seiten.ts). */
@@ -67,6 +68,21 @@ const TEXTE: Record<Kategorie, Text> = {
   },
 };
 
+/* Leistungen und Lösungen, deren Anwendungsfälle (Landingpages) zu einem Bereich gehören. Der
+   Bereich zeigt sie unter den Beiträgen: erst das Grundwissen, dann der bestimmte Fall. */
+const ANGEBOTE: Record<Kategorie, string[]> = {
+  "kuenstliche-intelligenz": ["/leistungen/ki-entwicklung", "/loesungen/ki-chatbots", "/loesungen/ki-agenten", "/loesungen/telefon-ki"],
+  automatisierung: ["/leistungen/prozessautomatisierung", "/loesungen/whatsapp-automatisierung", "/loesungen/termin-buchungssysteme"],
+  digitalisierung: ["/leistungen/digitalisierung", "/loesungen/business-tools"],
+  webentwicklung: ["/leistungen/webentwicklung"],
+  seo: ["/leistungen/seo-marketingautomatisierung"],
+  marketing: ["/loesungen/crm-automatisierung"],
+  softwareentwicklung: ["/leistungen/softwareentwicklung", "/loesungen/business-tools"],
+};
+
+const faelleIn = (k: Kategorie) =>
+  alleSeiten().filter((s) => s.art === "landingpage" && s.angebot !== undefined && ANGEBOTE[k].includes(s.angebot.replace(/\/$/, "")));
+
 const pfad = (k: Kategorie) => `/ratgeber/${k}/`;
 
 export const bereichMetadata = (k: Kategorie): Metadata =>
@@ -116,6 +132,11 @@ export default function RatgeberBereich({ k }: { k: Kategorie }) {
             </p>
           </div>
         </section>
+        <Anwendungsfaelle
+          seiten={faelleIn(k)}
+          tone="fog"
+          text="Vom Grundwissen zum bestimmten Fall: Seiten mit Beispielablauf und Referenz."
+        />
         <Cta />
       </main>
       <Footer />

@@ -1,0 +1,133 @@
+{
+  "slug": "ki-produktberater",
+  "art": "landingpage",
+  "suchbegriff": "KI-Produktberater",
+  "kurz": "KI-Produktberater",
+  "titel": "KI-Produktberater für Online-Shops: Beratung per Foto und Fragen",
+  "seitentitel": "KI-Produktberater für den Online-Shop",
+  "beschreibung": "Ein KI-Produktberater führt Kunden zur passenden Variante: per Foto, per Fragen oder im Chat. Mit Beispiel einer Farbberatung, die im Shop läuft.",
+  "einleitung": "Im Laden hilft eine Verkäuferin bei der Auswahl. Im Online-Shop bleiben Kunden mit zwanzig Varianten allein. Ein Produktberater übernimmt diese Beratung auf der Produktseite: mit Fragen, im Chat oder anhand eines Fotos.",
+  "zettel": {
+    "hand": "Welche Farbe passt zu mir??",
+    "zeile": "3 Vorschläge, 1 im Warenkorb",
+    "stand": "beraten"
+  },
+  "angebot": "/leistungen/ki-entwicklung",
+  "branche": "online-shops",
+  "abschnitte": [
+    {
+      "ueberschrift": "Wo Kunden im Shop ohne Beratung hängen bleiben",
+      "absaetze": [
+        "Manche Produkte lassen sich nicht aus einem Foto und einer Tabelle heraus wählen: Farben, die zum eigenen Ton passen müssen, Größen, Ausführungen, Zubehör, das nur zu bestimmten Geräten passt. Im Laden würde jemand fragen und zeigen.",
+        "Online raten Kunden, bestellen zwei Varianten zur Auswahl oder gar nicht. Oder sie schreiben dem Service und warten auf Antwort. Ein Produktberater stellt die Fragen der Verkäuferin dort, wo die Entscheidung fällt: auf der Produktseite."
+      ]
+    },
+    {
+      "ueberschrift": "Drei Arten von Produktberatern",
+      "absaetze": [
+        "Nicht jede Beratung braucht KI. Wir unterscheiden drei Stufen und empfehlen die einfachste, die Ihre Kunden ans Ziel bringt."
+      ],
+      "punkte": [
+        "Finder mit festen Fragen: wenige Klicks, danach eine Empfehlung nach festen Regeln, ganz ohne KI",
+        "Beratung im Chat: Kunden beschreiben in eigenen Worten, was sie suchen, die KI fragt nach und empfiehlt aus Ihrem Sortiment",
+        "Beratung per Foto: Kunden laden ein Bild hoch, die KI erkennt die Merkmale, auf die es ankommt, und schlägt passende Varianten vor"
+      ]
+    },
+    {
+      "ueberschrift": "Was der Berater über Ihre Produkte wissen muss",
+      "absaetze": [
+        "Jede Empfehlung steht und fällt mit den Produktdaten. Der Berater braucht zu jedem Artikel die Merkmale, nach denen eine Fachkraft entscheiden würde, in einer Form, die sich vergleichen lässt.",
+        "Diese Merkmale pflegen Sie in einer Tabelle, die in den Shop übertragen wird. Kommt ein Artikel dazu, bekommt er seine Merkmale und ist sofort Teil der Beratung. Preis und Lagerbestand kommen direkt aus dem Shop, damit nichts empfohlen wird, was nicht lieferbar ist."
+      ]
+    },
+    {
+      "ueberschrift": "So läuft eine Beratung per Foto ab",
+      "absaetze": [
+        "Vor der Analyse stimmt die Kundin der Verarbeitung zu. Dann prüft der Berater zuerst das Foto selbst: Ist es zu dunkel oder unscharf, bittet er um ein neues, statt eine unsichere Empfehlung zu geben.",
+        "Danach nennt er die passendsten Varianten mit einer kurzen Begründung, zeigt Preis und Verfügbarkeit und legt den Artikel auf Wunsch in den Warenkorb. Wer es etwas heller, dunkler, wärmer oder kühler möchte, bekommt neue Vorschläge, ohne ein weiteres Foto hochzuladen."
+      ]
+    },
+    {
+      "ueberschrift": "Lernen aus den Korrekturen von Fachleuten",
+      "absaetze": [
+        "Eine KI liegt nicht immer richtig. Deshalb können Fachleute aus Ihrem Team Empfehlungen korrigieren. Diese Korrekturen dienen als Lernbeispiele und fließen in die nächsten Empfehlungen ein.",
+        "So kommt das Wissen Ihrer erfahrenen Beraterinnen und Berater in den Shop, auch wenn gerade niemand von ihnen am Rechner sitzt."
+      ]
+    },
+    {
+      "ueberschrift": "Wann sich ein KI-Berater lohnt und wann nicht",
+      "absaetze": [
+        "Er lohnt sich, wenn die Auswahl für Kunden wirklich schwierig ist, wenn falsche Entscheidungen zu Rücksendungen führen und wenn Ihr Sortiment so groß ist, dass eine Empfehlung einen Unterschied macht.",
+        "Er lohnt sich nicht bei wenigen, selbsterklärenden Produkten. Dort reichen gute Fotos, eine klare Vergleichstabelle oder ein Finder mit drei Fragen. Auch das bauen wir, und es ist schneller fertig."
+      ]
+    },
+    {
+      "ueberschrift": "Einwilligung, Fotos und laufende Kosten",
+      "absaetze": [
+        "Mit Fotos von Kunden gehen wir sparsam um. Wir bauen den Berater so, dass vor der Analyse eine Einwilligung eingeholt wird und das Foto danach nicht gespeichert bleibt. Welcher KI-Anbieter arbeitet und an welchem Ort, halten wir fest, bevor der Berater in den Shop kommt.",
+        "Jede Analyse verursacht Kosten beim KI-Anbieter. Wie hoch sie bei Ihrem Sortiment ausfallen, rechnen wir vorab mit Ihnen durch, damit es später keine Überraschung gibt."
+      ]
+    }
+  ],
+  "beispiel": {
+    "titel": "Vom Foto zur passenden Variante im Warenkorb",
+    "text": "So kann eine Beratung auf der Produktseite ablaufen, wenn die Wahl von einem Merkmal abhängt, das Kunden selbst schwer einschätzen.",
+    "schritte": [
+      {
+        "system": "Produktseite",
+        "text": "Die Kundin öffnet die Beratung, stimmt der Analyse zu und lädt ein Foto hoch."
+      },
+      {
+        "system": "Foto-Check",
+        "text": "Der Berater prüft Licht und Schärfe und bittet bei Bedarf um ein neues Bild."
+      },
+      {
+        "system": "Analyse",
+        "text": "Die KI erkennt die Merkmale und vergleicht sie mit den gepflegten Produktdaten."
+      },
+      {
+        "system": "Empfehlung",
+        "text": "Drei Varianten mit Begründung, Preis und Lagerbestand. Ein Klick legt die Wahl in den Warenkorb."
+      }
+    ]
+  },
+  "referenzen": [
+    {
+      "id": "ki-farbberatung",
+      "text": "Läuft direkt im Shopify-Theme von Hairvenly: Kundinnen laden ein Foto hoch, die KI erkennt Helligkeit, Unterton und Farbverlauf und empfiehlt passende Extensions. Korrekturen von Friseurinnen dienen als Lernbeispiele."
+    },
+    {
+      "id": "hairvenly",
+      "text": "Der Shop selbst führt mit einem Methoden-Finder und einer Farbauswahl aus echten Fotos zur passenden Variante. Dazu kommt die Beratung per WhatsApp."
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Für welche Produkte eignet sich eine Beratung per Foto?",
+      "antwort": "Für alles, bei dem ein Bild die Entscheidung trägt: Farben, die zu Haut, Haar oder Einrichtung passen sollen, oder Teile, die zu einem vorhandenen Gegenstand passen müssen. Ob Ihre Produkte dazugehören, testen wir vorab mit einigen Beispielbildern."
+    },
+    {
+      "frage": "Wie zuverlässig sind die Empfehlungen?",
+      "antwort": "Das hängt von den Produktdaten und von der Qualität der Fotos ab. Deshalb prüft der Berater das Foto vorab, begründet jede Empfehlung und lässt sich von Fachleuten korrigieren. Eine Zusage über eine bestimmte Trefferquote geben wir nicht."
+    },
+    {
+      "frage": "Müssen wir dafür unseren Shop umbauen?",
+      "antwort": "Nein. Der Berater wird als eigener Baustein in die Produktseite eingebunden. Bei Shopify geschieht das im Theme, bei anderen Systemen hängt der Weg von deren Möglichkeiten ab."
+    },
+    {
+      "frage": "Was passiert mit den Fotos der Kunden?",
+      "antwort": "Vor der Analyse wird die Einwilligung eingeholt. Das Foto dient nur der Analyse und wird danach nicht gespeichert. Die Einzelheiten zu Anbieter und Verarbeitung halten wir vor dem Start schriftlich fest."
+    },
+    {
+      "frage": "Kann ich die Beratung ausprobieren?",
+      "antwort": "Ja. Die Farbberatung gibt es auf dieser Website als Live-Demo mit Beispieldaten. Der Verweis steht weiter oben bei den Referenzen."
+    }
+  ],
+  "abschluss": {
+    "titel": "Bei welchem Produkt fragen Ihre Kunden am meisten?",
+    "text": "Nennen Sie uns die Produktgruppe, bei der Kunden am häufigsten unsicher sind oder zurückschicken. Wir schätzen ein, ob ein Finder mit Fragen reicht oder eine KI-Beratung sinnvoll ist."
+  },
+  "verwandt": ["ki-chatbot-fuer-online-shops", "shopify-shop-erstellen", "shopify-automatisierung"],
+  "veroeffentlicht": "2026-12-26",
+  "quelle": "redaktion"
+}

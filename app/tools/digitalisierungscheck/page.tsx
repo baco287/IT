@@ -33,6 +33,7 @@ export default function Page() {
         { q: "Für welche Betriebe ist der Check gedacht?", a: "Für kleine und mittlere Betriebe, in denen dieselben Menschen Kunden, Büro und Technik im Blick behalten müssen. Für Konzerne ist er zu grob." },
         { q: "Wir haben fast überall Nein. Ist das schlimm?", a: "Nein, das ist häufig der Grund, einen solchen Check zu machen. Wichtig ist nur, nicht alles gleichzeitig anzufangen. Nehmen Sie den vorgeschlagenen Bereich und darin eine einzige Sache." },
       ]}
+      weiter={["excel-durch-eigene-software-ersetzen", "online-rechner-programmieren-lassen", "standardsoftware-oder-eigene-software"]}
     >
       <Check />
     </ToolRahmen>

@@ -1,14 +1,18 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import PageHeader from "../PageHeader";
 import Faq from "../Faq";
 import Cta from "../Cta";
-import { SplitSection, container } from "../ui";
+import { SplitSection, container, rowLink } from "../ui";
 import { COMPANY } from "@/lib/company";
+import { firstSentence } from "@/lib/offers";
+import { alleSeiten, seitenPfad } from "@/lib/seiten";
+import { BA_KURZ, BA_NAME, BA_PFAD } from "@/lib/business-ai";
 
-/** Gemeinsamer Rahmen der Werkzeuge: kurzer Kopf, Werkzeug, Erklärung, Fragen */
-export default function ToolRahmen({ pfad, name, titel, intro, beschreibung, erklaerTitel, erklaerText, erklaerung, fragen, children }: {
+/** Gemeinsamer Rahmen der Werkzeuge: kurzer Kopf, Werkzeug, Erklärung, Fragen, passende Seiten */
+export default function ToolRahmen({ pfad, name, titel, intro, beschreibung, erklaerTitel, erklaerText, erklaerung, fragen, weiter = [], children }: {
   pfad: string;
   name: string;
   titel: string;
@@ -18,9 +22,19 @@ export default function ToolRahmen({ pfad, name, titel, intro, beschreibung, erk
   erklaerText: string;
   erklaerung: { title: string; text: string }[];
   fragen: { q: string; a: string }[];
+  /** Slugs aus inhalte/seiten/, die zum Werkzeug passen. Stehen mit Business AI unter „Passt dazu“. */
+  weiter?: string[];
   children: ReactNode;
 }) {
   const url = `${COMPANY.url}${pfad}`;
+  const seiten = alleSeiten();
+  const passend = [
+    ...weiter.flatMap((slug) => {
+      const s = seiten.find((x) => x.slug === slug);
+      return s ? [{ href: seitenPfad(s).replace(/\/$/, ""), name: s.kurz, text: firstSentence(s.einleitung) }] : [];
+    }),
+    { href: BA_PFAD, name: BA_NAME, text: BA_KURZ },
+  ];
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -67,6 +81,30 @@ export default function ToolRahmen({ pfad, name, titel, intro, beschreibung, erk
           </dl>
         </SplitSection>
         <Faq items={fragen} title="Fragen dazu" />
+        <section aria-labelledby="weiter-heading" className="on-dark border-t border-edge bg-night">
+          <div className={`${container} py-16 lg:py-20`}>
+            <h2 id="weiter-heading" className="text-[1.6rem] text-white sm:text-[1.8rem]">
+              Passt dazu
+            </h2>
+            <ul className="mt-8 border-t border-edge">
+              {passend.map((z) => (
+                <li
+                  key={z.href}
+                  className="group relative grid gap-x-10 gap-y-1 border-b border-edge py-5 transition-colors duration-300 hover:bg-night-2 md:grid-cols-[17rem_minmax(0,1fr)] md:items-baseline md:px-3"
+                >
+                  <h3 className="text-[1.25rem] text-white">
+                    <Link href={z.href} className={`group/link py-1 ${rowLink}`}>
+                      <span className="inline-block transition-[transform,color] duration-300 group-hover/link:translate-x-1.5 group-hover/link:text-signal motion-reduce:transition-none">
+                        {z.name}
+                      </span>
+                    </Link>
+                  </h3>
+                  <p className="text-[15.5px] leading-relaxed text-haze">{z.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
         <Cta title="Sprechen wir über Ihren Betrieb." />
       </main>
       <Footer />

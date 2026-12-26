@@ -22,7 +22,14 @@ export function ueberschneidung(begriff, bestand, ausser = null) {
   return beste;
 }
 
-export function bewerten(kw, { messwerte, bestand, gewichte }) {
+/* Veröffentlichte Referenzen je Leistung (inhalte/fakten.json, Feld „leistungen“) */
+export function belegeJeLeistung(referenzen = []) {
+  const je = {};
+  for (const r of referenzen) for (const pfad of r.leistungen ?? []) (je[pfad] ??= []).push(r.name);
+  return je;
+}
+
+export function bewerten(kw, { messwerte, bestand, gewichte, belege = null }) {
   const gemessen = (art) => messwerte.filter((m) => m.art === art);
   const teile = {};
 
@@ -51,12 +58,22 @@ export function bewerten(kw, { messwerte, bestand, gewichte }) {
   teile.wettbewerb = schwierigkeit === undefined ? { wert: null, herkunft: "unbekannt", text: "keine Messwerte" } : { wert: 1 - schwierigkeit / 100, herkunft: "gemessen", text: `Schwierigkeit ${schwierigkeit} von 100` };
   teile.aufwand = { wert: kw.ziel_art === "ratgeber" ? 0.8 : 0.6, herkunft: "Regel", text: kw.ziel_art === "ratgeber" ? "ein Beitrag" : "eine Landingpage" };
 
+  /* Beleg: Kann QonteX zu dieser Leistung etwas Veröffentlichtes zeigen? Ohne Referenz bleibt eine
+     Seite allgemein, deshalb zählt ein Thema mit Beleg mehr. Zwei Referenzen sind die volle Punktzahl. */
+  if (!belege) teile.beleg = { wert: null, herkunft: "unbekannt", text: "Referenzen nicht geladen" };
+  else {
+    const namen = (kw.angebot && belege[kw.angebot]) || [];
+    teile.beleg = namen.length
+      ? { wert: namen.length > 1 ? 1 : 0.7, herkunft: "Regel", text: `Referenz vorhanden: ${namen.slice(0, 3).join(", ")}` }
+      : { wert: 0, herkunft: "Regel", text: kw.angebot ? "keine veröffentlichte Referenz zu dieser Leistung" : "keiner Leistung zugeordnet, also keine Referenz" };
+  }
+
   let punkte = 0;
   let bekannt = 0;
   let gesamt = 0;
   for (const [name, gewicht] of Object.entries(gewichte)) {
     gesamt += gewicht;
-    if (teile[name].wert === null) continue;
+    if (!teile[name] || teile[name].wert === null) continue;
     bekannt += gewicht;
     punkte += gewicht * teile[name].wert;
   }
@@ -82,12 +99,13 @@ function clusterZuordnen(k) {
 export function priorisieren(k) {
   const { db, einstellungen } = k;
   const bestand = k.website.bestand();
+  const belege = belegeJeLeistung(k.website.fakten?.referenzen);
   db.buchen(() => clusterZuordnen(k));
   let abgedeckt = 0;
   const offen = db.alle("SELECT * FROM keywords WHERE status IN ('offen','abgedeckt')");
   db.buchen(() => {
     for (const kw of offen) {
-      const b = bewerten(kw, { messwerte: db.alle("SELECT * FROM keyword_messwerte WHERE keyword_id = ?", kw.id), bestand, gewichte: einstellungen.gewichte });
+      const b = bewerten(kw, { messwerte: db.alle("SELECT * FROM keyword_messwerte WHERE keyword_id = ?", kw.id), bestand, gewichte: einstellungen.gewichte, belege });
       if (b.ueberschneidung) abgedeckt++;
       db.tun(
         "UPDATE keywords SET punkte = ?, datenlage = ?, bewertung = ?, ueberschneidung = ?, status = ?, ziel_seite = COALESCE(?, ziel_seite), bewertet = ? WHERE id = ?",

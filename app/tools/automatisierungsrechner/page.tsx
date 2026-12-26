@@ -35,6 +35,7 @@ export default function Page() {
         { q: "Woher weiß ich, was die Lösung kosten würde?", a: "Das steht erst im Angebot. Bis dahin hilft die Gegenprobe: Tragen Sie verschiedene Beträge ein und sehen Sie, bis wohin es sich für Sie noch trägt." },
         { q: "Welche Aufgabe soll ich zuerst durchrechnen?", a: "Die, über die im Team am meisten gestöhnt wird und die trotzdem immer gleich abläuft. Oft ist das das Übertragen von Anfragen oder das Schreiben von Rechnungen." },
       ]}
+      weiter={["online-rechner-programmieren-lassen", "welche-prozesse-automatisieren", "prozessautomatisierung-kosten"]}
     >
       <Rechner />
     </ToolRahmen>

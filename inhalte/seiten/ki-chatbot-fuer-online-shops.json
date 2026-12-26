@@ -1,0 +1,131 @@
+{
+  "slug": "ki-chatbot-fuer-online-shops",
+  "art": "landingpage",
+  "suchbegriff": "KI-Chatbot für Online-Shops",
+  "kurz": "KI-Chatbot für Online-Shops",
+  "titel": "KI-Chatbot für Online-Shops: Beratung und Bestellstatus im Chat",
+  "seitentitel": "KI-Chatbot für Online-Shops entwickeln lassen",
+  "beschreibung": "Ein KI-Chatbot beantwortet Fragen zu Produkten, Lager und Bestellungen auf Instagram, WhatsApp und im Shop. Heikle Fälle gehen mit Entwurf ans Team.",
+  "einleitung": "Ist das noch auf Lager, passt die Farbe, wo bleibt mein Paket? Ein KI-Chatbot mit Zugriff auf Ihren Shop beantwortet solche Fragen sofort und übergibt an Ihr Team, sobald es heikel wird.",
+  "zettel": {
+    "hand": "Insta: 14 Nachrichten offen!!",
+    "zeile": "12 beantwortet, 2 beim Team",
+    "stand": "sortiert"
+  },
+  "angebot": "/loesungen/ki-chatbots",
+  "branche": "online-shops",
+  "abschnitte": [
+    {
+      "ueberschrift": "Dieselben Fragen, jeden Tag, auf mehreren Kanälen",
+      "absaetze": [
+        "Kunden eines Online-Shops fragen dort, wo sie gerade sind: per Direktnachricht auf Instagram, per WhatsApp, über das Kontaktformular. Die Fragen ähneln sich. Welche Variante passt zu mir, ist der Artikel lieferbar, wann kommt meine Bestellung?",
+        "Wer das von Hand beantwortet, sucht für jede Nachricht im Shop nach Produkt, Lagerbestand oder Bestellnummer. Bleiben Nachrichten über Nacht liegen, wartet der Kunde, und mancher kauft in der Zwischenzeit woanders."
+      ]
+    },
+    {
+      "ueberschrift": "Was der Chatbot im Shop nachschlagen kann",
+      "absaetze": [
+        "Ein Chatbot für einen Shop ist nur so gut wie sein Zugriff auf die Daten. Wir verbinden ihn mit dem Shop-System, damit er nicht rät, sondern nachsieht."
+      ],
+      "punkte": [
+        "Produkte mit Varianten, Preisen und Lagerbestand",
+        "Bestellungen mit Status und Sendungsnummer",
+        "Regeln Ihres Teams, etwa zu Versand, Rückgabe und Pflege",
+        "Termine, wenn Ihr Shop auch Beratung oder Abholung anbietet",
+        "Wartelisten für Artikel, die gerade nicht lieferbar sind"
+      ]
+    },
+    {
+      "ueberschrift": "Drei Betriebsarten: automatisch, mit Freigabe, von Hand",
+      "absaetze": [
+        "Sie entscheiden, wie viel der Chatbot allein darf. In der ersten Betriebsart antwortet er selbst. In der zweiten schreibt er einen Entwurf, und jemand aus dem Team gibt ihn frei. In der dritten übernimmt das Team das Gespräch ganz.",
+        "Sinnvoll ist, mit Freigabe zu beginnen und einzelne Themen erst dann auf automatisch zu stellen, wenn die Entwürfe über längere Zeit gestimmt haben. Ein Not-Aus schaltet alle automatischen Antworten mit einem Klick ab."
+      ]
+    },
+    {
+      "ueberschrift": "Was an einen Menschen geht",
+      "absaetze": [
+        "Reklamationen, Anfragen von Händlern, Kulanz und alles, was Ärger bedeutet, gehört zu einem Menschen. Der Chatbot erkennt solche Fälle, antwortet nicht selbst und legt sie dem Team mit Verlauf und Entwurf vor.",
+        "Er gibt sich als KI zu erkennen. Und er sagt offen, wenn er etwas nicht weiß, statt eine Antwort zu erfinden. Vor dem Senden durchläuft jede Antwort Prüfschritte, zum Beispiel ob genannte Produkte und Bestände zu den Daten im Shop passen."
+      ]
+    },
+    {
+      "ueberschrift": "Fertige Chatbot-App oder eigene Entwicklung?",
+      "absaetze": [
+        "Für Shops gibt es fertige Chatbot-Apps, die sich schnell einrichten lassen. Wenn Sie vor allem Standardfragen auf der Website beantworten wollen, ist das oft der richtige Anfang.",
+        "Eine eigene Entwicklung lohnt sich, wenn der Chatbot auf Instagram und WhatsApp arbeiten soll, wenn er Daten kennen muss, die nicht im Shop stehen, wenn Ihr Team Entwürfe freigeben will oder wenn die Beratung zu Ihren Produkten Fachwissen braucht."
+      ]
+    },
+    {
+      "ueberschrift": "Woher der Chatbot sein Wissen nimmt",
+      "absaetze": [
+        "Die Grundlage sind Ihre Produktdaten und die Regeln Ihres Teams. Dazu kommen frühere Gespräche: Sie zeigen, welche Fragen wirklich gestellt werden und in welchem Ton Ihr Team antwortet.",
+        "Im Betrieb lernt der Chatbot weiter. Antworten, die Ihr Team häufig von Hand gibt, schlägt er als neues Wissen vor. Übernommen wird nur, was Sie bestätigen."
+      ]
+    },
+    {
+      "ueberschrift": "Datenschutz und laufende Kosten",
+      "absaetze": [
+        "Vor dem Start legen wir mit Ihnen fest, welche Daten der Chatbot verarbeitet, welcher KI-Anbieter eingesetzt wird und wo die Verarbeitung stattfindet. Instagram und WhatsApp werden über die offizielle Schnittstelle von Meta angebunden.",
+        "Jede Antwort einer KI verursacht laufende Kosten beim KI-Anbieter. Eine Statistik zeigt diese Kosten je Gespräch, damit Sie sehen, was der Chatbot leistet und was er verbraucht."
+      ]
+    }
+  ],
+  "beispiel": {
+    "titel": "Eine Frage zur Bestellung, abends um zehn",
+    "text": "So kann ein Gespräch laufen, in dem der Chatbot erst selbst antwortet und dann an das Team übergibt.",
+    "schritte": [
+      {
+        "system": "Instagram",
+        "text": "Eine Kundin fragt per Direktnachricht, wann ihre Bestellung ankommt."
+      },
+      {
+        "system": "Chatbot",
+        "text": "Er findet die Bestellung im Shop und nennt Status und Sendungsnummer."
+      },
+      {
+        "system": "Rückfrage",
+        "text": "Die Kundin möchte die Adresse ändern. Der Chatbot schreibt einen Entwurf und übergibt."
+      },
+      {
+        "system": "Team",
+        "text": "Am Morgen liegt der Fall mit Verlauf und Entwurf vor. Ein Klick gibt die Antwort frei."
+      }
+    ]
+  },
+  "referenzen": [
+    {
+      "id": "ki-chatbot",
+      "text": "Für Hairvenly gebaut, angebunden an Instagram und WhatsApp über die offizielle Schnittstelle von Meta. Grundlage war die Auswertung von über 3.000 echten Kundengesprächen. Die Live-Demo zeigt den Posteingang mit Beispieldaten, ohne echte KI."
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Merken Kunden, dass sie mit einer KI schreiben?",
+      "antwort": "Ja, und das soll so sein. Der Chatbot gibt sich als KI-Assistent zu erkennen. Möchte jemand lieber mit einer Person aus Ihrem Team schreiben, gibt der Chatbot das Gespräch dorthin ab."
+    },
+    {
+      "frage": "Was passiert, wenn der Chatbot etwas Falsches antwortet?",
+      "antwort": "Das Risiko senken drei Dinge: Er schlägt Daten im Shop nach, statt zu raten. Jede Antwort durchläuft Prüfschritte. Und heikle Themen laufen über die Freigabe durch Ihr Team. Ganz ausschließen lässt sich ein Fehler nicht, deshalb gibt es den Not-Aus."
+    },
+    {
+      "frage": "Mit welchem Shop-System arbeitet der Chatbot?",
+      "antwort": "Gebaut haben wir ihn für einen Shopify-Shop. Andere Systeme lassen sich anbinden, wenn sie Produkte und Bestellungen über eine Schnittstelle bereitstellen."
+    },
+    {
+      "frage": "Welche KI steckt dahinter?",
+      "antwort": "Im Projekt für Hairvenly arbeitet Claude von Anthropic. Welches Modell bei Ihnen passt, entscheiden wir nach Aufgabe, Kosten und Datenschutz und halten es vor dem Start fest."
+    },
+    {
+      "frage": "Wie viel Arbeit hat unser Team mit der Einrichtung?",
+      "antwort": "Wir brauchen von Ihnen die Regeln zu Versand, Rückgabe und Beratung und, wenn möglich, frühere Gespräche als Vorlage. Danach prüft Ihr Team in einer Testphase die Entwürfe. Je genauer diese Rückmeldung ausfällt, desto treffender werden die Antworten."
+    }
+  ],
+  "abschluss": {
+    "titel": "Welche Fragen beantwortet Ihr Team jeden Tag neu?",
+    "text": "Schicken Sie uns die zehn häufigsten Kundenfragen aus Ihrem Shop. Wir sagen Ihnen, welche davon ein Chatbot zuverlässig übernehmen kann und welche bei Ihrem Team bleiben sollten."
+  },
+  "verwandt": ["ki-produktberater", "shopify-automatisierung", "chatbot-oder-ki-agent", "whatsapp-business-regeln"],
+  "veroeffentlicht": "2026-12-26",
+  "quelle": "redaktion"
+}

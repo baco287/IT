@@ -22,6 +22,8 @@ export type ShopLeistung = {
   titel: string;
   nutzen: string;
   punkte: string[];
+  /** Eigene Unterseite zu dieser Leistung, sobald es sie gibt (Plan: docs/SHOPIFY-SEITE.md) */
+  mehr?: { href: string; label: string };
 };
 
 export const SHOP_LEISTUNGEN: ShopLeistung[] = [
@@ -38,6 +40,7 @@ export const SHOP_LEISTUNGEN: ShopLeistung[] = [
       "Zahlungs- und Versandintegration",
       "Technische Einrichtung",
     ],
+    mehr: { href: "/shopify-shop-erstellen", label: "So entsteht Ihr Shop" },
   },
   {
     id: "redesign",
@@ -95,6 +98,7 @@ export const SHOP_LEISTUNGEN: ShopLeistung[] = [
       "Bestellautomatisierung",
       "Automatisierte Berichterstattung",
     ],
+    mehr: { href: "/shopify-automatisierung", label: "Mehr zur Shopify-Automatisierung" },
   },
   {
     id: "migration",

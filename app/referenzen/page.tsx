@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { StaticImageData } from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import BrowserFrame from "@/components/BrowserFrame";
 import Cta from "@/components/Cta";
 import { btnGhostLightLg, btnSolidLg, container, textLink } from "@/components/ui";
-import { REFERENZEN } from "@/lib/referenzen";
+import { PROJEKTE, REFERENZEN } from "@/lib/referenzen";
 import { pageMeta } from "@/lib/seo";
-import finanzCockpit from "@/public/images/projekte/finanz-cockpit/finanzen-desktop.webp";
-import kiChatbot from "@/public/images/projekte/ki-chatbot/posteingang-desktop.webp";
-import kiFarbberatung from "@/public/images/projekte/ki-farbberatung/ergebnis-desktop.webp";
-import packplatz from "@/public/images/projekte/packplatz/packen-desktop.webp";
 
-/* Übersicht der echten Referenzen. Websites: lib/referenzen.ts (auch von /bremen/ benutzt).
-   Software-Projekte: echte Projekte, gezeigt mit Beispieldaten (Hinweis auf der Projektseite). */
+/* Übersicht der echten Referenzen. Websites und Software-Projekte stehen in lib/referenzen.ts
+   (auch von /bremen/, den Branchenseiten und den Landingpages benutzt). */
 
 export const metadata: Metadata = pageMeta({
   title: "Referenzen: Software und Websites",
@@ -23,47 +18,6 @@ export const metadata: Metadata = pageMeta({
     "Software und Websites von QonteX: KI-Chatbot, Farbberatung, Packplatz und Finanz-Cockpit für Hairvenly, dazu vier Websites, alle online.",
   path: "/referenzen/",
 });
-
-type Projekt = { name: string; what: string; text: string; image: StaticImageData; address: string; page: string; demo?: string };
-
-const PROJEKTE: Projekt[] = [
-  {
-    name: "KI-Chatbot für Instagram und WhatsApp",
-    what: "Software · für Hairvenly, gezeigt mit Beispieldaten",
-    text: "Beantwortet Kundenfragen in Sekunden, empfiehlt Produkte, findet Bestellungen und bucht Termine. Heikle Fälle landen mit fertigem Entwurf beim Team.",
-    image: kiChatbot,
-    address: "Chat-Posteingang · Demo",
-    page: "/referenzen/ki-chatbot/",
-    demo: "/live-demo/chatbot/",
-  },
-  {
-    name: "KI-Farbberatung per Foto",
-    what: "Software · für Hairvenly, gezeigt mit Beispieldaten",
-    text: "Kundinnen laden ein Foto hoch, die KI erkennt Helligkeit, Unterton und Farbverlauf und empfiehlt die passenden Extensions. Lernt aus den Korrekturen von Friseurinnen.",
-    image: kiFarbberatung,
-    address: "Farbberatung im Shop · Demo",
-    page: "/referenzen/ki-farbberatung/",
-    demo: "/live-demo/farbberatung/",
-  },
-  {
-    name: "Packplatz mit Scanner",
-    what: "Software · für Hairvenly, gezeigt mit Beispieldaten",
-    text: "Jeder Artikel wird vor dem Versand gegen die Shopify-Bestellung gescannt. Falsche Ware fällt am Tisch auf, jedes Paket bekommt ein Beweisfoto.",
-    image: packplatz,
-    address: "Packplatz · Demo",
-    page: "/referenzen/packplatz/",
-    demo: "/live-demo/packplatz/",
-  },
-  {
-    name: "Finanz-Cockpit mit Liquiditätsvorschau",
-    what: "Software · für Hairvenly, gezeigt mit Beispieldaten",
-    text: "Kontostand der nächsten Monate mit allen Zahlungen und Steuerterminen, Umsatzsteuer Monat für Monat, Steuer-Hochrechnung und Gesundheits-Check.",
-    image: finanzCockpit,
-    address: "Finanz-Cockpit · Demo",
-    page: "/referenzen/finanz-cockpit/",
-    demo: "/live-demo/liquiditaet/",
-  },
-];
 
 export default function ReferenzenPage() {
   return (

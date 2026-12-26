@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { IT_OFFERS, LEISTUNGEN, LOESUNGEN, offerHref } from "@/lib/offers";
 import { brancheBySlug } from "@/lib/branchen";
+import { BELEG_IDS } from "@/lib/referenzen";
 import {
   KATEGORIEN,
   istKategorie,
@@ -35,6 +36,15 @@ function belegteAdressen() {
     .map((e) => e.name);
 }
 
+/* Referenzen, die eine Landingpage nennen darf: die ids aus dem Faktenblatt (dieselbe Quelle wie
+   für den SEO-Agenten). Jede davon muss es auch in lib/referenzen.ts geben, sonst fehlt das Bild. */
+function erlaubteReferenzen(): string[] {
+  const fakten = JSON.parse(fs.readFileSync(path.join(process.cwd(), "inhalte", "fakten.json"), "utf8")) as {
+    referenzen: { id?: string }[];
+  };
+  return fakten.referenzen.map((r) => r.id).filter((id): id is string => Boolean(id));
+}
+
 let zwischenspeicher: Seite[] | null = null;
 
 export function alleSeiten(): Seite[] {
@@ -45,10 +55,12 @@ export function alleSeiten(): Seite[] {
   const seiten = dateien.map((d) => JSON.parse(fs.readFileSync(path.join(ORDNER, d), "utf8")) as Seite);
 
   const belegt = belegteAdressen();
+  const referenzen = erlaubteReferenzen();
   const fehler = [
     ...seiten.flatMap((s) =>
-      pruefeSeite(s, { andere: seiten.filter((a) => a !== s), angebote, belegt }).map((x) => `${s.slug}: ${x}`)
+      pruefeSeite(s, { andere: seiten.filter((a) => a !== s), angebote, belegt, referenzen }).map((x) => `${s.slug}: ${x}`)
     ),
+    ...referenzen.filter((id) => !BELEG_IDS.includes(id)).map((id) => `inhalte/fakten.json: Referenz „${id}“ fehlt in lib/referenzen.ts.`),
     ...seiten.filter((s) => s.branche && !brancheBySlug(s.branche)).map((s) => `${s.slug}: Branche „${s.branche}“ gibt es nicht.`),
     ...pruefeBestand(seiten),
   ];

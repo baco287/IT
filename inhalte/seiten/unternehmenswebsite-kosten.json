@@ -118,11 +118,7 @@
       "antwort": "Nach dem Erstgespräch und einer kurzen Analyse. Dann wissen wir, welche Seiten, Inhalte und Funktionen Sie brauchen, und Sie erhalten ein Angebot mit festem Leistungsumfang. Pauschalpreise vorab nennen wir nicht, weil sie ohne diese Klärung wenig aussagen."
     }
   ],
-  "verwandt": [
-    "website-relaunch-google",
-    "standardsoftware-oder-eigene-software",
-    "in-ki-antworten-gefunden-werden"
-  ],
+  "verwandt": ["website-fuer-handwerker", "website-fuer-kfz-werkstatt", "website-relaunch-google", "standardsoftware-oder-eigene-software", "in-ki-antworten-gefunden-werden"],
   "slug": "unternehmenswebsite-kosten",
   "art": "ratgeber",
   "quelle": "redaktion"

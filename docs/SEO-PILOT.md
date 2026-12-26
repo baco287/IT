@@ -24,6 +24,10 @@ Der frühere Ablauf, bei dem Claude montags und donnerstags ohne Freigabe eine S
 
 Ratgeber erscheinen unter `/ratgeber/<slug>/`, Landingpages unter `/<slug>/`. Ein Bereich des Ratgebers bekommt eine eigene Seite, sobald er mindestens drei Beiträge hat.
 
+Seit 26.12.2026 können Landingpages einen Beispielablauf, echte Referenzen, einen Verweis auf QonteX Business AI und einen eigenen Schluss tragen. Felder, Verlinkung und der Themenaufbau der ganzen Website stehen in [LANDINGPAGES.md](LANDINGPAGES.md).
+
+In `inhalte/themen.json` stehen nur Themen, zu denen es noch keine Seite gibt. Shopify-Themen stehen dort bewusst nicht, sie entstehen von Hand ([SHOPIFY-SEITE.md](SHOPIFY-SEITE.md)).
+
 ## Von Hand prüfen
 
 ```bash
@@ -42,6 +46,7 @@ Der erste Befehl prüft die Texte, der zweite die Live-Seite. Mit `-- --lokal` p
 - Keine Kunden, Bewertungen oder Zahlen, die nicht in `inhalte/fakten.json` stehen.
 - Fremde Fakten nur mit Quelle, Vorschriften nur mit amtlicher Quelle.
 - Beispiele sind als Beispiele erkennbar.
+- Eine Referenz auf einer Landingpage braucht eine `id` aus `lib/referenzen.ts`. Dieselbe `id` steht in `inhalte/fakten.json`, dort mit dem Feld `leistungen` (auf welchen Leistungsseiten das Projekt schon gezeigt wird).
 - Das Aktualisierungsdatum ändert sich nur, wenn sich der Inhalt ändert.
 
 ## Keine Seiten für einzelne Städte

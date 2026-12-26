@@ -458,6 +458,17 @@ export const BA_ANFRAGE = {
 /** Vorauswahl, die Knöpfe der Seite an das Formular schicken (Ereignis „qx-ba-anfrage“) */
 export type AnfrageVorauswahl = { modell?: string; rechner?: string };
 
+/** Wo Business AI an einer Branche durchgespielt wird: Branchenseiten und Landingpages.
+    Steht unter den Fragen der Produktseite. Neue Branche mit Terminen und Anfragen: hier eintragen. */
+export const BA_BRANCHEN = {
+  einstieg: "Wie das in einer Branche aussieht, zeigen wir an Beispielen:",
+  liste: [
+    { href: "/branchen/handwerk", name: "Handwerk" },
+    { href: "/branchen/kfz-werkstaetten", name: "Kfz-Werkstätten und Reifenservice" },
+    { href: "/terminbuchung-whatsapp-friseur", name: "Terminbuchung für Friseure" },
+  ],
+} as const;
+
 /** Ein Satz zum Produkt für Verweise von anderen Seiten (Sie-Form, weil die übrige Website siezt) */
 export const BA_KURZ =
   "Webseite, Sichtbarkeit bei Google, Kalender, WhatsApp-Agent und Telefonassistent als ein System, in drei Modellen. Mit Simulation und Rechner zum Ausprobieren.";

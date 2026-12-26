@@ -127,11 +127,7 @@
       "antwort": "Für eine erste Einschätzung reichen eine Liste der beteiligten Programme, grobe Fallzahlen und einige Beispiele für typische Fälle und Ausnahmen. Hilfreich ist auch, wer heute welchen Schritt erledigt. Alles Weitere klären wir in der Analyse."
     }
   ],
-  "verwandt": [
-    "welche-prozesse-automatisieren",
-    "was-kostet-ein-ki-agent",
-    "standardsoftware-oder-eigene-software"
-  ],
+  "verwandt": ["shopify-automatisierung", "welche-prozesse-automatisieren", "was-kostet-ein-ki-agent", "standardsoftware-oder-eigene-software"],
   "veroeffentlicht": "2026-12-19",
   "quelle": "autopilot"
 }

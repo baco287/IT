@@ -17,6 +17,7 @@ const COMPANY_LINKS = [
 const MORE_LINKS = [
   { label: "Branchen", href: "/branchen" },
   ...BRANCHEN.map((b) => ({ label: b.name, href: `/branchen/${b.slug}` })),
+  { label: "Anwendungsfälle", href: "/loesungen#anwendungsfaelle" },
   { label: "Österreich", href: "/oesterreich" },
   { label: "Bremen und Umgebung", href: "/bremen" },
   { label: "Automatisierungsrechner", href: "/tools/automatisierungsrechner" },

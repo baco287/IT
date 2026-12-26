@@ -1,0 +1,140 @@
+{
+  "slug": "shopify-shop-erstellen",
+  "art": "landingpage",
+  "suchbegriff": "Shopify Shop erstellen lassen",
+  "kurz": "Shopify-Shop erstellen",
+  "titel": "Shopify-Shop erstellen lassen: vom Sortiment bis zum ersten Verkauf",
+  "seitentitel": "Shopify-Shop erstellen lassen",
+  "beschreibung": "Wir bauen Ihren Shopify-Shop: Sortiment anlegen, Gestaltung, Zahlung, Versand und Testbestellungen. Was Sie liefern müssen und wann Selbermachen reicht.",
+  "einleitung": "Ein Shopify-Shop ist schnell eröffnet und schwer gut gemacht. Wir bauen Ihren Shop vom Sortiment bis zum Start: mit Gestaltung, Zahlung, Versand und Tests, und mit den Abläufen, die danach die Arbeit abnehmen.",
+  "zettel": {
+    "hand": "Shop soll bis Frühjahr stehen!",
+    "zeile": "Sortiment, Zahlung, Versand",
+    "stand": "startklar"
+  },
+  "dach": "/shopify-agentur",
+  "angebot": "/leistungen/webentwicklung",
+  "branche": "online-shops",
+  "abschnitte": [
+    {
+      "ueberschrift": "Was zu einem fertigen Shop gehört",
+      "absaetze": [
+        "Ein Shop besteht aus mehr als Produktseiten. Bis zur ersten echten Bestellung müssen viele Einstellungen zusammenpassen, und die meisten davon sieht der Kunde nie."
+      ],
+      "punkte": [
+        "Sortiment mit Varianten, Fotos, Texten und Kategorien",
+        "Gestaltung von Startseite, Kategorie, Produktseite und Warenkorb",
+        "Zahlungsarten, Versandregeln und Steuereinstellungen",
+        "Benachrichtigungen an Kunden: Bestellbestätigung, Versand, Rückgabe",
+        "Rechtstexte, Einwilligungen und Pflichtangaben an den richtigen Stellen",
+        "Domain, Weiterleitungen und Anmeldung bei der Google Search Console"
+      ]
+    },
+    {
+      "ueberschrift": "Vorlage anpassen oder eigene Gestaltung?",
+      "absaetze": [
+        "Shopify arbeitet mit Vorlagen, den Themes. Ein gutes Theme, sauber angepasst an Marke, Farben und Bildsprache, ist für viele Shops der vernünftige Weg: bewährte Technik, schneller am Start.",
+        "Eine eigene Gestaltung lohnt sich, wenn Ihre Marke sich deutlich abheben soll oder wenn Ihre Produkte eine besondere Darstellung brauchen, zum Beispiel einen Finder, eine Farbauswahl aus Fotos oder einen Konfigurator. Im Erstgespräch sagen wir Ihnen, welcher Weg zu Ihrem Sortiment passt."
+      ]
+    },
+    {
+      "ueberschrift": "Was wir von Ihnen brauchen",
+      "absaetze": [
+        "Der größte Teil der Arbeit auf Ihrer Seite ist das Sortiment. Je vollständiger die Produktdaten vorliegen, desto schneller steht der Shop."
+      ],
+      "punkte": [
+        "Produktliste mit Varianten, Preisen und Artikelnummern, am liebsten als Tabelle",
+        "Fotos in guter Qualität, mindestens ein Bild je Variante",
+        "Angaben zu Versand, Lieferzeiten und Rückgabe",
+        "Zugang zu Domain und vorhandenen Konten",
+        "Rechtstexte von Ihrer Kanzlei oder einem Anbieter für Rechtstexte"
+      ]
+    },
+    {
+      "ueberschrift": "Selbst bauen oder bauen lassen?",
+      "absaetze": [
+        "Shopify ist dafür gemacht, dass man ohne Programmierkenntnisse starten kann. Wer wenige Produkte hat, Zeit mitbringt und sich gern einarbeitet, kommt mit einem Theme allein weit.",
+        "Bauen lassen lohnt sich, wenn der Shop vom ersten Tag an verlässlich laufen muss, wenn das Sortiment groß ist oder viele Varianten hat, wenn ein bestehender Shop umziehen soll oder wenn Abläufe wie Versand, Buchhaltung und Kundenservice gleich mit angebunden werden."
+      ]
+    },
+    {
+      "ueberschrift": "Testen, bevor der erste Kunde bestellt",
+      "absaetze": [
+        "Vor dem Start bestellen wir im eigenen Shop: mit jeder Zahlungsart, mit jeder Versandart, mit Gutschein und mit Rückgabe. Wir prüfen jede Benachrichtigung am Handy und am Rechner und sehen nach, ob die Bestellung dort ankommt, wo Ihr Team sie bearbeitet.",
+        "Zieht ein bestehender Shop um, leiten wir die alten Adressen auf die neuen um, damit Besucher aus Suchmaschinen und alten Verweisen weiter am richtigen Ort landen."
+      ]
+    },
+    {
+      "ueberschrift": "Nach dem Start: was den Shop am Laufen hält",
+      "absaetze": [
+        "Mit der ersten Bestellung beginnt der Alltag: packen, versenden, Fragen beantworten, Zahlen im Blick behalten. Hier entscheidet sich, ob der Shop mit jeder Bestellung mehr Arbeit macht oder ob er wachsen kann.",
+        "Dafür haben wir Bausteine gebaut, die bei einem Shop im Einsatz sind: einen Packplatz mit Scanner, einen Chatbot für Kundenfragen, eine Farbberatung per Foto und ein Finanz-Cockpit. Sie lassen sich später ergänzen, wenn der Shop sie braucht."
+      ]
+    }
+  ],
+  "beispiel": {
+    "titel": "In vier Schritten vom Sortiment zum Start",
+    "text": "So kann der Weg zu einem neuen Shop aussehen. Wie lange jeder Schritt dauert, hängt vor allem davon ab, wie vollständig die Produktdaten sind.",
+    "schritte": [
+      {
+        "system": "Sortiment",
+        "text": "Produkte, Varianten, Fotos und Preise kommen aus Ihrer Tabelle in den Shop."
+      },
+      {
+        "system": "Gestaltung",
+        "text": "Startseite, Kategorie und Produktseite entstehen im Stil Ihrer Marke."
+      },
+      {
+        "system": "Einrichtung",
+        "text": "Zahlung, Versand, Steuern, Rechtstexte und Benachrichtigungen werden eingestellt."
+      },
+      {
+        "system": "Start",
+        "text": "Nach den Testbestellungen wird die Domain umgestellt. Der Shop ist offen."
+      }
+    ]
+  },
+  "referenzen": [
+    {
+      "id": "hairvenly",
+      "text": "Website mit Online-Shop für Echthaar-Extensions aus Bremen: Farbauswahl aus echten Fotos, Methoden-Finder, Aktionen mit Countdown und Beratung per WhatsApp. Der Shop läuft auf Shopify."
+    },
+    {
+      "id": "ki-farbberatung",
+      "text": "Ein Beispiel für einen eigenen Baustein im Shop: Die Farbberatung ist als Widget in das Shopify-Theme eingebunden und empfiehlt anhand eines Fotos die passenden Produkte."
+    }
+  ],
+  "fragen": [
+    {
+      "frage": "Können wir den Shop nach dem Start selbst pflegen?",
+      "antwort": "Ja. Produkte, Preise, Texte und Aktionen pflegen Sie im Adminbereich von Shopify. Wir zeigen Ihrem Team die Handgriffe, die im Alltag vorkommen."
+    },
+    {
+      "frage": "Wir haben schon einen Shop in einem anderen System. Geht ein Umzug?",
+      "antwort": "Ja. Produkte, Kunden und Bestellungen lassen sich in der Regel übernehmen. Wie sauber das gelingt, hängt vom bisherigen System ab. Das sehen wir uns an, bevor wir ein Angebot schreiben."
+    },
+    {
+      "frage": "Welche laufenden Kosten kommen auf uns zu?",
+      "antwort": "Shopify selbst, Zahlungsanbieter und einzelne Apps rechnen laufend ab. Die aktuellen Konditionen stehen bei den jeweiligen Anbietern. Wir achten beim Aufbau darauf, dass nur Apps installiert werden, die Sie wirklich brauchen."
+    },
+    {
+      "frage": "Kümmern Sie sich auch um die Rechtstexte?",
+      "antwort": "Wir bauen die Texte an den richtigen Stellen ein und richten Einwilligungen technisch ein. Die Texte selbst kommen von Ihrer Kanzlei oder einem Anbieter für Rechtstexte, denn Rechtsberatung leisten wir nicht."
+    },
+    {
+      "frage": "Wie lange dauert es, bis der Shop online ist?",
+      "antwort": "Das hängt vom Umfang des Sortiments, von der Gestaltung und davon ab, wie schnell Produktdaten und Fotos vorliegen. Einen Zeitplan bekommen Sie mit dem Angebot."
+    },
+    {
+      "frage": "Bauen Sie auch Funktionen, die es als App nicht gibt?",
+      "antwort": "Ja. Wenn es für eine Aufgabe keine passende App gibt, entwickeln wir eine eigene Lösung, die über die Schnittstellen von Shopify mit Ihrem Shop arbeitet."
+    }
+  ],
+  "abschluss": {
+    "titel": "Was wollen Sie verkaufen, und an wen?",
+    "text": "Erzählen Sie uns von Ihrem Sortiment und davon, wie Sie heute verkaufen. Im Erstgespräch klären wir, welcher Aufbau zu Ihnen passt und was Sie für den Start vorbereiten können."
+  },
+  "verwandt": ["shopify-automatisierung", "ki-produktberater", "ki-chatbot-fuer-online-shops", "packplatz-software"],
+  "veroeffentlicht": "2026-12-26",
+  "quelle": "redaktion"
+}

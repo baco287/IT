@@ -23,7 +23,7 @@ const URL = "https://hairvenly.de/";
 export const metadata: Metadata = pageMeta({
   title: "Referenz Hairvenly: Website mit Online-Shop",
   description:
-    "QonteX hat die Website von Hairvenly gebaut: Online-Shop für Echthaar Extensions mit Farbauswahl, Methoden-Finder, Aktionen mit Countdown und Beratung per WhatsApp.",
+    "QonteX hat die Website von Hairvenly gebaut: Online-Shop für Echthaar Extensions mit Farbauswahl, Methoden-Finder, Countdown-Aktionen und WhatsApp-Beratung.",
   path: "/referenzen/hairvenly/",
 });
 

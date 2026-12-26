@@ -365,7 +365,8 @@ export const OFFER_DETAILS: Record<string, OfferDetails> = {
   },
 
   "/loesungen/business-tools": {
-    suchbegriffe: ["Business Tools entwickeln lassen", "Interne Software", "Dashboard entwickeln lassen", "Excel durch Software ersetzen", "Excel ablösen"],
+    /* „Excel durch Software ersetzen“ gehört der Landingpage /excel-durch-eigene-software-ersetzen/ */
+    suchbegriffe: ["Business Tools entwickeln lassen", "Interne Software", "Dashboard entwickeln lassen"],
     uses: [
       { title: "Einsatzberichte", text: "Zeiten, Material und Fotos am Handy erfassen, im Büro prüfen, als Grundlage für die Rechnung." },
       { title: "Lagerliste", text: "Bestand und Platz auf einen Blick, mit Suche und Etiketten statt einer Tabelle, die nie stimmt." },
