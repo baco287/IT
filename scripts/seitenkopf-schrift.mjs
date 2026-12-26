@@ -9,6 +9,8 @@
    Ablauf:  npm run build  →  npm run kopf:messen                 Umbrüche mit und ohne Schrift (Apple, Windows: Arial)
                               npm run kopf:messen -- --android    dasselbe mit Roboto, der Schrift der Android-Handys
                               npm run kopf:messen -- --sprung     Schrift 0,7 s verzögert, gemessener Sprung je Seite (CLS)
+                              npm run kopf:messen -- --sprung --skripte   dazu die Skripte 0,6 s verzögert: zeigt Sprünge, die erst
+                                                                  beim Start der Seite entstehen (so fiel /demo/ auf)
    Optionen: --basis=https://qontex.de   statt des Ordners out/ die Live-Seite messen
              --breiten=390,393           nur diese Bildschirmbreiten
              --seiten=/kontakt/,/demo/   nur diese Seiten (sonst alle mit dem gemeinsamen Seitenkopf)
@@ -26,6 +28,8 @@ const arg = (name, ersatz) => process.argv.find((a) => a.startsWith(`--${name}=`
 const hat = (name) => process.argv.includes(`--${name}`);
 const ANDROID = hat("android");
 const SPRUNG = hat("sprung");
+const SKRIPTE = hat("skripte");
+if (SKRIPTE && !SPRUNG) throw new Error("--skripte gibt es nur zusammen mit --sprung.");
 if (ANDROID && SPRUNG) throw new Error("--sprung misst nur mit der Ersatzschrift dieses Rechners. --android gibt es nur für die Zeilenzahl.");
 const HANDY = [320, 344, 360, 375, 384, 390, 393, 402, 412, 414, 428, 430, 440];
 const GROSS = [600, 768, 820, 1024, 1180, 1280, 1366, 1440, 1536, 1920];
@@ -135,11 +139,13 @@ async function umbrueche(pfad, breiten, ohneSchrift) {
   return aus;
 }
 
-/** Sprung (CLS) einer Seite, wenn die Schriftdatei verzögert ankommt. */
+/** Sprung (CLS) einer Seite, wenn die Schriftdatei verzögert ankommt, mit --skripte auch die Skripte.
+    Lokal starten die Skripte sonst vor dem ersten Bild, und ein Sprung beim Start bleibt unsichtbar. */
 async function sprung(pfad, breite) {
   const ctx = await browser.newContext(umgebung(breite));
   const seite = await ctx.newPage();
   await schriftSperren(seite, 700);
+  if (SKRIPTE) await seite.route(/\.js(\?|$)/, async (r) => { await new Promise((ok) => setTimeout(ok, 600)); return r.continue(); });
   await seite.addInitScript(() => {
     window.__sprung = 0;
     new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__sprung += e.value; }).observe({ type: "layout-shift", buffered: true });
@@ -174,7 +180,7 @@ await Promise.all(Array.from({ length: SPRUNG ? 3 : 5 }, async () => {
 await browser.close();
 server.close();
 
-console.log(`${BASIS} · ${SEITEN.length} Seiten${ANDROID ? " · Ersatzschrift wie auf Android (Roboto)" : " · Ersatzschrift dieses Rechners (Arial)"}`);
+console.log(`${BASIS} · ${SEITEN.length} Seiten${ANDROID ? " · Ersatzschrift wie auf Android (Roboto)" : " · Ersatzschrift dieses Rechners (Arial)"}${SKRIPTE ? " · Skripte verzögert" : ""}`);
 if (SPRUNG) {
   for (const b of BREITEN) {
     const l = spruenge.filter((x) => x.breite === b);

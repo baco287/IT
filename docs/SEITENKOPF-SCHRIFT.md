@@ -1,7 +1,8 @@
 # Seitenkopf: Ersatzschriften gegen den Sprung beim Laden
 
 Stand 26.12.2026. Diese Anleitung erklärt, warum der Kopf der Unterseiten eigene Ersatzschriften
-hat, welche Werte gelten, wie man nachmisst und was bewusst offen bleibt.
+hat, welche Werte gelten, wie man nachmisst und was bewusst offen bleibt. Am Ende steht der Sprung
+auf der Demo-Seite, der beim Nachmessen auffiel und eine andere Ursache hatte.
 
 ## Worum es geht
 
@@ -21,8 +22,8 @@ Seitenkopf passte sie nicht:
 
 Gemessen am 26.12.2026 auf der Live-Seite (13 Bildschirmbreiten, Schriftdatei um 0,7 Sekunden
 verzögert): 13 Seiten lagen an mindestens einer Breite über 0,1, am Handy bis 0,25. Die Seite
-`/demo/` hat am Computer einen eigenen Sprung, der nichts mit der Schrift zu tun hat (siehe „Was
-bleibt“). Sie ist in den Zahlen unten nicht mitgezählt.
+`/demo/` hatte einen eigenen Sprung, der nichts mit der Schrift zu tun hatte (siehe „Der Sprung
+auf `/demo/`“). Sie ist in den Zahlen unten nicht mitgezählt.
 
 **In der lokalen Vorschau sieht man den Sprung nie**, weil die Schrift dort sofort da ist. Er zeigt
 sich nur mit gesperrter oder verzögerter Schriftdatei. Genau das macht das Messskript.
@@ -77,6 +78,10 @@ npm run kopf:messen -- --android
 npm run kopf:messen -- --sprung
 ```
 
+```bash
+npm run kopf:messen -- --sprung --skripte
+```
+
 - Ohne Zusatz: Das Skript (`scripts/seitenkopf-schrift.mjs`) öffnet jede Seite mit dem gemeinsamen
   Kopf an 23 Bildschirmbreiten einmal mit Archivo und einmal mit gesperrter Schriftdatei und
   vergleicht die Zeilen der Überschrift, die Aufteilung der Pfadzeile (Einträge je Reihe, z. B.
@@ -86,6 +91,9 @@ npm run kopf:messen -- --sprung
   Arbeitsspeicher und stellt die Schriften so, wie Android sie hat. Es wird nichts gespeichert.
 - `--sprung`: Die Schriftdatei kommt 0,7 Sekunden zu spät, das Skript gibt den gemessenen Sprung
   (CLS) je Seite aus.
+- `--sprung --skripte`: Zusätzlich kommen die Skripte 0,6 Sekunden zu spät. In der lokalen Vorschau
+  starten sie sonst vor dem ersten Bild, und ein Sprung, der erst beim Start der Seite entsteht,
+  bleibt unsichtbar. So fiel `/demo/` auf.
 - `--basis=https://qontex.de` misst die Live-Seite statt des Ordners `out/`, `--breiten=390,393`
   und `--seiten=/kontakt/,/demo/` schränken ein.
 
@@ -129,12 +137,6 @@ Aussehen: 19 Seiten wurden vor und nach der Änderung am Handy (390 Pixel) und a
   an dieser einen Stelle zufällig richtig um (0,05). Solche Grenzfälle gibt es bei jeder Schrift an
   irgendeiner Breite, mit neuen Seiten können sie wandern. Beheben ließe sich das nur über eine
   Pfadzeile, die am Handy anders umbricht, und das wäre eine Änderung am Aussehen.
-- **`/demo/` am Computer und am Tablet:** Chrome misst dort beim Laden 0,2 bis 0,9, mit und ohne
-  Verzögerung der Schrift, vor und nach dieser Änderung gleich. Ursache ist nicht die Schrift:
-  Sobald die Seite bedienbar ist, ersetzt die Demo ihren Platzhalter
-  (`components/demo/BookingDemo.tsx`). Für Besucher verschiebt sich dabei nichts, der Platzhalter
-  ist so hoch wie die Demo. Chrome zählt den Wechsel trotzdem. Eigener Befund, am 26.12.2026
-  gefunden, noch offen. In der lokalen Vorschau tritt er nicht auf.
 - **Einzelne Zeilen:** In rund 2 bis 3 % der Fälle hat die Überschrift oder die Einleitung mit der
   Ersatzschrift eine Zeile mehr oder weniger. Das ergibt je Fall etwa 0,02 bis 0,03.
 - **Nicht Teil dieser Regeln:** der Seitenkasten „Anwendungsbeispiel“ auf drei Leistungsseiten am
@@ -145,6 +147,37 @@ Aussehen: 19 Seiten wurden vor und nach der Änderung am Handy (390 Pixel) und a
   Für Android ist das Verhalten nachgestellt und am Quelltext von Chrome geprüft (Namensvergleich
   bei `local()`, Stärke über die Achse der Schrift). Safari kennt `size-adjust` ab Version 17.
   Ältere Versionen zeigen Arial Bold in Originalgröße, das ist näher an Archivo als vorher.
+
+## Der Sprung auf `/demo/` (behoben am 26.12.2026)
+
+Beim Nachmessen auf der Live-Seite fiel `/demo/` auf: Chrome zählte dort beim Laden einen Sprung
+von 0,2 bis 0,9. Mit der Schrift hatte das nichts zu tun, und für Besucher hat sich auf dem
+Bildschirm nichts verschoben.
+
+**Ursache.** `components/demo/BookingDemo.tsx` zeigt einen pulsierenden Platzhalter, bis die Skripte
+gestartet sind, und setzt dann die Demo ein. React hat dabei das Element des Platzhalters
+weiterverwendet und daraus den Umschalter „Restaurant / Kfz-Werkstatt“ gemacht. Chrome meldete als
+alte Lage dieses Elements die linke obere Ecke des Bildschirms und als neue Lage den Umschalter,
+also einen Sprung quer über die Seite. Der Grund liegt in der Puls-Animation: Ein Element mit
+laufender Animation verortet Chrome intern getrennt vom Rest der Seite (im Quelltext von Chrome:
+`NeedsPaintOffsetTranslation`). Fällt die Animation in demselben Schritt weg, in dem das Element
+Größe und Inhalt wechselt, vergleicht die Messung zwei Lagen, die nicht zusammenpassen. Im Versuch
+ohne Puls-Animation trat der Sprung nicht auf.
+
+**Korrektur.** Der Platzhalter hat einen eigenen `key`. React entfernt ihn jetzt und setzt die Demo
+neu ein, statt ihn umzubauen. Den `key` nicht entfernen. Aufbau und Aussehen sind gleich geblieben:
+Das HTML des Abschnitts ist vor und nach dem Start der Skripte zeichengleich mit dem Stand davor,
+die Aufnahmen am Handy und am Computer sind bildgleich.
+
+**Gemessen.** Skripte um 0,6 Sekunden verzögert, 13 Breiten von 360 bis 1.920 Pixel: vorher 0,23
+bis 0,91 an jeder Breite, auch im Handyformat, nachher an jeder Breite 0,00. Ohne Verzögerung hängt
+es vom Zufall ab, ob das erste Bild vor oder nach dem Start der Skripte entsteht. Deshalb zeigte
+die erste Messung den Sprung nur am Computer und die lokale Vorschau zeigte ihn gar nicht.
+
+**Für neue Bausteine.** Ein Platzhalter mit Animation (`animate-pulse`, Drehen, Einblenden), der
+beim Start der Seite durch Inhalt ersetzt wird, braucht einen eigenen `key`. Sonst baut React ihn
+zum ersten Element des Inhalts um, und Chrome zählt einen Sprung, den niemand sieht. Nachmessen mit
+`npm run kopf:messen -- --sprung --skripte --seiten=/demo/`.
 
 ## Wenn sich am Kopf etwas ändert
 
@@ -159,8 +192,8 @@ Schriftgröße ändern oder Archivo durch eine andere Schrift ersetzt wird. Vorg
    393, 412).
 3. `ascent-override` = 87,8 geteilt durch `size-adjust`, `descent-override` = 21 geteilt durch
    `size-adjust` (bei einer anderen Schrift deren Werte).
-4. Mit `--sprung` prüfen, dass keine Seite über 0,1 liegt, und nach dem Veröffentlichen einmal mit
-   `--basis=https://qontex.de` gegenmessen.
+4. Mit `--sprung` und mit `--sprung --skripte` prüfen, dass keine Seite über 0,1 liegt, und nach
+   dem Veröffentlichen einmal mit `--basis=https://qontex.de` gegenmessen.
 
 Die Klassen `kopf-titel`, `kopf-pfad` und `kopf-text` nicht entfernen, auch wenn sie in den Stilen
 unscheinbar aussehen.

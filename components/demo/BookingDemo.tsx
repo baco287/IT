@@ -207,8 +207,12 @@ export default function BookingDemo() {
   if (!mounted) {
     return (
       <div>
-        {/* Höhe wie die fertige Demo je Breite (gemessen), damit beim Laden nichts springt */}
-        <div className="h-[127rem] animate-pulse rounded-2xl border border-line bg-soft sm:h-[118rem] lg:h-[86rem] xl:h-[63rem]" aria-hidden />
+        {/* Höhe wie die fertige Demo je Breite (gemessen), damit beim Laden nichts springt.
+            Der key muss bleiben: Ohne ihn macht React aus genau diesem Element den Umschalter
+            der fertigen Demo, und Chrome zählt das wegen der Puls-Animation als Sprung quer über
+            den Bildschirm (CLS bis 0,9). Mit key wird der Platzhalter entfernt und die Demo neu
+            eingesetzt. Nachmessen: npm run kopf:messen -- --sprung --skripte --seiten=/demo/ */}
+        <div key="platzhalter" className="h-[127rem] animate-pulse rounded-2xl border border-line bg-soft sm:h-[118rem] lg:h-[86rem] xl:h-[63rem]" aria-hidden />
         <span className="sr-only">Demo wird geladen …</span>
       </div>
     );
