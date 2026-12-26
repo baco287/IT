@@ -174,6 +174,11 @@ bis 0,91 an jeder Breite, auch im Handyformat, nachher an jeder Breite 0,00. Ohn
 es vom Zufall ab, ob das erste Bild vor oder nach dem Start der Skripte entsteht. Deshalb zeigte
 die erste Messung den Sprung nur am Computer und die lokale Vorschau zeigte ihn gar nicht.
 
+Nach dem Veröffentlichen (Commit `2622f6d`, live seit 26.12.2026, 18:46 Uhr) auf der Live-Seite
+nachgemessen: an allen 13 Breiten 0,00, mit und ohne Verzögerung der Skripte. Vorher lag die
+Live-Seite am Computer und am Tablet bei 0,23 bis 0,90. Mit verzögerten Skripten sind außerdem alle
+70 Seiten des lokalen Baus gemessen: Keine weitere Seite hat einen Sprung dieser Art.
+
 **Für neue Bausteine.** Ein Platzhalter mit Animation (`animate-pulse`, Drehen, Einblenden), der
 beim Start der Seite durch Inhalt ersetzt wird, braucht einen eigenen `key`. Sonst baut React ihn
 zum ersten Element des Inhalts um, und Chrome zählt einen Sprung, den niemand sieht. Nachmessen mit
