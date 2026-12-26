@@ -7,7 +7,7 @@ export type Crumb = { href?: string; label: string };
 
 function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Pfadnavigation" className="mb-8 text-[14px] text-muted lg:mb-10">
+    <nav aria-label="Pfadnavigation" className="kopf-pfad mb-8 text-[14px] text-muted lg:mb-10">
       <ol className="flex flex-wrap items-center gap-x-2">
         <li>
           <Link href="/" className="inline-flex min-h-11 items-center bg-[linear-gradient(#f6e58d,#f6e58d)] bg-[length:100%_0%] bg-[position:0_72%] bg-no-repeat transition-[color,background-size] duration-300 hover:bg-[length:100%_40%] hover:text-ink">
@@ -39,6 +39,9 @@ function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
  * Seitenkopf aller Unterseiten: hell wie der Kopf der Startseite (Papier, Konzept „Von Zettel zu
  * System“). Rechts entweder ein eigenes `aside` (z. B. Anwendungsbeispiel als dunkle Systemfläche)
  * oder ein `note`: Zettel, der zur erledigten Zeile wird. Ohne beides einspaltig.
+ * `kopf-titel`, `kopf-pfad` und `kopf-text` geben Überschrift, Pfadzeile und Einleitung eigene
+ * Ersatzschriften, damit sie vor und nach dem Laden von Archivo gleich umbrechen und der Kopf nicht
+ * springt (app/globals.css, docs/SEITENKOPF-SCHRIFT.md). Die Klassen nicht entfernen.
  */
 export default function PageHeader({
   title,
@@ -65,7 +68,7 @@ export default function PageHeader({
         <div className={side ? "grid items-start gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : ""}>
           <div className={side ? "" : "max-w-[50rem]"}>
             <h1
-              className={`font-extrabold leading-[0.98] tracking-[-0.035em] text-ink [font-variation-settings:'wdth'_108] ${
+              className={`kopf-titel font-extrabold leading-[0.98] tracking-[-0.035em] text-ink [font-variation-settings:'wdth'_108] ${
                 langesWort
                   ? "hyphens-auto text-[clamp(1.8rem,7vw,2.3rem)] sm:text-[2.6rem] xl:text-[2.7rem]"
                   : title.length > 52
@@ -75,7 +78,7 @@ export default function PageHeader({
             >
               {keepDash(title)}
             </h1>
-            {intro && <p className="mt-6 max-w-[38rem] text-[1.125rem] leading-[1.65] text-muted sm:text-[1.2rem]">{intro}</p>}
+            {intro && <p className="kopf-text mt-6 max-w-[38rem] text-[1.125rem] leading-[1.65] text-muted sm:text-[1.2rem]">{intro}</p>}
             {children}
           </div>
           {side && <div className="min-w-0">{side}</div>}

@@ -174,6 +174,100 @@
   font-variation-settings: "wdth" 88;
 }
 
+/* Ersatzschriften für den Seitenkopf der Unterseiten (components/PageHeader.tsx), solange Archivo
+   lädt. Kommt die Schriftdatei erst nach dem ersten Bild an, zeigt der Browser so lange eine Schrift
+   des Geräts. Die allgemeine Ersatzschrift von next/font (Arial normal, 98,7 %) ist für die breite,
+   fette Hauptüberschrift viel zu schmal und greift auf Android gar nicht (dort gibt es kein Arial).
+   Überschrift, Pfadzeile und Einleitung brachen deshalb nach dem Laden anders um und der Kopf sprang
+   (am Handy CLS bis 0,25). Jeder der drei Teile hat hier eine eigene, ausgemessene Ersatzschrift:
+   - Überschrift (Stärke 800, Breite 108): Arial Bold × 112,3 %, auf Android Roboto × 119 %.
+   - Pfadzeile und Einleitung: Arial × 100,9 %, die halbfette aktuelle Seite × 102,5 %,
+     auf Android Roboto × 99,5 %. Bei Arial hat das Leerzeichen einen eigenen Wert, weil es in
+     Archivo viel schmaler ist (rund 75 % des Leerzeichens von Arial); mit einem gemeinsamen Wert
+     passte die Breite je nach Zahl der Wörter nicht.
+   Android: Roboto ist dort seit Android 12 eine einzige Datei für alle Stärken, Chrome stellt sie
+   über den Bereich `font-weight: 100 900` auf die verlangte Stärke. Ältere Geräte haben eine
+   eigene fette Datei, sie steht deshalb in der Regel für die Überschrift vorn.
+   „Archivo“ ist der Name, den next/font der Schrift gibt (app/layout.tsx). Ober- und Unterlänge
+   wie bei Archivo (87,8 % und 21 % der Schriftgröße), jeweils geteilt durch size-adjust.
+   Die Werte sind am 26.12.2026 über 64 Unterseiten und 23 Bildschirmbreiten ausgemessen. Ändern
+   sich Schrift, Stärke oder Breite im Seitenkopf: neu messen mit `npm run kopf:messen`
+   (docs/SEITENKOPF-SCHRIFT.md). */
+@font-face {
+  font-family: "Archivo Kopf Ersatz";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 100 900;
+  size-adjust: 112.3%;
+  ascent-override: 78.18%;
+  descent-override: 18.70%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Kopf Ersatz Android";
+  src: local("Roboto-Bold"), local("Roboto Bold"), local("Roboto-Regular"), local("Roboto");
+  font-weight: 100 900;
+  size-adjust: 119%;
+  ascent-override: 73.78%;
+  descent-override: 17.65%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Text Ersatz";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 450;
+  size-adjust: 75.3%;
+  ascent-override: 116.60%;
+  descent-override: 27.89%;
+  line-gap-override: 0%;
+  unicode-range: U+20, U+A0;
+}
+@font-face {
+  font-family: "Archivo Text Ersatz";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 450;
+  size-adjust: 100.9%;
+  ascent-override: 87.02%;
+  descent-override: 20.81%;
+  line-gap-override: 0%;
+  unicode-range: U+0-1F, U+21-9F, U+A1-10FFFF;
+}
+@font-face {
+  font-family: "Archivo Text Ersatz";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 451 900;
+  size-adjust: 73.7%;
+  ascent-override: 119.13%;
+  descent-override: 28.49%;
+  line-gap-override: 0%;
+  unicode-range: U+20, U+A0;
+}
+@font-face {
+  font-family: "Archivo Text Ersatz";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 451 900;
+  size-adjust: 102.5%;
+  ascent-override: 85.66%;
+  descent-override: 20.49%;
+  line-gap-override: 0%;
+  unicode-range: U+0-1F, U+21-9F, U+A1-10FFFF;
+}
+@font-face {
+  font-family: "Archivo Text Ersatz Android";
+  src: local("Roboto-Regular"), local("Roboto");
+  font-weight: 100 900;
+  size-adjust: 99.5%;
+  ascent-override: 88.24%;
+  descent-override: 21.11%;
+  line-gap-override: 0%;
+}
+.kopf-titel {
+  font-family: "Archivo", "Archivo Kopf Ersatz", "Archivo Kopf Ersatz Android", var(--font-display);
+}
+.kopf-pfad,
+.kopf-text {
+  font-family: "Archivo", "Archivo Text Ersatz", "Archivo Text Ersatz Android", var(--font-body);
+}
+
 /* ------------------------------------------------------------------ */
 /* Hintergründe der dunklen Flächen                                    */
 /* ------------------------------------------------------------------ */

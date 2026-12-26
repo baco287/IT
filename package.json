@@ -16,7 +16,8 @@
     "seo:center": "node --no-warnings seo-center/server.mjs",
     "seo:test": "node --no-warnings --test 'seo-intelligence/tests/*.test.mjs'",
     "seo:pruefen": "node --no-warnings scripts/seo-pilot/pruefen.mjs",
-    "seiten:pruefen": "node --no-warnings scripts/seiten-pruefen.mjs"
+    "seiten:pruefen": "node --no-warnings scripts/seiten-pruefen.mjs",
+    "kopf:messen": "node --no-warnings scripts/seitenkopf-schrift.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
