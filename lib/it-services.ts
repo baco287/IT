@@ -17,6 +17,8 @@ export type ItService = {
   note?: { title: string; text: string };
   benefits: { title: string; text: string }[];
   ctaText: string;
+  /** Fragen und Antworten, nur aus dem, was auf der Seite steht */
+  faqs: { q: string; a: string }[];
 };
 
 export const IT_SERVICES: ItService[] = [
@@ -58,6 +60,11 @@ export const IT_SERVICES: ItService[] = [
       },
     ],
     ctaText: "Lassen Sie uns besprechen, wie eine Managed-IT-Betreuung für Ihr Unternehmen aussehen kann.",
+    faqs: [
+      { q: "Für wen eignet sich Managed IT?", a: "Für Unternehmen mit 5 bis 100 Arbeitsplätzen, die keine eigene IT-Abteilung haben oder ihre IT entlasten möchten." },
+      { q: "Was übernimmt QonteX bei Managed IT?", a: "Den laufenden Betrieb und die Pflege Ihrer Server, Clients und Dienste, regelmäßige Updates, Monitoring mit festgelegten Reaktionswegen, Benutzerkonten und Berechtigungen sowie die Dokumentation aller Systeme und Zugänge." },
+      { q: "Wie wird Managed IT abgerechnet?", a: "In einem festen monatlichen Rahmen statt mit einzelnen Rechnungen je Einsatz. Den Umfang legen wir nach einem kostenlosen Erstgespräch in einem Angebot mit festem Leistungsumfang fest." },
+    ],
   },
   {
     slug: "it-support",
@@ -97,6 +104,11 @@ export const IT_SERVICES: ItService[] = [
       },
     ],
     ctaText: "Erzählen Sie uns, wo es bei Ihnen aktuell hakt, wir sagen Ihnen ehrlich, wie wir helfen können.",
+    faqs: [
+      { q: "Kommt der IT-Support auch vor Ort?", a: "Ja, in Bremen und im Umkreis von 150 km, wenn es die Situation erfordert. Sonst helfen wir per Telefon, E-Mail und Fernwartung." },
+      { q: "Wobei hilft der IT-Support?", a: "Bei Arbeitsplätzen, Druckern, Software und Zubehör, bei der Einrichtung neuer Geräte und Arbeitsplätze und bei Microsoft 365, E-Mail und Standardanwendungen." },
+      { q: "Wie schnell reagiert der IT-Support?", a: "Kritische Störungen behandeln wir mit Priorität. Die Reaktionszeiten vereinbaren wir mit Ihnen verbindlich, und jede Anfrage wird dokumentiert." },
+    ],
   },
   {
     slug: "cloud-loesungen",
@@ -136,6 +148,11 @@ export const IT_SERVICES: ItService[] = [
       },
     ],
     ctaText: "Lassen Sie uns prüfen, welche Cloud-Strategie zu Ihrem Unternehmen passt.",
+    faqs: [
+      { q: "Gehört bei uns alles in die Cloud?", a: "Nicht unbedingt. Am Anfang steht die Analyse, welche Daten und Anwendungen in die Cloud gehören und welche nicht. Wo lokale Systeme besser passen, empfehlen wir sie, auch als Mischung aus beidem." },
+      { q: "Richtet QonteX Microsoft 365 ein?", a: "Ja. Wir richten Microsoft 365 ein, ziehen E-Mail, Daten und Anwendungen um und verwalten danach Berechtigungen und Datensicherung zentral." },
+      { q: "Kann unser Team sicher im Homeoffice arbeiten?", a: "Dafür richten wir sichere Remote-Arbeitsplätze ein und vernetzen bei Bedarf mehrere Standorte miteinander." },
+    ],
   },
   {
     slug: "cybersecurity",
@@ -176,6 +193,11 @@ export const IT_SERVICES: ItService[] = [
       },
     ],
     ctaText: "Lassen Sie uns den aktuellen Sicherheitsstand Ihrer IT ehrlich einschätzen.",
+    faqs: [
+      { q: "Was gehört zu einem Schutzkonzept für den Betrieb?", a: "Mehrere Schichten: Schutz für Arbeitsplätze und Server, Firewall und Netzwerksicherheit, E-Mail-Sicherheit gegen Phishing und Schadsoftware, regelmäßige Updates, Monitoring mit klaren Eskalationswegen, Backups mit getesteter Wiederherstellung und die Sensibilisierung Ihrer Mitarbeiter." },
+      { q: "Warum gehören die Mitarbeiter zur IT-Sicherheit?", a: "Weil ein falscher Klick auf eine gefälschte E-Mail Daten verschlüsseln und den ganzen Betrieb lahmlegen kann. Technik allein reicht deshalb nicht." },
+      { q: "Wie fangen wir an?", a: "Mit einer ehrlichen Einschätzung, wie gut Ihre IT heute geschützt ist. Danach bekommen Sie ein Angebot mit festem Leistungsumfang." },
+    ],
   },
   {
     slug: "server-netzwerke",
@@ -215,6 +237,11 @@ export const IT_SERVICES: ItService[] = [
       },
     ],
     ctaText: "Lassen Sie uns über den Zustand und die Zukunft Ihrer Infrastruktur sprechen.",
+    faqs: [
+      { q: "Unser WLAN bricht immer wieder ab. Was tun?", a: "Wir bauen Netzwerk und WLAN neu auf oder modernisieren es, mit strukturierter Verkabelung und Netzwerksegmentierung, und überwachen danach Verfügbarkeit und Auslastung." },
+      { q: "Was, wenn nur eine Person weiß, wie unser Netzwerk aufgebaut ist?", a: "Wir dokumentieren alle Komponenten vollständig. So hängt der Betrieb nicht mehr am Wissen einer einzelnen Person." },
+      { q: "Betreut QonteX Server und Netzwerk auch nach dem Aufbau?", a: "Ja. Wir planen, bauen und betreiben die Infrastruktur und überwachen sie laufend." },
+    ],
   },
   {
     slug: "backup-recovery",
@@ -254,5 +281,10 @@ export const IT_SERVICES: ItService[] = [
       },
     ],
     ctaText: "Lassen Sie uns prüfen, ob Ihre aktuelle Datensicherung im Ernstfall wirklich trägt.",
+    faqs: [
+      { q: "Woran erkenne ich, ob unsere Datensicherung funktioniert?", a: "Erst an einer Wiederherstellung. Wir stellen deshalb regelmäßig testweise wieder her, statt uns auf grüne Häkchen zu verlassen." },
+      { q: "Schützt ein Backup vor Verschlüsselungsangriffen?", a: "Nur, wenn die Sicherungen selbst geschützt sind. Wir legen Sicherungskopien so an, dass ein Angreifer nicht herankommt, und kombinieren lokale mit ausgelagerten Sicherungen." },
+      { q: "Wie lange dauert eine Wiederherstellung im Ernstfall?", a: "Das steht vorher im Notfallplan, mit festgelegten Wiederanlaufzeiten. So wissen Sie vorab, wie lange es dauert und was zuerst zurückkommt." },
+    ],
   },
 ];

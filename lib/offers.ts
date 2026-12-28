@@ -40,6 +40,8 @@ export type Offer = {
   /** Notizzettel im Seitenkopf: so klingt das Problem heute (Handschrift, Konzept „Von Zettel zu System“) */
   sticky?: string;
   ctaText: string;
+  /** Fragen für Seiten ohne Vertiefung in lib/offer-details.ts (IT-Betreuung) */
+  faqs?: { q: string; a: string }[];
 };
 
 export const LEISTUNGEN: Offer[] = [
@@ -635,6 +637,7 @@ export const IT_OFFERS: Offer[] = IT_SERVICES.map((s) => ({
   benefits: s.benefits,
   related: ["/leistungen/prozessautomatisierung", "/leistungen/softwareentwicklung"],
   ctaText: s.ctaText,
+  faqs: s.faqs,
 }));
 
 /** Vertiefung zur Seite (Einsatzbeispiele, Technik, Ablauf, Fragen, Suchbegriffe) */

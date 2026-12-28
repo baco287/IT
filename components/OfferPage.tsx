@@ -61,6 +61,8 @@ export default function OfferPage({ offer }: { offer: Offer }) {
   const url = `${COMPANY.url}${href}/`;
   const kind = KIND[offer.kind];
   const d = offerDetails(offer);
+  /* Fragen aus der Vertiefung, sonst die der IT-Seite (lib/it-services.ts) */
+  const fragen = d?.faqs ?? offer.faqs ?? [];
   const related = offer.related.map((p) => offerByPath(p)).filter((o): o is Offer => Boolean(o));
   /* Das Produkt, das diese Leistung mit den anderen zu einem System verbindet (lib/business-ai.ts) */
   const imPaket = BA_VERWANDT.includes(href);
@@ -91,11 +93,11 @@ export default function OfferPage({ offer }: { offer: Offer }) {
           { "@type": "ListItem", position: 3, name: offer.name, item: url },
         ],
       },
-      ...(d
+      ...(fragen.length
         ? [
             {
               "@type": "FAQPage",
-              mainEntity: d.faqs.map((f) => ({
+              mainEntity: fragen.map((f) => ({
                 "@type": "Question",
                 name: f.q,
                 acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -213,6 +215,7 @@ export default function OfferPage({ offer }: { offer: Offer }) {
             <Faq items={d.faqs} title="Was Betriebe dazu fragen" />
           </>
         )}
+        {!d && fragen.length > 0 && <Faq items={fragen} title="Was Betriebe dazu fragen" />}
 
         {/* Anwendungsfälle: die Landingpages zu dieser Leistung, je ein bestimmter Fall mit Beispiel und Referenz */}
         <Anwendungsfaelle
