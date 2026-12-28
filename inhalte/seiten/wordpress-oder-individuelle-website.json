@@ -1,0 +1,118 @@
+{
+  "suchbegriff": "WordPress oder individuelle Website",
+  "kategorie": "webentwicklung",
+  "angebot": "/leistungen/webentwicklung",
+  "veroeffentlicht": "2026-12-28",
+  "kurz": "WordPress oder individuell?",
+  "titel": "WordPress oder individuelle Website: Was passt zu Ihrem Betrieb?",
+  "seitentitel": "WordPress oder individuelle Website: Vergleich",
+  "beschreibung": "WordPress oder individuelle Website? Ein fairer Vergleich nach Pflege, Sicherheit, Aufbau und Abhängigkeit, mit Selbstprüfung für Ihren Betrieb.",
+  "einleitung": "Die einen sagen, WordPress reiche immer. Die anderen halten nur Eigenentwicklung für professionell. Beides hilft Ihnen bei der Entscheidung wenig. Hilfreicher sind vier Kriterien, die Sie ohne Technikwissen prüfen können.",
+  "antwort": "WordPress passt, wenn Ihre Website vor allem Inhalte zeigt, Ihr Team Texte selbst pflegen will und wenige verbreitete Erweiterungen genügen. Eine individuelle Website lohnt sich, wenn die Seite eigene Abläufe abbilden, mit anderen Systemen Daten austauschen oder viele Plugins ersetzen soll. Prüfen Sie dafür vier Punkte: Pflege, Sicherheit, Freiheit im Aufbau und Abhängigkeit.",
+  "zettel": {
+    "hand": "Neue Website: WP oder selbst bauen lassen??",
+    "zeile": "Website: Weg prüfen",
+    "stand": "offen"
+  },
+  "abschnitte": [
+    {
+      "ueberschrift": "WordPress oder individuelle Website: die kurze Antwort",
+      "absaetze": [
+        "WordPress ist ein weit verbreitetes System zur Pflege von Inhalten. Das Aussehen kommt aus einem Theme, zusätzliche Funktionen aus Plugins. Eine individuelle Website ist Code, der für Ihren Betrieb geschrieben wird: Aufbau, Pflegebereich und Funktionen entstehen nach Ihrem Bedarf.",
+        "Beide Wege können eine gute Website ergeben. Die eigentliche Frage lautet daher: Was soll die Seite leisten? Soll sie vor allem informieren und Anfragen sammeln, oder soll sie Abläufe übernehmen, etwa Preise berechnen, Termine vergeben oder Daten an andere Programme weitergeben? Bei jedem der vier Kriterien unten hat jeder Weg eine Stärke und eine Schwachstelle."
+      ]
+    },
+    {
+      "ueberschrift": "Pflege: Wer ändert Texte, Bilder und Öffnungszeiten?",
+      "absaetze": [
+        "Die Oberfläche von WordPress kennen viele Menschen schon, sie ist schnell erklärt. Ihr Team ändert Texte, Bilder und Neuigkeiten selbst. Die Kehrseite: WordPress, das Theme und jedes Plugin bekommen regelmäßig Updates. Jemand muss sie einspielen und danach prüfen, ob Formular, Menü und Darstellung noch funktionieren.",
+        "Bei einer individuellen Website lässt sich der Pflegebereich genau auf Ihre Inhalte zuschneiden. Zum Beispiel pflegt ein Betrieb mit zwei Standorten die Öffnungszeiten an einer einzigen Stelle, und sie erscheinen überall richtig. Es gibt weniger Knöpfe und weniger Gelegenheiten, versehentlich etwas zu verschieben. Soll sich aber der Aufbau ändern, etwa durch einen neuen Seitentyp, braucht es meist einen Entwickler."
+      ]
+    },
+    {
+      "ueberschrift": "Sicherheit: woher die Risiken kommen",
+      "absaetze": [
+        "Bei WordPress hängt die Sicherheit vor allem daran, welche Erweiterungen installiert sind und wie zeitnah Updates eingespielt werden. Jedes Plugin bringt Code eines anderen Anbieters mit. Ein Plugin, das niemand mehr pflegt, bleibt eine offene Stelle, auch wenn der Rest aktuell ist.",
+        "Eine individuelle Website kommt meist mit weniger fremdem Code aus. Ganz ohne geht es aber nicht, denn auch sie nutzt Bausteine, die aktualisiert werden müssen. Die Verantwortung für sauberen Code und diese Updates liegt beim Entwickler. Daraus folgt der wichtigste Punkt: Keiner der beiden Wege ist ohne Wartung sicher. Klären Sie vorher, wer Updates einspielt und wer bei einem Fehler zuständig ist."
+      ]
+    },
+    {
+      "ueberschrift": "Freiheit im Aufbau: Wann Vorlagen und Plugins an Grenzen stoßen",
+      "absaetze": [
+        "Eine typische Unternehmensseite deckt WordPress gut ab. Beispiel: Ein Malerbetrieb will Leistungen, Referenzfotos und ein Kontaktformular zeigen und Texte selbst pflegen. Hier reicht WordPress mit wenigen, gepflegten Erweiterungen meist aus.",
+        "Grenzen zeigen sich, wenn mehrere Plugins zusammenspielen müssen, die nicht füreinander gebaut wurden, oder wenn eigene Regeln gefragt sind. Beispiel: Ein Betrieb möchte einen Preisrechner nach eigenen Regeln und eine Terminbuchung, die direkt in den eigenen Kalender schreibt. Eine individuelle Lösung bildet diese Regeln direkt ab, statt mehrere Erweiterungen zu verketten. Auch Ladezeit und technische Grundlagen für Suchmaschinen folgen dann Ihrem Bedarf. Eine bestimmte Platzierung bei Google kann allerdings auf keinem der beiden Wege jemand seriös versprechen. Typische Fälle für eigene Logik:"
+      ],
+      "punkte": [
+        "Preisrechner, der nach Ihren eigenen Regeln kalkuliert",
+        "Terminbuchung mit Regeln, etwa unterschiedlicher Dauer je Leistung",
+        "Kundenportal mit Login und eigenen Daten je Kunde",
+        "Formulare, die Anfragen direkt an CRM oder Kalender übergeben"
+      ]
+    },
+    {
+      "ueberschrift": "Abhängigkeit: von wem Sie sich binden",
+      "absaetze": [
+        "Abhängig sind Sie auf beiden Wegen, nur von unterschiedlichen Stellen. Bei WordPress von den Anbietern Ihrer Plugins und Ihres Themes: ob sie weiterentwickelt werden und ob sich ihre Lizenzbedingungen ändern. Bei einer individuellen Website vom Entwickler, der den Code kennt.",
+        "Gegenmittel sind Code und Hosting im Besitz Ihres Betriebs, eine Dokumentation und verbreitete Technik, mit der auch andere Entwickler arbeiten können. Diese Fragen sollten Sie jedem Anbieter stellen:"
+      ],
+      "punkte": [
+        "Auf wessen Namen laufen Domain, Hosting und Zugänge?",
+        "Bekomme ich den Code oder alle Zugangsdaten zur Installation?",
+        "Welche Plugins oder Bausteine werden eingesetzt, und wer pflegt sie?",
+        "Gibt es eine Dokumentation, mit der ein anderer Entwickler weiterarbeiten kann?"
+      ]
+    },
+    {
+      "ueberschrift": "Der Mittelweg und eine Selbstprüfung in fünf Fragen",
+      "absaetze": [
+        "Oft ist die Antwort nicht entweder oder. WordPress bleibt für Inhalte zuständig, und Teile mit eigener Logik laufen als eigene Anwendung daneben. Beispiel: Ein Dienstleister hat eine WordPress-Seite und braucht ein Kundenportal mit Login. Die Inhalte bleiben in WordPress, das Portal läuft getrennt und hängt nicht an Plugins.",
+        "Macht die bestehende Seite Ärger, steht am Anfang ein Blick auf den Bestand. Beispiel: Ein Betrieb hat über die Jahre viele Plugins installiert, niemand weiß mehr, welche nötig sind, und nach Updates fällt das Formular aus. Erster Schritt ist hier eine Bestandsaufnahme, nicht sofort ein Neubau.",
+        "Die fünf Fragen unten können Sie ohne Technikwissen beantworten. Pflegt Ihr Team selbst, sind die Funktionen schlicht und gibt es kaum Anbindungen, liegt WordPress nahe. Wir gehen so vor: unverbindliches Erstgespräch, kurze Analyse, dann ein Angebot mit festem Leistungsumfang. Reicht WordPress für Ihr Vorhaben, sagen wir das offen."
+      ]
+    }
+  ],
+  "checkliste": {
+    "titel": "Selbstprüfung: fünf Fragen vor der Entscheidung",
+    "punkte": [
+      "Wer pflegt Texte, Bilder und Öffnungszeiten, und wie oft?",
+      "Welche Funktionen braucht die Seite über reine Inhalte hinaus, etwa Rechner, Buchung oder Login?",
+      "Mit welchen Systemen muss die Seite Daten austauschen, zum Beispiel CRM, Kalender oder Shop?",
+      "Wer spielt Updates ein und prüft danach, ob alles läuft?",
+      "Wem gehören Code, Domain, Hosting und Zugänge?"
+    ]
+  },
+  "fragen": [
+    {
+      "frage": "Ist WordPress für eine Unternehmenswebsite unsicher?",
+      "antwort": "Nicht grundsätzlich. Risiken entstehen meist durch schlecht gepflegte Erweiterungen und liegengebliebene Updates. Mit wenigen, gepflegten Plugins und regelmäßiger Wartung ist WordPress gut einsetzbar."
+    },
+    {
+      "frage": "Kann ich eine individuelle Website selbst pflegen, ohne zu programmieren?",
+      "antwort": "Ja, wenn ein Pflegebereich eingeplant ist. Darin ändern Sie Texte, Bilder oder Öffnungszeiten über einfache Formulare. Nur Änderungen am Aufbau übernimmt der Entwickler."
+    },
+    {
+      "frage": "Was passiert, wenn mein Entwickler oder meine Agentur nicht mehr verfügbar ist?",
+      "antwort": "Dann zählt, was vorher geregelt wurde. Liegen Code, Hosting, Domain und Zugänge bei Ihnen und gibt es eine Dokumentation, kann ein anderer Entwickler übernehmen. Das gilt für angepasste WordPress-Seiten ebenso."
+    },
+    {
+      "frage": "Kann ich später von WordPress auf eine individuelle Website wechseln, ohne bei Google abzurutschen?",
+      "antwort": "Ein Wechsel ist möglich, wie Google reagiert, kann niemand sicher vorhersagen. Das Risiko sinkt, wenn Inhalte erhalten bleiben und alte Adressen auf passende neue weitergeleitet werden. Planen Sie das vor dem Umzug."
+    },
+    {
+      "frage": "Wann sind zu viele Plugins ein Zeichen, dass WordPress nicht mehr passt?",
+      "antwort": "Eine feste Zahl gibt es nicht. Warnzeichen sind Plugins, die sich gegenseitig stören, Funktionen über Umwege und Ausfälle nach Updates. Dann hilft eine Bestandsaufnahme: Manches lässt sich aufräumen, manches gehört in eine eigene Anwendung."
+    },
+    {
+      "frage": "Lässt sich WordPress mit CRM, Kalender oder Shop verbinden?",
+      "antwort": "In vielen Fällen ja, über Erweiterungen oder die Schnittstellen der jeweiligen Programme. Ob das bei Ihren Systemen zuverlässig klappt, sollte vor der Entscheidung geprüft werden."
+    }
+  ],
+  "verwandt": [
+    "unternehmenswebsite-kosten",
+    "website-relaunch-google",
+    "standardsoftware-oder-eigene-software"
+  ],
+  "slug": "wordpress-oder-individuelle-website",
+  "art": "ratgeber",
+  "quelle": "redaktion"
+}
